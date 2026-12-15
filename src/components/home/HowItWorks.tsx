@@ -162,7 +162,7 @@ export function HowItWorks() {
               Paano Mag-order?
             </p>
             <h2 className="mt-2 text-[30px] font-black leading-[1.08] tracking-tight text-white md:text-[40px] lg:text-[30px] xl:text-[34px]">
-              Ganito lang kadali
+              Gusto Mong Umorder Nang Walang Hassle?
             </h2>
           </div>
 
