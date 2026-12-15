@@ -27,7 +27,7 @@ export function HomePage() {
       <Benefits />
       <YouTubeStory />
       <Community />
-      <MessengerShots className="bg-[color:var(--ib-bg)]" />
+      <MessengerShots className="bg-[color:var(--ib-bg)]" layout="grid" />
       <HowItWorks />
       <HomeFaq />
       <OfficialPagesNotice />

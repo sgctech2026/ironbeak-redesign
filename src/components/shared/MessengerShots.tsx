@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, MessageCircle, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, MessageCircle, X } from "lucide-react";
 import { MESSENGER_SHOTS, SHOW_PROOF_PLACEHOLDERS } from "@/config/shop-proof";
 
 function Placeholder({ label, className }: { label: string; className: string }) {
@@ -11,9 +11,14 @@ function Placeholder({ label, className }: { label: string; className: string })
   );
 }
 
-/** Messenger review graphics as an endless carousel; click one to enlarge. Used on Shop and Home. */
-export function MessengerShots({ className = "ib-bg-a" }: { className?: string }) {
+/**
+ * Messenger review graphics; click one to enlarge. Used on Shop and Home.
+ * layout "marquee": endless moving row. layout "grid": still grid, 2 rows (5 across on desktop,
+ * 2 across and 3 rows on mobile) with a button to show the rest.
+ */
+export function MessengerShots({ className = "ib-bg-a", layout = "marquee" }: { className?: string; layout?: "marquee" | "grid" }) {
   const [shot, setShot] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const n = MESSENGER_SHOTS.length;
   const step = useCallback((d: number) => setShot((i) => (i == null ? i : (i + d + n) % n)), [n]);
   const showChats = n > 0 || SHOW_PROOF_PLACEHOLDERS;
@@ -46,7 +51,37 @@ export function MessengerShots({ className = "ib-bg-a" }: { className?: string }
         {/* Messenger screenshots */}
         {showChats && (
           <>
-            {MESSENGER_SHOTS.length > 0 ? (
+            {MESSENGER_SHOTS.length > 0 && layout === "grid" ? (
+              <>
+                <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
+                  {MESSENGER_SHOTS.map((src, i) => (
+                    <li key={src} className={showAll ? "" : i >= 10 ? "hidden" : i >= 6 ? "hidden md:block" : ""}>
+                      <button
+                        type="button"
+                        onClick={() => setShot(i)}
+                        aria-label={`Buksan ang review ${i + 1} sa ${n}`}
+                        className="block w-full overflow-hidden rounded-[14px] border border-white/10 transition-colors hover:border-[color:var(--ib-gold)]"
+                      >
+                        <img src={src} alt={`Review ng customer sa Messenger ${i + 1}`} loading="lazy" width={1080} height={1080} className="aspect-square w-full object-cover" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {n > 6 && (
+                  <div className={`mt-6 text-center ${n <= 10 ? "md:hidden" : ""}`}>
+                    <button
+                      type="button"
+                      onClick={() => setShowAll((v) => !v)}
+                      aria-expanded={showAll}
+                      className="inline-flex items-center gap-2 rounded-full border border-[color:var(--ib-gold)] px-5 py-2.5 text-[14px] font-bold text-[color:var(--ib-gold)] transition-colors hover:bg-[color:var(--ib-gold)] hover:text-black"
+                    >
+                      {showAll ? "Itago" : `Tingnan lahat (${n})`}
+                      <ChevronDown size={16} className={`transition-transform ${showAll ? "rotate-180" : ""}`} aria-hidden />
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : MESSENGER_SHOTS.length > 0 ? (
               <div className="ib-photo-marquee -mx-5 mt-8 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${n * 5}s` }}>
                 <ul className="ib-photo-track !gap-0 py-1">
                   {[0, 1].map((copy) =>
