@@ -140,15 +140,29 @@ export function ShopBuyBox() {
 
         {/* Buy column */}
         <div className="mt-6 md:col-span-6 md:mt-0">
-          <p className="flex items-center gap-2 text-[13px] font-semibold text-white/75">
+          <p className="flex items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-white/75 sm:gap-2 sm:text-[13px]">
             <span className="flex gap-0.5" aria-hidden>
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} size={15} className="fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" />
+                <Star key={i} size={13} className="fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" />
               ))}
             </span>
             <span>
               <strong className="text-white">{SHOPEE_RATING}</strong> sa Shopee
             </span>
+            {product?.origin && (
+              <>
+                <span aria-hidden className="text-white/30">·</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <img
+                    src="https://ironbeakphilippines.b-cdn.net/CRO%20Page/Thailand%20Flag.png"
+                    alt=""
+                    aria-hidden
+                    className="h-3.5 w-auto object-contain"
+                  />
+                  {product.origin}
+                </span>
+              </>
+            )}
           </p>
           <p className="mt-3 text-[12px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">
             {product?.subtitle || "Tapang na hindi bumibitaw"}
@@ -161,19 +175,18 @@ export function ShopBuyBox() {
               </span>
             )}
           </h1>
+          {benefits.length > 0 && (
+            <ul className="mt-2 grid gap-1 md:flex md:flex-wrap md:gap-x-5 md:gap-y-1">
+              {benefits.map((b) => (
+                <li key={b} className="flex items-start gap-2 text-[14px] text-white/85">
+                  <Check size={15} strokeWidth={3} className="mt-[3px] shrink-0 text-[color:var(--ib-success)]" aria-hidden />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          )}
           <ul className="mt-3 flex flex-wrap gap-2">
-            {product?.origin && (
-              <li className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[12px] font-bold text-white">
-                <img
-                  src="https://ironbeakphilippines.b-cdn.net/CRO%20Page/Thailand%20Flag.png"
-                  alt=""
-                  aria-hidden
-                  className="h-3.5 w-auto object-contain"
-                />
-                {product.origin}
-              </li>
-            )}
-            {["COD nationwide", "Bayad pagdating", "May tawag muna"].map((c) => (
+            {["Bayad pagdating", "May tawag muna"].map((c) => (
               <li key={c} className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(255,193,7,0.22)] bg-[rgba(255,193,7,0.06)] px-3 py-1 text-[12px] font-bold text-white">
                 <Check size={13} strokeWidth={3} className="text-[color:var(--ib-gold)]" aria-hidden />
                 {c}
@@ -208,16 +221,6 @@ export function ShopBuyBox() {
             })}
           </div>
 
-          {benefits.length > 0 && (
-            <ul className="mt-3 grid gap-1 md:flex md:flex-wrap md:gap-x-5 md:gap-y-1">
-              {benefits.map((b) => (
-                <li key={b} className="flex items-start gap-2 text-[14px] text-white/85">
-                  <Check size={15} strokeWidth={3} className="mt-[3px] shrink-0 text-[color:var(--ib-success)]" aria-hidden />
-                  {b}
-                </li>
-              ))}
-            </ul>
-          )}
 
           {/* Pack */}
           <p className="mt-5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[color:var(--ib-gold)]">2. Ilan ang kukunin?</p>
