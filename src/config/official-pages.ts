@@ -4,9 +4,8 @@ export const MAIN_FACEBOOK_URL = "https://www.facebook.com/profile.php?id=615937
 export const MESSENGER_URL = "https://m.me/61593719562418";
 export const SHOPEE_URL = "https://ph.shp.ee/JsRXH5su";
 export const TIKTOK_URL = "https://www.tiktok.com/@ironbeakphilippines";
-export const YOUTUBE_URL = "https://www.youtube.com/@IRONBEAKPH";
 
-export type OfficialPage = { name: string; url: string; kind?: "youtube" };
+export type OfficialPage = { name: string; url: string };
 
 export const OFFICIAL_FACEBOOK_PAGES: OfficialPage[] = [
   { name: "Iron Beak PH – Main Account", url: MAIN_FACEBOOK_URL },
@@ -20,5 +19,4 @@ export const OFFICIAL_FACEBOOK_PAGES: OfficialPage[] = [
 export const OFFICIAL_SHOPS: OfficialPage[] = [
   { name: "Shopee: Iron Beak PH", url: SHOPEE_URL },
   { name: "TikTok Shop: @ironbeakphilippines", url: TIKTOK_URL },
-  { name: "YouTube: IRON BEAK PH", url: YOUTUBE_URL, kind: "youtube" },
 ];
