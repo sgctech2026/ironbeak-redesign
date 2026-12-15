@@ -97,7 +97,7 @@ export function HowToOrderSteps() {
           transition: `opacity 600ms ease-out ${STEPS.length * 120 + 80}ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1) ${STEPS.length * 120 + 80}ms`,
         }}
       >
-        <Link to="/product/$slug" params={{ slug: "power-on" }} className={`${CTA_PILL} w-full`}>
+        <Link to="/products" search={{ product: "power-on" }} hash="buy-box" className={`${CTA_PILL} w-full`}>
           Simulan ang Order
           <ChevronRight size={20} strokeWidth={3} aria-hidden />
         </Link>

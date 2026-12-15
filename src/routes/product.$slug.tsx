@@ -1,36 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ProductPage } from "@/pages/Product";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-const titleCase = (slug: string) =>
-  slug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-
+/**
+ * The old per-product pages now live in the Shop buy box.
+ * Keep the URLs alive (ads, Shopee and Messenger links) by sending them to
+ * /products with that product already picked.
+ */
 export const Route = createFileRoute("/product/$slug")({
-  validateSearch: (
-    s: Record<string, unknown>,
-  ): { variant?: string } =>
-    typeof s.variant === "string" ? { variant: s.variant } : {},
-  head: ({ params }) => {
-    const title = `${titleCase(params.slug)} — Iron Beak Philippines`;
-    const description =
-      "Supplement para sa gamefowl. COD nationwide, bayad pagdating ng padala.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "product" },
-      ],
-    };
+  beforeLoad: ({ params }) => {
+    throw redirect({ to: "/products", search: { product: params.slug }, statusCode: 301 });
   },
-  component: RouteComponent,
 });
-
-function RouteComponent() {
-  const { slug } = Route.useParams();
-  const { variant } = Route.useSearch();
-  return <ProductPage slug={slug} initialVariantId={variant} />;
-}

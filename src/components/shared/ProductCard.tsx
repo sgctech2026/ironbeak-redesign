@@ -68,7 +68,7 @@ export function ProductCard({
             <DraftBadge />
           </div>
         )}
-        <Link to="/product/$slug" params={{ slug: product.slug }} className="mt-4 block">
+        <Link to="/products" search={{ product: product.slug }} hash="buy-box" className="mt-4 block">
           <CTAButton variant="primary" size="lg" fullWidth>
             I-ORDER (COD)
           </CTAButton>

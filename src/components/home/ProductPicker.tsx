@@ -210,8 +210,9 @@ function ProductPanel({
           )}
           {info.best && (
             <Link
-              to="/product/$slug"
-              params={{ slug: p.slug }}
+              to="/products"
+              search={{ product: p.slug }}
+              hash="buy-box"
               className="mt-3 inline-flex items-center gap-2 rounded-full border border-[rgba(0,230,118,0.3)] bg-[rgba(0,230,118,0.08)] px-3 py-1.5 text-[13px] font-semibold text-white transition-colors hover:border-[rgba(0,230,118,0.6)]"
             >
               <Tag size={15} strokeWidth={2.5} className="text-[color:var(--ib-success)]" aria-hidden />
@@ -227,8 +228,9 @@ function ProductPanel({
 
         <div className="mt-4 grid grid-cols-[1fr_auto] gap-2 sm:flex sm:justify-center sm:gap-3 md:mt-6 md:justify-start">
           <Link
-            to="/product/$slug"
-            params={{ slug: p.slug }}
+            to="/products"
+            search={{ product: p.slug }}
+            hash="buy-box"
             preload="intent"
             className="ib-shimmer inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-5 text-[15px] md:min-h-[56px] md:gap-3 md:px-8 md:text-[16px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0"
           >
@@ -236,8 +238,9 @@ function ProductPanel({
             I-Order (COD)
           </Link>
           <Link
-            to="/product/$slug"
-            params={{ slug: p.slug }}
+            to="/products"
+            search={{ product: p.slug }}
+            hash="buy-box"
             preload="intent"
             className="group inline-flex min-h-[52px] items-center justify-center gap-1 whitespace-nowrap rounded-full border-2 border-[rgba(255,255,255,0.25)] px-4 text-[14px] md:min-h-[56px] md:gap-2 md:px-7 md:text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:border-[color:var(--ib-gold)] hover:text-[color:var(--ib-gold)]"
           >

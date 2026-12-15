@@ -7,6 +7,10 @@ const description =
   "Piliin ang produkto ng Iron Beak Philippines — Gamefowl Drops, Power On, o Combination. COD nationwide.";
 
 export const Route = createFileRoute("/products")({
+  validateSearch: (s: Record<string, unknown>): { product?: string; variant?: string } => ({
+    ...(typeof s.product === "string" ? { product: s.product } : {}),
+    ...(typeof s.variant === "string" ? { variant: s.variant } : {}),
+  }),
   head: () => ({
     meta: [
       { title },

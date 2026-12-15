@@ -5,13 +5,13 @@ import { CONTACT_FALLBACK } from "@/config/draft-content";
 import { Logo } from "./Logo";
 import { ContactTrigger } from "@/context/ContactContext";
 
-type FooterLink = { to: string; label: string; params?: Record<string, string>; hash?: string; contact?: boolean };
+type FooterLink = { to: string; label: string; params?: Record<string, string>; search?: Record<string, string>; hash?: string; contact?: boolean };
 
 const SHOP: FooterLink[] = [
   { to: "/products", label: "Lahat ng Produkto" },
-  { to: "/product/$slug", params: { slug: "gamefowl-drops" }, label: "Iron Beak Drops" },
-  { to: "/product/$slug", params: { slug: "power-on" }, label: "Power On" },
-  { to: "/product/$slug", params: { slug: "combo" }, label: "Combo" },
+  { to: "/products", search: { product: "gamefowl-drops" }, label: "Iron Beak Drops" },
+  { to: "/products", search: { product: "power-on" }, label: "Power On" },
+  { to: "/products", search: { product: "combo" }, label: "Combo" },
 ];
 
 const HELP: FooterLink[] = [
@@ -40,7 +40,7 @@ function LinkList({ title, links }: { title: string; links: FooterLink[] }) {
             {l.contact ? (
               <ContactTrigger className={LINK}>{l.label}</ContactTrigger>
             ) : (
-              <Link to={l.to} params={l.params as never} hash={l.hash} className={LINK}>
+              <Link to={l.to} params={l.params as never} search={l.search as never} hash={l.hash} className={LINK}>
                 {l.label}
               </Link>
             )}

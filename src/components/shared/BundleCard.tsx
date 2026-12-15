@@ -73,9 +73,9 @@ export function BundleCard({ variant: v, product, size = "grid", onSelect }: Pro
           </CTAButton>
         ) : (
           <Link
-            to="/product/$slug"
-            params={{ slug: product.slug }}
-            search={{ variant: v.id }}
+            to="/products"
+            search={{ product: product.slug, variant: v.id }}
+            hash="buy-box"
             className="block"
           >
             <CTAButton variant="primary" size="lg" fullWidth>

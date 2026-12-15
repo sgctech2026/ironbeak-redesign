@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Pause, Play, ChevronLeft, ChevronRight } from "lucide-react";
+import { Pause, Play, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import type { GalleryVideo } from "@/config/combo-media";
 
@@ -10,11 +10,12 @@ type Props = {
   loading?: boolean;
 };
 
-type MediaItem = { type: "image"; src: string } | { type: "video"; src: string; poster: string };
+type MediaItem = { type: "image"; src: string } | { type: "video"; src: string; poster?: string };
 
 function VideoStage({ item }: { item: Extract<MediaItem, { type: "video" }> }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(true);
 
   const toggle = () => {
     const el = ref.current;
@@ -30,7 +31,7 @@ function VideoStage({ item }: { item: Extract<MediaItem, { type: "video" }> }) {
         src={item.src}
         poster={item.poster}
         autoPlay
-        muted
+        muted={muted}
         loop
         playsInline
         preload="metadata"
@@ -46,6 +47,15 @@ function VideoStage({ item }: { item: Extract<MediaItem, { type: "video" }> }) {
         style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
       >
         {playing ? <Pause size={22} /> : <Play size={22} className="ml-[2px]" />}
+      </button>
+      <button
+        type="button"
+        onClick={() => setMuted((m) => !m)}
+        aria-label={muted ? "Buksan ang tunog" : "Patayin ang tunog"}
+        className="absolute right-[68px] bottom-3 flex h-[48px] w-[48px] items-center justify-center rounded-full border border-[color:var(--ib-gold)] text-[color:var(--ib-gold)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)]"
+        style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
+      >
+        {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
       </button>
     </div>
   );
@@ -258,12 +268,23 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
                 >
                   {m.type === "video" ? (
                     <>
-                      <img
-                        src={m.poster}
-                        alt={`${productName} — video ${i + 1}`}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
+                      {m.poster ? (
+                        <img
+                          src={m.poster}
+                          alt={`${productName} — video ${i + 1}`}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <video
+                          src={`${m.src}#t=0.1`}
+                          muted
+                          playsInline
+                          preload="metadata"
+                          aria-hidden
+                          className="pointer-events-none h-full w-full object-cover"
+                        />
+                      )}
                       <span
                         className="absolute inset-0 flex items-center justify-center"
                         style={{ background: "rgba(0,0,0,0.35)" }}

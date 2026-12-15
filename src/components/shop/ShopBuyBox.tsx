@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, PackageCheck, PhoneCall, ShoppingCart, Star, Truck, Wallet } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, PackageCheck, PhoneCall, ShoppingCart, Star, Truck, Wallet } from "lucide-react";
 import { Skeleton, CatalogErrorCard } from "@/components/catalog/CatalogStates";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PRODUKTO_IMAGES } from "@/components/home/ProductPicker";
@@ -7,7 +7,11 @@ import { SHOPEE_RATING } from "@/components/home/Community";
 import { GALLERY_VIDEOS_BY_SLUG } from "@/config/combo-media";
 import { PRODUCT_SOLO_IMAGES } from "@/config/product-images";
 import { BENEFITS_BY_SLUG } from "@/config/draft-content";
+import { PRODUCT_DESCRIPTIONS } from "@/config/product-descriptions";
+import { TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
 import { useOffer } from "@/context/OfferContext";
+import { useSearch } from "@tanstack/react-router";
+import { trackPixel } from "@/lib/meta-pixel";
 import { useCatalog } from "@/hooks/useCatalog";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { Variant } from "@/types/catalog";
@@ -24,6 +28,11 @@ const SUPPLY_NOTE: Partial<Record<Slug, string>> = {
   "power-on": "1 bote = 120 mL, mga 24 kutsarita.",
   "gamefowl-drops": "1 bote = 30 mL na dropper.",
 };
+
+/** Two short customer videos (under 1 MB each) shown at the end of every product gallery. */
+const CUSTOMER_GALLERY_VIDEOS = [TESTIMONIAL_VIDEOS[2], TESTIMONIAL_VIDEOS[3]]
+  .filter(Boolean)
+  .map((v) => ({ src: v.src, poster: v.poster }));
 
 const ORDER_STEPS = [
   { icon: ShoppingCart, label: "Mag-order" },
@@ -48,11 +57,11 @@ export function ShopBuyBox() {
   const boxRef = useRef<HTMLDivElement>(null);
   const [boxVisible, setBoxVisible] = useState(true);
 
-  // ?product=… deep link
+  // ?product=… deep link (also used by the old /product/$slug redirects)
+  const { product: wanted, variant: wantedVariant } = useSearch({ strict: false }) as { product?: string; variant?: string };
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("product");
-    if (p && (SLUGS as readonly string[]).includes(p)) setSlug(p as Slug);
-  }, []);
+    if (wanted && (SLUGS as readonly string[]).includes(wanted)) setSlug(wanted as Slug);
+  }, [wanted]);
 
   const product = products.find((p) => p.slug === slug) ?? null;
   const all = useMemo(() => {
@@ -65,13 +74,26 @@ export function ShopBuyBox() {
   const shown = showAll ? all : main;
   const single = all.find((v) => v.qty === 1)?.price ?? null;
 
-  // Default to the highlighted pack whenever the product changes.
+  // Default to the pack from the link (?variant=), else the highlighted pack, whenever the product changes.
   useEffect(() => {
-    setShowAll(false);
-    setVariantId((all.find((v) => v.is_highlight) ?? all[0])?.id ?? null);
-  }, [all]);
+    const fromLink = wantedVariant ? all.find((v) => v.id === wantedVariant) : undefined;
+    setShowAll(!!fromLink && fromLink.qty > 3);
+    setVariantId((fromLink ?? all.find((v) => v.is_highlight) ?? all[0])?.id ?? null);
+  }, [all, wantedVariant]);
 
   const selected = all.find((v) => v.id === variantId) ?? null;
+
+  // Meta Pixel ViewContent, once per product shown (moved here from the old product pages).
+  const viewPrice = (all.find((v) => v.is_highlight) ?? all[0])?.price ?? null;
+  useEffect(() => {
+    if (!product) return;
+    trackPixel("ViewContent", {
+      content_ids: [product.slug],
+      content_type: "product",
+      ...(viewPrice != null ? { value: viewPrice } : {}),
+      currency: "PHP",
+    });
+  }, [product, viewPrice]);
 
   useEffect(() => {
     if (!product) return;
@@ -118,7 +140,7 @@ export function ShopBuyBox() {
                 key={slug}
                 productName={TAB_NAME[slug]}
                 images={images}
-                videos={GALLERY_VIDEOS_BY_SLUG[slug] ?? null}
+                videos={[...(GALLERY_VIDEOS_BY_SLUG[slug] ?? []), ...CUSTOMER_GALLERY_VIDEOS]}
                 loading={loading}
               />
             )}
@@ -137,14 +159,30 @@ export function ShopBuyBox() {
               <strong className="text-white">{SHOPEE_RATING}</strong> sa Shopee
             </span>
           </p>
-          <h1 className="mt-2 text-[28px] font-black uppercase leading-[1.05] tracking-tight text-white md:text-[36px]">
-            Tapang na <span className="text-[color:var(--ib-gold)]">hindi bumibitaw</span>
-          </h1>
-          <p className="mt-2 text-[15px] leading-[1.5] text-white/70 md:text-[16px]">
-            Drops bago ang laban, Power On araw-araw. Bayad ka lang pagdating ng padala.
+          <p className="mt-3 text-[12px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">
+            {product?.subtitle || "Tapang na hindi bumibitaw"}
           </p>
+          <h1 className="mt-1 text-[28px] font-black uppercase leading-[1.05] tracking-tight text-white md:text-[36px]">
+            {product?.name ?? TAB_NAME[slug]}
+            {product?.size && /\d/.test(product.size) && (
+              <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-white/10 px-3 py-1 align-middle text-[12px] font-bold tracking-normal text-white/70 md:text-[13px]">
+                {product.size}
+              </span>
+            )}
+          </h1>
           <ul className="mt-3 flex flex-wrap gap-2">
-            {["COD nationwide", "Bayad pagdating", "Made in Thailand"].map((c) => (
+            {product?.origin && (
+              <li className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[12px] font-bold text-white">
+                <img
+                  src="https://ironbeakphilippines.b-cdn.net/CRO%20Page/Thailand%20Flag.png"
+                  alt=""
+                  aria-hidden
+                  className="h-3.5 w-auto object-contain"
+                />
+                {product.origin}
+              </li>
+            )}
+            {["COD nationwide", "Bayad pagdating", "May tawag muna"].map((c) => (
               <li key={c} className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(255,193,7,0.22)] bg-[rgba(255,193,7,0.06)] px-3 py-1 text-[12px] font-bold text-white">
                 <Check size={13} strokeWidth={3} className="text-[color:var(--ib-gold)]" aria-hidden />
                 {c}
@@ -180,7 +218,7 @@ export function ShopBuyBox() {
           </div>
 
           {benefits.length > 0 && (
-            <ul className="mt-3 grid gap-1 md:hidden">
+            <ul className="mt-3 grid gap-1 md:flex md:flex-wrap md:gap-x-5 md:gap-y-1">
               {benefits.map((b) => (
                 <li key={b} className="flex items-start gap-2 text-[14px] text-white/85">
                   <Check size={15} strokeWidth={3} className="mt-[3px] shrink-0 text-[color:var(--ib-success)]" aria-hidden />
@@ -280,6 +318,16 @@ export function ShopBuyBox() {
               </li>
             ))}
           </ol>
+
+          {PRODUCT_DESCRIPTIONS[slug] && (
+            <details key={slug} className="group mt-4 rounded-[16px] border border-white/10 bg-white/[0.03] px-4 py-3">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[14px] font-extrabold uppercase tracking-[0.06em] text-white [&::-webkit-details-marker]:hidden">
+                Tungkol sa {TAB_NAME[slug]}
+                <ChevronDown size={18} className="text-[color:var(--ib-gold)] transition-transform group-open:rotate-180" aria-hidden />
+              </summary>
+              <p className="mt-2 text-[14px] leading-[1.6] text-white/75">{PRODUCT_DESCRIPTIONS[slug]}</p>
+            </details>
+          )}
         </div>
       </section>
 

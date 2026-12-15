@@ -91,8 +91,9 @@ export function SiteNav() {
           {NAV_LINKS.map((l) => <NavLink key={l.label} {...l} />)}
         </nav>
         <Link
-          to="/product/$slug"
-          params={{ slug: "power-on" }}
+          to="/products"
+          search={{ product: "power-on" }}
+          hash="buy-box"
           className="ib-shimmer inline-flex min-h-[52px] items-center justify-center gap-2.5 justify-self-end rounded-full bg-[color:var(--ib-cta)] px-8 text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0"
         >
           <ShoppingCart size={20} strokeWidth={2.5} aria-hidden />
@@ -177,8 +178,9 @@ export function SiteNav() {
             </nav>
             <div className="mt-4 border-t border-[color:var(--ib-border)] pt-4">
               <Link
-              to="/product/$slug"
-              params={{ slug: "power-on" }}
+              to="/products"
+              search={{ product: "power-on" }}
+              hash="buy-box"
               onClick={() => setOpen(false)}
               className="flex min-h-[52px] w-full items-center justify-center rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] text-[15px] font-extrabold uppercase tracking-[0.06em] text-white transition-colors duration-150 hover:bg-[color:var(--ib-cta-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ib-gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--ib-surface)]"
             >

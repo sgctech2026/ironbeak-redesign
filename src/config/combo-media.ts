@@ -3,7 +3,7 @@
  * Reuses the EXACT same asset paths already used by the Iron Beak Drops
  * and Power ON product pages — no new uploads, no duplicated files.
  */
-export type GalleryVideo = { src: string; poster: string };
+export type GalleryVideo = { src: string; poster?: string };
 
 const DROPS = "https://ironbeakphilippines.b-cdn.net/CRO%20Page/IronBeak%20Drops";
 const PO = "https://ironbeakphilippines.b-cdn.net/CRO%20Page/Power%20On";

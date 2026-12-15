@@ -207,9 +207,9 @@ export function BundleConfigurator({ bundle, product, variants = [], image: imag
 
           <div className="mt-[14px] md:mt-4">
             <Link
-              to="/product/$slug"
-              params={{ slug: targetSlug }}
-              search={variantId ? { variant: variantId } : {}}
+              to="/products"
+              search={{ product: targetSlug, ...(variantId ? { variant: variantId } : {}) }}
+              hash="buy-box"
               className="ib-shimmer inline-flex min-h-[56px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:w-auto"
             >
               <ShoppingCart size={21} strokeWidth={2.5} aria-hidden />

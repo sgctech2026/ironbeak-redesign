@@ -41,8 +41,9 @@ export function ShopCompare() {
               <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <h3 className="text-[18px] font-black uppercase leading-[1.1] text-white md:text-[20px]">{r.name}</h3>
                 <Link
-                  to="/product/$slug"
-                  params={{ slug: r.slug }}
+                  to="/products"
+                  search={{ product: r.slug }}
+                  hash="buy-box"
                   preload="intent"
                   className="inline-flex min-h-[42px] w-fit shrink-0 items-center gap-1.5 rounded-full bg-[color:var(--ib-cta)] px-4 text-[13px] font-extrabold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[color:var(--ib-cta-hover)]"
                 >

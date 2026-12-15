@@ -1,26 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ProductReviewsPage } from "@/pages/ProductReviews";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/** Old per-product reviews page: reviews now sit on the Shop page. */
 export const Route = createFileRoute("/product/$slug_/reviews")({
-  head: () => {
-    const title = "Mga Review — Iron Beak Philippines";
-    const description = "Basahin ang lahat ng review mula sa mga customer ng Iron Beak Philippines.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { name: "robots", content: "index,follow" },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
-      ],
-    };
+  beforeLoad: ({ params }) => {
+    throw redirect({ to: "/products", search: { product: params.slug }, hash: "mga-review", statusCode: 301 });
   },
-  component: RouteComponent,
 });
-
-function RouteComponent() {
-  const { slug } = Route.useParams();
-  return <ProductReviewsPage slug={slug} />;
-}
