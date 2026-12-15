@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ShopPage } from "@/pages/Shop";
 
 const title =
-  "Mga Produkto — Piliin ang Bagay sa Alaga Mo | Iron Beak Philippines";
+  "Mag-order ng Iron Beak — COD, Bayad Pagdating | Iron Beak Philippines";
 const description =
   "Piliin ang produkto ng Iron Beak Philippines — Gamefowl Drops, Power On, o Combination. COD nationwide.";
 

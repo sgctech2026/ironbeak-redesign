@@ -131,7 +131,7 @@ export const BENEFITS_BY_SLUG: Record<string, string[]> = {
   ],
   combo: [
     "Dalawang pormula sa isang order",
-    "Daily maintenance at pre-fight support",
+    "Power On sa araw-araw, Drops bago ang laban",
     "Mas sulit kaysa hiwalay na order",
   ],
 };

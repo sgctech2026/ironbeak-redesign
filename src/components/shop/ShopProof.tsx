@@ -53,8 +53,8 @@ export function ShopProof() {
     <div id="mga-review" className="ib-sec ib-bg-b w-full scroll-mt-[90px]">
       <section className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
         <div className="text-center">
-          <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">Mga totoong sabungero</p>
-          <h2 className="mt-2 text-[26px] font-black uppercase leading-[1.1] text-white md:text-[38px]">Sabi ng mga gumamit</h2>
+          <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">Sabi ng mga gumamit</p>
+          <h2 className="mt-2 text-[26px] font-black uppercase leading-[1.1] text-white md:text-[38px]">Hindi na kailangang maniwala sa amin.</h2>
           <p className="mt-2 flex items-center justify-center gap-2 text-[14px] text-white/70 md:text-[15px]">
             <span className="flex gap-0.5" aria-hidden>
               {Array.from({ length: 5 }).map((_, i) => (

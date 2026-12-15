@@ -14,7 +14,7 @@ export function StickyOrderBar() {
   const hasOffer = !!offer;
   // On the shop page the fallback CTA would only link back to this same page.
   if (!hasOffer && pathname === "/products") return null;
-  const label = hasOffer ? offer!.label : "COD Nationwide";
+  const label = hasOffer ? offer!.label : "Bayad pagdating";
   const priceText = hasOffer
     ? offer!.price != null
       ? peso(offer!.price)

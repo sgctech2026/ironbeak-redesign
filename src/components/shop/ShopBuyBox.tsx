@@ -164,7 +164,7 @@ export function ShopBuyBox() {
             {product?.subtitle || "Tapang na hindi bumibitaw"}
           </p>
           <h1 className="mt-1 text-[28px] font-black uppercase leading-[1.05] tracking-tight text-white md:text-[36px]">
-            {product?.name ?? TAB_NAME[slug]}
+            {slug === "combo" ? "Combo Set: Drops + Power On" : (product?.name ?? TAB_NAME[slug])}
             {product?.size && /\d/.test(product.size) && (
               <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-white/10 px-3 py-1 align-middle text-[12px] font-bold tracking-normal text-white/70 md:text-[13px]">
                 {product.size}
@@ -183,7 +183,7 @@ export function ShopBuyBox() {
           )}
 
           {/* Product */}
-          <p className="mt-5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[color:var(--ib-gold)]">1. Piliin ang produkto</p>
+          <p className="mt-5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[color:var(--ib-gold)]">1. Alin ang kailangan ng manok mo?</p>
           <div role="radiogroup" aria-label="Produkto" className="mt-2 grid grid-cols-3 gap-2">
             {SLUGS.map((s) => {
               const on = s === slug;
@@ -211,7 +211,7 @@ export function ShopBuyBox() {
 
 
           {/* Pack */}
-          <p className="mt-5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[color:var(--ib-gold)]">2. Ilan ang kukunin?</p>
+          <p className="mt-5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[color:var(--ib-gold)]">2. Ilang bote ang kukunin mo?</p>
           {loading ? (
             <div className="mt-2 space-y-2">
               {[0, 1, 2].map((i) => (
@@ -285,7 +285,7 @@ export function ShopBuyBox() {
           </a>
           <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[13px] text-white/70">
             <PackageCheck size={15} className="text-[color:var(--ib-gold)]" aria-hidden />
-            Walang bayad ngayon. Babayaran mo pagdating ng padala.
+            ₱0 ngayon. Babayaran mo lang kapag hawak mo na.
           </p>
 
           <ol className="mt-4 grid grid-cols-4 rounded-[16px] border border-white/10 bg-black/25 px-2 py-3">
