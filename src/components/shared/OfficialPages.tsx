@@ -1,4 +1,4 @@
-import { ExternalLink, Facebook, ShieldCheck, ShoppingBag } from "lucide-react";
+import { ExternalLink, Facebook, ShieldCheck, ShoppingBag, Youtube } from "lucide-react";
 import { OFFICIAL_FACEBOOK_PAGES, OFFICIAL_SHOPS, type OfficialPage } from "@/config/official-pages";
 
 function PageLink({ page, icon: Icon }: { page: OfficialPage; icon: typeof Facebook }) {
@@ -27,7 +27,7 @@ export function OfficialPagesList({ className = "" }: { className?: string }) {
       ))}
       {OFFICIAL_SHOPS.map((p) => (
         <li key={p.url} className="h-full">
-          <PageLink page={p} icon={ShoppingBag} />
+          <PageLink page={p} icon={p.kind === "youtube" ? Youtube : ShoppingBag} />
         </li>
       ))}
     </ul>
