@@ -46,3 +46,23 @@ export const GUARANTEE: Guarantee | null = null;
 
 /** Shown only during development, so the layout can be reviewed before content arrives. */
 export const SHOW_PROOF_PLACEHOLDERS = import.meta.env.DEV;
+
+/** Customer photos for the home "Mga Litrato Mula sa Community" strip (shown as 3:4 portrait cards). */
+const CUSTOMER_IMAGE_CDN = "https://ironbeakphilippines.b-cdn.net/customerimage";
+export const COMMUNITY_PHOTOS: string[] = [
+  "6",
+  "image%20%209",
+  ...Array.from({ length: 14 }, (_, i) => `image%20(${34 + i})`),
+  "image%201",
+  "image%2010",
+  "image%2011",
+  "image%2012",
+  "image%2013",
+  "image%2014",
+  "image%2015",
+  "image%202",
+  "image%203",
+  "image%205",
+  "image%207",
+  "image%208",
+].map((name) => `${CUSTOMER_IMAGE_CDN}/${name}.webp`);

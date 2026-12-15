@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, ShoppingCart, Star, User, X } from "lucide-react";
 import { useTestimonials } from "@/hooks/useTestimonials";
+import { COMMUNITY_PHOTOS } from "@/config/shop-proof";
 
 export const SHOPEE_RATING = "4.9";
 export const SHOPEE_COUNT = 335;
@@ -104,7 +105,10 @@ export function Community() {
   );
 
   const photos = useMemo(
-    () => testimonials.map((t) => t.image_url).filter((u): u is string => !!u),
+    () => {
+      const fromReviews = testimonials.map((t) => t.image_url).filter((u): u is string => !!u);
+      return Array.from(new Set([...COMMUNITY_PHOTOS, ...fromReviews]));
+    },
     [testimonials],
   );
 
@@ -336,7 +340,7 @@ export function Community() {
                     onClick={() => setLightbox(i % photos.length)}
                     aria-hidden={i >= photos.length}
                     tabIndex={i >= photos.length ? -1 : 0}
-                    className="group h-[150px] w-[180px] shrink-0 overflow-hidden rounded-[16px] border-2 border-white/20 transition-[border-color,transform] duration-200 md:h-[210px] md:w-[250px] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[color:var(--ib-gold)]"
+                    className="group aspect-[3/4] w-[180px] shrink-0 overflow-hidden rounded-[16px] border-2 border-white/20 transition-[border-color,transform] duration-200 md:w-[240px] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[color:var(--ib-gold)]"
                   >
                     <img
                       src={src}
