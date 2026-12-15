@@ -4,7 +4,7 @@ import { ArrowRight, Check, ChevronRight, FileText, PackageCheck, ShoppingCart, 
 
 const STEPS: { title: string; desc: string; icon: LucideIcon }[] = [
   { title: "Pumili", desc: "Piliin ang produkto o bundle na bagay sa alaga mo.", icon: ShoppingCart },
-  { title: "Mag-Fill Up", desc: "Ilagay ang pangalan, number, at address.", icon: FileText },
+  { title: "Ilagay ang Detalye", desc: "Pangalan, numero, at address mo.", icon: FileText },
   { title: "Bayad Pagdating", desc: "Bayaran ang order kapag natanggap na.", icon: PackageCheck },
 ];
 const LAST = STEPS.length - 1;
@@ -249,7 +249,6 @@ export function HowItWorks() {
                 <Truck size={20} strokeWidth={2.25} className="ib-ord-truck-icon" />
               </span>
             </div>
-            <p className="mt-4 hidden text-center text-[12px] text-white/40 md:block">I-click ang hakbang para makita ang byahe.</p>
           </div>
           <div className="hidden lg:block">{cta}</div>
           </div>

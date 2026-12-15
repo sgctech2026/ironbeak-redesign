@@ -57,7 +57,7 @@ export function SocialProof() {
                       &ldquo;{t.body}&rdquo;
                     </p>
                     <p className="mt-3 text-[14px] font-extrabold text-[color:var(--ib-gold)]">
-                      {t.author ?? "Verified Buyer"}
+                      {t.author ?? "Customer"}
                     </p>
                     {(t.location || t.variation) && (
                       <p className="mt-1 text-[13px] text-[color:var(--ib-muted)]">

@@ -62,9 +62,9 @@ export function FinalCTA() {
               Huling Hakbang na Lang
             </p>
             <h2 className="mt-3 text-[34px] font-black uppercase italic leading-[1.02] tracking-tight md:text-[44px] lg:text-[56px]">
-              <span className="ib-text-steel md:whitespace-nowrap">Handa Na Bang</span>
+              <span className="ib-text-steel md:whitespace-nowrap">Handa Na Ba</span>
               <br />
-              <span className="ib-text-gold">Manalo?</span>
+              <span className="ib-text-gold md:whitespace-nowrap">Ang Alaga Mo?</span>
             </h2>
             <p className="mx-auto mt-4 max-w-[460px] text-[15px] leading-[1.55] text-white/85 md:mx-0 md:text-[18px]">
               Order ngayon, bayad pagdating. Padala sa buong Pilipinas, at tatawagan ka muna namin bago ipadala.

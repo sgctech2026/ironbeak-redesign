@@ -185,7 +185,7 @@ export const WHY_IRONBEAK = [
   {
     n: '01',
     problem: 'Mabilis Mapagod',
-    problemDesc: 'Kulang sa hangin, kaya humihina agad pagsapit ng ikalawang tama.',
+    problemDesc: 'Hinihingal agad, kaya humihina pagsapit ng ikalawang tama.',
     solution: 'Suporta sa Stamina',
     solutionDesc: 'Tumutulong panatilihin ang lakas mula umpisa hanggang dulo ng laban.'
   },
@@ -198,9 +198,9 @@ export const WHY_IRONBEAK = [
   },
   {
     n: '03',
-    problem: 'Madaling Magkasakit',
-    problemDesc: 'Sipon, halak, at panghihina na dumarami tuwing malamig o umuulan.',
-    solution: 'Mas Matibay na Resistensya',
+    problem: 'Bagsak sa Panahon',
+    problemDesc: 'Nanghihina at nananamlay tuwing malamig o umuulan.',
+    solution: 'Suporta sa Resistensya',
     solutionDesc: 'Tumutulong sa depensa ng katawan laban sa pabago-bagong panahon.'
   },
   {
@@ -232,7 +232,7 @@ export const KEY_ACTIVES = [
   { name: "Creatine",            role: "Lakas",             icon: "Dumbbell", note: "Suporta sa muscle recovery at power" },
   { name: "L-Citrulline",        role: "Blood Flow",        icon: "Activity", note: "Suporta sa daloy ng dugo at endurance" },
   { name: "B-Complex",           role: "Enerhiya",          icon: "Zap",      note: "Suporta sa metabolismo at nerve function" },
-  { name: "Electrolytes",        role: "Hydration",         icon: "Droplets", note: "Tulong laban sa dehydration at cramps" },
+  { name: "Electrolytes",        role: "Hydration",         icon: "Droplets", note: "Suporta sa hydration habang pagod" },
 ];
 
 export const POWER_ON_ACTIVES = [

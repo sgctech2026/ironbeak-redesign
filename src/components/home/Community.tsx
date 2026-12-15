@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, ShoppingCart, Star, User, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ShoppingCart, Star, User, X } from "lucide-react";
+import { SHOPEE_URL } from "@/config/official-pages";
 import { useTestimonials } from "@/hooks/useTestimonials";
 import { COMMUNITY_PHOTOS } from "@/config/shop-proof";
 
@@ -181,7 +182,7 @@ export function Community() {
   if (total === 0) return null;
 
   const t = featured[Math.min(active, total - 1)]!;
-  const name = t.author?.trim() || "Verified Buyer";
+  const name = t.author?.trim() || "Customer";
 
   const navBtn =
     "flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#141313] text-white transition-colors [@media(hover:hover)]:hover:border-[color:var(--ib-gold)] [@media(hover:hover)]:hover:text-[color:var(--ib-gold)]";
@@ -215,7 +216,9 @@ export function Community() {
                 ))}
               </div>
               <p className="text-[12px] font-semibold text-white/70 md:text-[13px]">
-                {SHOPEE_COUNT} reviews sa Shopee
+                <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-white">
+                  Rating sa Shopee
+                </a>
               </p>
             </div>
           </div>
@@ -271,10 +274,6 @@ export function Community() {
                           <span className="truncate">{t.variation}</span>
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--ib-gold)] px-3 py-1 text-[11px] font-bold text-[color:var(--ib-gold)] md:text-[12px]">
-                        <Check size={13} strokeWidth={3} aria-hidden />
-                        Verified Buyer
-                      </span>
                     </div>
                   </div>
                 </div>
