@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, ImageIcon, PlayCircle, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageIcon, Play, PlayCircle, Star } from "lucide-react";
+import { VideoModal } from "@/components/shop/VideoModal";
 import { SHOPEE_RATING } from "@/components/home/Community";
 import { SHOW_PROOF_PLACEHOLDERS, TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
 import { useTestimonials } from "@/hooks/useTestimonials";
@@ -27,7 +28,7 @@ export function ShopProof() {
   // Review row: arrows on both sides (swipe still works), disabled at each end.
   const rowRef = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
-  const [playing, setPlaying] = useState(0);
+  const [openVideo, setOpenVideo] = useState<number | null>(null);
   const updateEdge = useCallback(() => {
     const el = rowRef.current;
     if (!el) return;
@@ -67,28 +68,36 @@ export function ShopProof() {
           </p>
         </div>
 
-        {/* Customer videos: endless loop, stops while one is playing */}
+        {/* Customer videos: endless loop; tap one to play it in a popup */}
         {showVideos && (
           <div className="mt-8">
             <h3 className="text-center text-[18px] font-black uppercase text-white md:text-[22px]">Sa video</h3>
             {TESTIMONIAL_VIDEOS.length > 0 ? (
               <div className="ib-photo-marquee -mx-5 mt-4 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${TESTIMONIAL_VIDEOS.length * 6}s` }}>
-                <ul className="ib-photo-track !gap-0 py-1" style={playing > 0 ? { animationPlayState: "paused" } : undefined}>
+                <ul className="ib-photo-track !gap-0 py-1" style={openVideo != null ? { animationPlayState: "paused" } : undefined}>
                   {[0, 1].map((copy) =>
                     TESTIMONIAL_VIDEOS.map((v, i) => (
                       <li key={`${v.src}-${copy}`} aria-hidden={copy === 1 || undefined} className="mr-3 w-[180px] shrink-0 md:mr-4 md:w-[200px]">
-                        <video
-                          src={v.poster ? v.src : `${v.src}#t=0.1`}
-                          poster={v.poster}
-                          controls
-                          playsInline
-                          preload="metadata"
+                        <button
+                          type="button"
                           tabIndex={copy === 1 ? -1 : undefined}
-                          onPlay={() => setPlaying((n) => n + 1)}
-                          onPause={() => setPlaying((n) => Math.max(0, n - 1))}
-                          aria-label={copy === 0 ? `Video ng customer ${i + 1}` : undefined}
-                          className="aspect-[9/16] w-full rounded-[16px] border border-white/10 bg-black object-cover"
-                        />
+                          onClick={() => setOpenVideo(i)}
+                          aria-label={copy === 0 ? `I-play ang video ng customer ${i + 1}` : undefined}
+                          className="group relative block w-full overflow-hidden rounded-[16px] border border-white/10 bg-black transition-colors hover:border-[color:var(--ib-gold)]"
+                        >
+                          <video
+                            src={v.poster ? v.src : `${v.src}#t=0.1`}
+                            poster={v.poster}
+                            muted
+                            playsInline
+                            preload="metadata"
+                            aria-hidden
+                            className="pointer-events-none aspect-[9/16] w-full object-cover"
+                          />
+                          <span className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-transform group-hover:scale-110">
+                            <Play size={26} className="ml-1 fill-white" aria-hidden />
+                          </span>
+                        </button>
                         {v.name && <p className="mt-1.5 text-center text-[13px] font-bold text-white">{v.name}</p>}
                       </li>
                     )),
@@ -142,6 +151,10 @@ export function ShopProof() {
           </div>
         )}
       </section>
+
+      {openVideo != null && (
+        <VideoModal videos={TESTIMONIAL_VIDEOS} index={openVideo} onChange={setOpenVideo} onClose={() => setOpenVideo(null)} />
+      )}
 
     </div>
   );
