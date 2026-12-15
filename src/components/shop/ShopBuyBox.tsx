@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, PackageCheck, PhoneCall, ShoppingCart, Star, Truck, Wallet } from "lucide-react";
+import { ArrowRight, Check, PhoneCall, ShoppingCart, Star, Truck, Wallet } from "lucide-react";
 import { Skeleton, CatalogErrorCard } from "@/components/catalog/CatalogStates";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PRODUKTO_IMAGES } from "@/components/home/ProductPicker";
@@ -283,10 +283,6 @@ export function ShopBuyBox() {
             <ShoppingCart size={19} strokeWidth={2.5} aria-hidden />
             I-Order (COD){selected?.price != null ? ` · ${peso(selected.price)}` : ""}
           </a>
-          <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[13px] text-white/70">
-            <PackageCheck size={15} className="text-[color:var(--ib-gold)]" aria-hidden />
-            ₱0 ngayon. Babayaran mo lang kapag hawak mo na.
-          </p>
 
           <ol className="mt-4 grid grid-cols-4 rounded-[16px] border border-white/10 bg-black/25 px-2 py-3">
             {ORDER_STEPS.map(({ icon: Icon, label }, i) => (
