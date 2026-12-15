@@ -59,7 +59,7 @@ export function Benefits() {
             ANG NASA LOOB
           </p>
           <h2 className="mt-3 text-[30px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[44px] lg:text-[56px]">
-            KEY ACTIVES NA NAGTATRABAHO
+            Ito ang laman ng bawat patak
           </h2>
           <p className="mx-auto mt-3 max-w-[620px] text-[15px] font-medium leading-[1.5] text-white/80 md:text-[17px]">
             Para sa panabong. May silbi ang bawat sangkap.

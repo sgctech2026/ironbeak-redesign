@@ -66,7 +66,7 @@ export function ProductPicker() {
             Produkto
           </p>
           <h2 className="mt-3 text-[30px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[44px] lg:text-[56px]">
-            Piliin ang Bagay sa Alaga Mo
+            Isang bote sa ensayo, isang bote bago ang laban
           </h2>
           <p className="mt-3 text-[15px] leading-[1.5] text-[#CFCBC6] md:text-[17px]">
             Ginawa para sa sabungerong Pilipino.

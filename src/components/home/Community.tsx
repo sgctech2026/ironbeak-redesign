@@ -198,7 +198,7 @@ export function Community() {
             Community
           </p>
           <h2 className="mt-3 text-[30px] font-black leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[44px] lg:text-[56px]">
-            Mula sa mga Sabungerong Pilipino
+            Sabi ng mga kapwa sabungero
           </h2>
           <p className="mt-3 text-[15px] leading-[1.5] text-white/85 md:text-[18px]">
             Tunay na feedback mula sa aming Shopee community.
@@ -325,7 +325,7 @@ export function Community() {
         {photos.length > 0 ? (
           <>
             <h3 className="mb-6 mt-12 text-center text-[22px] font-extrabold text-white md:mt-16 md:text-[32px]">
-              Mga Litrato Mula sa Community
+              Kuha mismo ng mga customer
             </h3>
             <div
               className="ib-photo-marquee relative w-full"

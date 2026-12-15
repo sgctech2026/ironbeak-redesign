@@ -177,7 +177,7 @@ export function ProblemSolution() {
           Mga Karaniwang Problema
         </p>
         <h2 className="mx-auto mt-3 max-w-[720px] text-center text-[30px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[44px] lg:text-[56px]">
-          Tugon ng Iron Beak
+          Ganito ba ang manok mo?
         </h2>
         <p className="mx-auto mt-3 max-w-[560px] text-center text-[15px] leading-[1.5] text-[#CFCBC6] md:text-[17px]">
           <span className="ib-hint-pointer">I-hover ang larawan para makita ang tugon ng Iron Beak.</span>

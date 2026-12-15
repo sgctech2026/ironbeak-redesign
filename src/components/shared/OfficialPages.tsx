@@ -42,7 +42,7 @@ export function OfficialPagesNotice() {
         <div className="flex items-start gap-3">
           <ShieldCheck size={28} className="shrink-0 text-[color:var(--ib-gold)]" aria-hidden />
           <div>
-            <h2 className="text-[20px] font-black uppercase leading-[1.15] text-white md:text-[26px]">Mag-ingat sa peke</h2>
+            <h2 className="text-[20px] font-black uppercase leading-[1.15] text-white md:text-[26px]">Siguraduhing orig ang hawak mo</h2>
             <p className="mt-1.5 text-[14px] leading-[1.6] text-white/70 md:text-[15px]">
               Ito lang ang mga official page at shop ng Iron Beak Philippines. Puwede kang mag-message sa alinman sa
               kanila. Kung iba ang nagbebenta, siguraduhin muna bago umorder.

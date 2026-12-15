@@ -155,14 +155,14 @@ export function HowItWorks() {
       >
         <span aria-hidden data-on={arrived} className="ib-ord-glow pointer-events-none absolute inset-0" />
 
-        <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(200px,240px)_1px_1fr] lg:gap-9 xl:gap-12">
+        <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(240px,290px)_1px_1fr] lg:gap-9 xl:gap-12">
           {/* Heading (+ CTA on desktop) */}
           <div className="text-center lg:text-left">
             <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[15px]">
               Paano Mag-order?
             </p>
-            <h2 className="mt-2 text-[30px] font-black leading-[1.08] tracking-tight text-white md:text-[40px] lg:text-[38px] xl:text-[42px]">
-              Tatlong Hakbang Lang
+            <h2 className="mt-2 text-[30px] font-black leading-[1.08] tracking-tight text-white md:text-[40px] lg:text-[30px] xl:text-[34px]">
+              Walang bayad hangga't hindi dumarating
             </h2>
           </div>
 
