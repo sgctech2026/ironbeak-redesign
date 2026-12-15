@@ -53,7 +53,7 @@ export function YouTubeStory() {
             {VIDEOS.map((item, i) => {
               const on = i === active;
               return (
-                <li key={item.id}>
+                <li key={item.id} className="lg:flex lg:flex-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -61,7 +61,7 @@ export function YouTubeStory() {
                       setAutoplay(true);
                     }}
                     aria-current={on || undefined}
-                    className={`group flex w-full items-center gap-3 rounded-[14px] border p-2 text-left transition-colors ${
+                    className={`group flex w-full items-center gap-3 rounded-[14px] lg:h-full border p-2 text-left transition-colors ${
                       on ? "border-[color:var(--ib-gold)] bg-white/[0.06]" : "border-white/10 bg-white/[0.03] hover:border-white/30"
                     }`}
                   >
