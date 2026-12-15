@@ -20,11 +20,6 @@ const TAB_NAME: Record<Slug, string> = {
   "power-on": "Power On",
   combo: "Combo",
 };
-/** Plain facts about each pack size (bottle sizes and the insert's dose). */
-const SUPPLY_NOTE: Partial<Record<Slug, string>> = {
-  "power-on": "1 bote = 120 mL, mga 24 kutsarita.",
-  "gamefowl-drops": "1 bote = 30 mL na dropper.",
-};
 
 const ORDER_STEPS = [
   { icon: ShoppingCart, label: "Mag-order" },
@@ -287,7 +282,6 @@ export function ShopBuyBox() {
               )}
             </div>
           )}
-          {SUPPLY_NOTE[slug] && <p className="mt-2 text-[13px] text-white/55">{SUPPLY_NOTE[slug]}</p>}
 
           <a
             href={href}
