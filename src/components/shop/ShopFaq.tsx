@@ -18,8 +18,8 @@ export function ShopFaq() {
   return (
     <div className="ib-sec ib-bg-a w-full">
       <section className="mx-auto max-w-[820px] px-5 py-12 md:px-8 md:py-16">
-        <p className="text-center text-[12px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)]">Mga madalas itanong</p>
-        <h2 className="mt-2 text-center text-[26px] font-black uppercase leading-[1.1] text-white md:text-[34px]">May duda ka pa? Sagot na namin.</h2>
+        <p className="text-center text-[12px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)]">May tanong?</p>
+        <h2 className="mt-2 text-center text-[26px] font-black uppercase leading-[1.1] text-white md:text-[34px]">Mga madalas itanong</h2>
         <div className="mt-7">
           <Accordion items={toAccordionItems(rows)} tone="onDark" defaultOpenIndex={null} />
         </div>
