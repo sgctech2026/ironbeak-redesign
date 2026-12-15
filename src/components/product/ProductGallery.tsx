@@ -61,6 +61,7 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
   const [paused, setPaused] = useState(false);
   const stripRef = useRef<HTMLDivElement | null>(null);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     setSelected(list[0]?.src ?? null);
@@ -127,7 +128,7 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
     return (
       <div>
         <div className="aspect-square w-full animate-pulse rounded-[var(--ib-radius)] bg-[color:var(--ib-surface-2)] motion-reduce:animate-none" />
-        <div className="mt-2 flex gap-2">
+        <div className="mt-2 hidden gap-2 md:flex">
           {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
@@ -140,15 +141,36 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
   }
 
   const current = list.find((m) => m.src === selected) ?? null;
+  const currentIndex = Math.max(0, list.findIndex((m) => m.src === selected));
+  const step = (dir: 1 | -1) => {
+    if (list.length < 2) return;
+    setSelected(list[(currentIndex + dir + list.length) % list.length].src);
+    pauseFor(5000);
+  };
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    // Horizontal swipe only; a mostly vertical move is the page scrolling.
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    step(dx < 0 ? 1 : -1);
+  };
   const mainSrc = current && current.type === "image" && !failed[current.src] ? current.src : null;
 
   return (
     <div>
       <div
-        className="overflow-hidden rounded-[var(--ib-radius)] bg-[color:var(--ib-surface)]"
+        className="relative touch-pan-y overflow-hidden rounded-[var(--ib-radius)] bg-[color:var(--ib-surface)]"
         style={{ boxShadow: "0 0 60px rgba(255,193,7,0.10)" }}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
       >
         {current && current.type === "video" ? (
           <VideoStage key={current.src} item={current} />
@@ -165,10 +187,36 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
         ) : (
           <ImagePlaceholder label={`${productName} — main`} aspect="square" />
         )}
+
+        {/* Mobile: dots instead of the thumbnail strip */}
+        {list.length > 1 && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center md:hidden">
+            <div
+              className="pointer-events-auto flex items-center gap-1.5 rounded-full px-2.5 py-1.5"
+              style={{ background: "rgba(0,0,0,0.45)", backdropFilter: "blur(4px)" }}
+            >
+              {list.map((m, i) => (
+                <button
+                  key={m.src + i}
+                  type="button"
+                  onClick={() => {
+                    setSelected(m.src);
+                    pauseFor(5000);
+                  }}
+                  aria-label={`${m.type === "video" ? "Video" : "Larawan"} ${i + 1} sa ${list.length}`}
+                  aria-current={i === currentIndex}
+                  className={`h-2 rounded-full transition-all duration-200 ${
+                    i === currentIndex ? "w-5 bg-[color:var(--ib-gold)]" : "w-2 bg-white/50"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {list.length > 1 && (
-        <div className="mt-4 flex items-center gap-2">
+        <div className="mt-4 hidden items-center gap-2 md:flex">
           {/* Left Arrow */}
           <button
             type="button"
