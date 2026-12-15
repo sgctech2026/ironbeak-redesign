@@ -180,14 +180,6 @@ export function ShopBuyBox() {
               ))}
             </ul>
           )}
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {["Bayad pagdating", "May tawag muna"].map((c) => (
-              <li key={c} className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(255,193,7,0.22)] bg-[rgba(255,193,7,0.06)] px-3 py-1 text-[12px] font-bold text-white">
-                <Check size={13} strokeWidth={3} className="text-[color:var(--ib-gold)]" aria-hidden />
-                {c}
-              </li>
-            ))}
-          </ul>
 
           {/* Product */}
           <p className="mt-5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[color:var(--ib-gold)]">1. Piliin ang produkto</p>
