@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { ImageIcon, PlayCircle, Star } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, ImageIcon, PlayCircle, Star } from "lucide-react";
 import { SHOPEE_RATING } from "@/components/home/Community";
 import { SHOW_PROOF_PLACEHOLDERS, TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
 import { useTestimonials } from "@/hooks/useTestimonials";
@@ -23,6 +23,29 @@ export function ShopProof() {
     [withPhoto],
   );
   const showVideos = TESTIMONIAL_VIDEOS.length > 0 || SHOW_PROOF_PLACEHOLDERS;
+
+  // Video row: arrows on both sides (swipe still works), disabled at each end.
+  const rowRef = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const updateEdge = useCallback(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+  }, []);
+  useEffect(() => {
+    updateEdge();
+    window.addEventListener("resize", updateEdge);
+    return () => window.removeEventListener("resize", updateEdge);
+  }, [updateEdge]);
+  const scrollRow = (dir: 1 | -1) => {
+    const el = rowRef.current;
+    if (!el) return;
+    const item = el.querySelector("li");
+    const stepPx = item ? item.getBoundingClientRect().width + 12 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * stepPx, behavior: "smooth" });
+  };
+  const arrowCls =
+    "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-[color:var(--ib-gold)] bg-black/70 text-[color:var(--ib-gold)] backdrop-blur-sm transition-opacity hover:bg-black/85 disabled:pointer-events-none disabled:opacity-0";
 
   return (
     <div id="mga-review" className="ib-sec ib-bg-b w-full scroll-mt-[90px]">
@@ -77,7 +100,18 @@ export function ShopProof() {
         {showVideos && (
           <div className="mt-10">
             <h3 className="text-center text-[18px] font-black uppercase text-white md:text-[22px]">Sa video</h3>
-            <ul className="-mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 md:mx-0 md:px-0 [scrollbar-width:thin]">
+            <div className="relative mt-4">
+            <button type="button" onClick={() => scrollRow(-1)} disabled={edge.start} aria-label="Nakaraang video" className={`${arrowCls} left-0 md:-left-2`}>
+              <ChevronLeft size={22} />
+            </button>
+            <button type="button" onClick={() => scrollRow(1)} disabled={edge.end} aria-label="Susunod na video" className={`${arrowCls} right-0 md:-right-2`}>
+              <ChevronRight size={22} />
+            </button>
+            <ul
+              ref={rowRef}
+              onScroll={updateEdge}
+              className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:scroll-px-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               {TESTIMONIAL_VIDEOS.length > 0
                 ? TESTIMONIAL_VIDEOS.map((v, i) => (
                     <li key={v.src} className="w-[180px] shrink-0 snap-start md:w-[200px]">
@@ -99,6 +133,7 @@ export function ShopProof() {
                     </li>
                   ))}
             </ul>
+            </div>
           </div>
         )}
 
