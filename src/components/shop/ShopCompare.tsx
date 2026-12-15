@@ -17,9 +17,9 @@ export function ShopCompare() {
       <section className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[13px] md:tracking-[0.16em]">
-            Hindi sigurado?
+            Alin ang para sa'yo?
           </p>
-          <h2 className="mt-2 text-[26px] font-black uppercase leading-[1.1] text-white md:text-[36px]">Alin ang para sa'yo?</h2>
+          <h2 className="mt-2 text-[26px] font-black uppercase leading-[1.1] text-white md:text-[36px]">Isang bote sa ensayo, isang bote bago ang laban</h2>
         </div>
 
         <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 md:mt-8 md:gap-5">
