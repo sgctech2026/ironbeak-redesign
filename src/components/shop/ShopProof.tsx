@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, ImageIcon, MessageCircle, PlayCircle, Star, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageIcon, MessageCircle, PlayCircle, Star, X } from "lucide-react";
 import { SHOPEE_RATING } from "@/components/home/Community";
 import { MESSENGER_SHOTS, SHOW_PROOF_PLACEHOLDERS, TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
 import { useTestimonials } from "@/hooks/useTestimonials";
@@ -81,10 +81,6 @@ export function ShopProof() {
                       <p className="mt-2 line-clamp-5 text-[14px] leading-[1.5] text-white/90">“{t.body}”</p>
                       <p className="mt-auto pt-3 text-[13px] font-bold text-white">
                         {t.author ?? "Customer"}
-                        <span className="ml-1.5 inline-flex items-center gap-1 font-semibold text-[color:var(--ib-success)]">
-                          <Check size={12} strokeWidth={3} aria-hidden />
-                          Verified buyer
-                        </span>
                       </p>
                     </div>
                   </li>
