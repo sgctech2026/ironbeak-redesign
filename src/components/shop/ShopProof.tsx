@@ -71,7 +71,6 @@ export function ShopProof() {
         {/* Customer videos: endless loop; tap one to play it in a popup */}
         {showVideos && (
           <div className="mt-8">
-            <h3 className="text-center text-[18px] font-black uppercase text-white md:text-[22px]">Sa video</h3>
             {TESTIMONIAL_VIDEOS.length > 0 ? (
               <div className="ib-photo-marquee -mx-5 mt-4 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${TESTIMONIAL_VIDEOS.length * 6}s` }}>
                 <ul className="ib-photo-track !gap-0 py-1" style={openVideo != null ? { animationPlayState: "paused" } : undefined}>
