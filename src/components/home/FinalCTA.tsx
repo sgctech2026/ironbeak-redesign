@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, PhoneCall, ShieldCheck, ShoppingCart, Truck, Wallet } from "lucide-react";
+import { ChevronRight, Package, PhoneCall, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
 import { HERO_SLIDES } from "@/config/draft-content";
 import { useCatalog } from "@/hooks/useCatalog";
 import { peso } from "@/lib/format";
@@ -14,7 +14,7 @@ const SPARKS = [
 
 const PROOF = [
   { icon: Truck, label: "COD Nationwide" },
-  { icon: Wallet, label: "Bayad Pagdating" },
+  { icon: Package, label: "Bayad Pagdating" },
   { icon: PhoneCall, label: "Tatawagan Muna" },
   { icon: ShieldCheck, label: "Sariwa at Selyado" },
 ];
@@ -58,25 +58,27 @@ export function FinalCTA() {
         <div className="relative grid items-center gap-6 px-6 pb-8 pt-10 md:grid-cols-[1.15fr_1fr] md:gap-8 md:px-12 md:py-14 lg:px-16 lg:py-16">
           {/* Copy */}
           <div className="order-2 text-center md:order-1 md:text-left">
-            <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:justify-start md:text-[15px] md:tracking-[0.14em] lg:text-[17px] md:before:hidden">
+            <p className="flex items-center justify-center gap-4 text-[11px] font-extrabold uppercase tracking-[0.28em] text-white md:justify-start md:text-[14px] md:tracking-[0.34em]">
               Huling Hakbang na Lang
+              <span aria-hidden className="hidden h-[2px] w-16 bg-[color:var(--ib-gold)] md:block lg:w-24" />
             </p>
             <h2 className="mt-3 text-[34px] font-black uppercase italic leading-[1.02] tracking-tight md:text-[44px] lg:text-[56px]">
               <span className="ib-text-steel md:whitespace-nowrap">Simulan Na Ang</span>
               <br />
               <span className="ib-text-gold md:whitespace-nowrap">Paghahanda Ngayon</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-[460px] text-[15px] leading-[1.55] text-white/85 md:mx-0 md:text-[18px]">
+            <p className="mx-auto mt-4 max-w-[520px] text-[15px] font-medium leading-[1.55] text-white md:mx-0 md:text-[19px]">
               Order ngayon, bayad pagdating. Padala sa buong Pilipinas, at tatawagan ka muna namin bago ipadala.
             </p>
 
             {from != null && (
-              <p className="mt-5 flex items-baseline justify-center gap-2.5 md:justify-start">
-                <span className="text-[14px] font-extrabold uppercase tracking-[0.04em] text-white">Mula</span>
-                <span className="ib-text-gold text-[40px] font-black italic leading-none md:text-[48px]">
-                  {peso(from)}
-                </span>
-              </p>
+              <div className="mt-6 flex justify-center md:justify-start">
+                {/* Slanted red price tag */}
+                <p className="inline-flex -skew-x-[12deg] items-center gap-3 rounded-[14px] border border-[rgba(255,120,90,0.45)] bg-[linear-gradient(135deg,#c4160e_0%,#8a0b07_55%,#5a0604_100%)] px-6 py-2.5 shadow-[0_10px_30px_rgba(120,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.18)] md:px-8 md:py-3">
+                  <span className="skew-x-[12deg] text-[14px] font-extrabold uppercase italic tracking-[0.04em] text-white md:text-[18px]">Mula</span>
+                  <span className="ib-text-gold skew-x-[12deg] text-[40px] font-black italic leading-none md:text-[56px]">{peso(from)}</span>
+                </p>
+              </div>
             )}
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
@@ -96,11 +98,14 @@ export function FinalCTA() {
               </Link>
             </div>
 
-            <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-3 md:flex md:flex-wrap md:gap-x-6">
-              {PROOF.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center justify-center gap-2 md:justify-start">
-                  <Icon size={18} strokeWidth={2.25} className="shrink-0 text-[color:var(--ib-gold)]" aria-hidden />
-                  <span className="text-[12px] font-bold uppercase tracking-[0.04em] text-white/90 md:text-[13px]">{label}</span>
+            <ul className="mt-8 grid grid-cols-2 gap-y-4 md:flex md:items-center">
+              {PROOF.map(({ icon: Icon, label }, i) => (
+                <li
+                  key={label}
+                  className={`flex items-center justify-center gap-2.5 px-2 md:justify-start md:px-5 ${i === 0 ? "md:pl-0" : "md:border-l md:border-[color:var(--ib-gold)]/50"}`}
+                >
+                  <Icon size={30} strokeWidth={1.9} className="shrink-0 text-[color:var(--ib-gold)]" aria-hidden />
+                  <span className="max-w-[110px] text-left text-[12px] font-extrabold uppercase leading-[1.2] tracking-[0.03em] text-white md:text-[13px]">{label}</span>
                 </li>
               ))}
             </ul>
