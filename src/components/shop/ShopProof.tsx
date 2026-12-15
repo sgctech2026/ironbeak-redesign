@@ -4,14 +4,6 @@ import { SHOPEE_RATING } from "@/components/home/Community";
 import { MESSENGER_SHOTS, SHOW_PROOF_PLACEHOLDERS, TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
 import { useTestimonials } from "@/hooks/useTestimonials";
 
-const FILTERS = [
-  { key: "all", label: "Lahat" },
-  { key: "gamefowl-drops", label: "Drops" },
-  { key: "power-on", label: "Power On" },
-  { key: "combo", label: "Combo" },
-] as const;
-type FilterKey = (typeof FILTERS)[number]["key"];
-
 function Placeholder({ icon: Icon, label, className }: { icon: typeof ImageIcon; label: string; className: string }) {
   return (
     <div className={`flex shrink-0 flex-col items-center justify-center gap-2 rounded-[16px] border-2 border-dashed border-white/20 bg-white/[0.03] p-3 text-center ${className}`}>
@@ -24,7 +16,6 @@ function Placeholder({ icon: Icon, label, className }: { icon: typeof ImageIcon;
 /** Reviews with photos, customer videos and Messenger screenshots. */
 export function ShopProof() {
   const { testimonials } = useTestimonials();
-  const [filter, setFilter] = useState<FilterKey>("all");
   const [shot, setShot] = useState<number | null>(null);
   const n = MESSENGER_SHOTS.length;
   const step = useCallback((d: number) => setShot((i) => (i == null ? i : (i + d + n) % n)), [n]);
@@ -47,8 +38,8 @@ export function ShopProof() {
 
   const withPhoto = useMemo(() => testimonials.filter((t) => t.body?.trim() && t.image_url), [testimonials]);
   const cards = useMemo(
-    () => (filter === "all" ? withPhoto : withPhoto.filter((t) => t.product_id === filter)).slice(0, 12),
-    [withPhoto, filter],
+    () => withPhoto.slice(0, 12),
+    [withPhoto],
   );
   const showVideos = TESTIMONIAL_VIDEOS.length > 0 || SHOW_PROOF_PLACEHOLDERS;
   const showChats = MESSENGER_SHOTS.length > 0 || SHOW_PROOF_PLACEHOLDERS;
@@ -69,26 +60,9 @@ export function ShopProof() {
           </p>
         </div>
 
-        <div role="tablist" aria-label="Salain ang review" className="mt-6 flex flex-wrap justify-center gap-2">
-          {FILTERS.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              role="tab"
-              aria-selected={filter === f.key}
-              onClick={() => setFilter(f.key)}
-              className={`rounded-full border px-4 py-1.5 text-[13px] font-bold transition-colors ${
-                filter === f.key ? "border-white bg-white text-black" : "border-white/20 text-white/80 hover:border-white/50"
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
         {/* Review cards with photos: endless loop */}
         {cards.length > 0 && (
-          <div key={filter} className="ib-photo-marquee -mx-5 mt-6 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${cards.length * 6}s` }}>
+          <div className="ib-photo-marquee -mx-5 mt-8 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${cards.length * 6}s` }}>
             <ul className="ib-photo-track !gap-0 py-1">
               {[0, 1].map((copy) =>
                 cards.map((t) => (
