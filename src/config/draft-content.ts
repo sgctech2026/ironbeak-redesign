@@ -198,8 +198,8 @@ export const WHY_IRONBEAK = [
   },
   {
     n: '03',
-    problem: 'Bagsak sa Panahon',
-    problemDesc: 'Nanghihina at nananamlay tuwing malamig o umuulan.',
+    problem: 'Madaling Magkasakit',
+    problemDesc: 'Sipon, halak, at panghihina na dumarami tuwing malamig o umuulan.',
     solution: 'Suporta sa Resistensya',
     solutionDesc: 'Tumutulong sa depensa ng katawan laban sa pabago-bagong panahon.'
   },
