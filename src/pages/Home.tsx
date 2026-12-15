@@ -1,0 +1,34 @@
+import { Hero } from "@/components/home/Hero";
+import { TrustStrip } from "@/components/home/TrustStrip";
+import { ProblemSolution } from "@/components/home/ProblemSolution";
+import { ProductPicker } from "@/components/home/ProductPicker";
+import { Benefits } from "@/components/home/Benefits";
+import { Community } from "@/components/home/Community";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { HomeFaq } from "@/components/home/HomeFaq";
+import { FinalCTA } from "@/components/home/FinalCTA";
+
+/**
+ * Order follows the buyer's decision: hook -> proof -> recognise the problem ->
+ * see products and price -> believe (ingredients,
+ * reviews) -> lose the COD fear (steps, FAQ) -> order.
+ * Section backgrounds alternate A/B so neighbours never match.
+ */
+export function HomePage() {
+  return (
+    <>
+      <Hero />
+      <TrustStrip />
+      <ProblemSolution />
+      <ProductPicker />
+      <Benefits />
+      <Community />
+      <HowItWorks />
+      <HomeFaq />
+      <FinalCTA />
+      {/* The legal disclaimer lives in the footer's bottom bar. */}
+    </>
+  );
+}
+
+export default HomePage;

@@ -1,0 +1,194 @@
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ChevronRight, Package, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import { HERO_STATS, HERO_SLIDES } from "@/config/draft-content";
+import { HeroCoverflow } from "@/components/home/HeroCoverflow";
+import { useCatalog } from "@/hooks/useCatalog";
+import { peso } from "@/lib/format";
+
+type Ember = {
+  id: number;
+  size: number;
+  left: string;
+  top: string;
+  color: string;
+  duration: string;
+  delay: string;
+  drift: string;
+  opacity: number;
+};
+
+const STAT_ICONS = [ShieldCheck, Package, Truck];
+
+export function Hero() {
+  const [active, setActive] = useState(0);
+  const currentSlide = HERO_SLIDES[active];
+
+  // Lowest single-unit price of the product on the active slide.
+  const { products, variants } = useCatalog();
+  const slidePrice = (() => {
+    const product = products.find((p) => p.slug === currentSlide.slug);
+    if (!product) return null;
+    const prices = variants
+      .filter((v) => v.product_id === product.id && v.qty === 1 && v.price != null)
+      .map((v) => v.price as number);
+    return prices.length ? Math.min(...prices) : null;
+  })();
+
+  // Random values differ between server and client, so build them after mount.
+  const [embers, setEmbers] = useState<Ember[]>([]);
+  useEffect(() => {
+    setEmbers(Array.from({ length: 85 }).map((_, i) => ({
+      id: i,
+      size: Math.random() * 3 + 1,
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      color: i % 4 === 0 ? "var(--ib-gold)" : i % 4 === 1 ? "#FF3B30" : i % 4 === 2 ? "#FF8C00" : "#B30D0D",
+      duration: `${4 + Math.random() * 8}s`,
+      delay: `${Math.random() * -10}s`,
+      drift: `${-15 - Math.random() * 30}px`,
+      opacity: 0.15 + Math.random() * 0.45
+    })));
+  }, []);
+
+  return (
+    <section className="ib-bg-hero relative w-full overflow-hidden">
+      {/* Background Layers: Solid Black Base -> Ember Field */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        {/* Ember/Spark Field */}
+        <div className="absolute inset-0 overflow-hidden">
+          {embers.map((ember) => (
+            <div
+              key={ember.id}
+              className="ib-ember-spark absolute rounded-full"
+              style={{
+                width: `${ember.size}px`,
+                height: `${ember.size}px`,
+                left: ember.left,
+                top: ember.top,
+                backgroundColor: ember.color,
+                boxShadow: `0 0 ${ember.size * 3}px ${ember.color}`,
+                "--duration": ember.duration,
+                "--delay": ember.delay,
+                "--ember-drift": ember.drift,
+                "--ember-opacity": ember.opacity,
+              } as any}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="relative mx-auto flex min-h-[520px] max-w-[1320px] flex-col items-center gap-6 px-5 py-10 md:min-h-[640px] md:grid md:grid-cols-12 md:items-center md:gap-10 md:px-10 md:pt-12 md:pb-20">
+          {/* Carousel first on mobile; moves to right column on desktop */}
+          <div className="order-1 relative flex w-full min-w-0 items-center justify-center overflow-x-clip md:order-2 md:col-span-6">
+            <div className="relative w-full">
+              <HeroCoverflow active={active} setActive={setActive} />
+            </div>
+          </div>
+
+          {/* Info block below the carousel on mobile; left column on desktop */}
+          <div className="order-2 text-center md:order-1 md:col-span-6 md:text-left">
+            <span className="inline-flex items-center rounded-[10px] border-2 border-[color:var(--ib-cta)] bg-black/40 px-3.5 py-0.5 text-[15px] font-black italic leading-[1.5] text-white shadow-[0_0_16px_rgba(255,59,48,0.4)] md:text-[19px]">
+              {currentSlide.volume}
+            </span>
+
+            <div className="relative mt-3 min-h-[76px] md:min-h-[96px] lg:min-h-[132px]">
+              <h1 className="text-[36px] font-black uppercase italic leading-[1.02] tracking-tight md:text-[44px] lg:text-[62px]">
+                {currentSlide.headline.split(" — ").map((part, i, arr) => (
+                  <span key={i} className={i === 1 ? "ib-text-gold" : "ib-text-steel"}>
+                    {part}
+                    {i < arr.length - 1 ? " — " : ""}
+                    {i < arr.length - 1 && <br />}
+                  </span>
+                ))}
+              </h1>
+            </div>
+
+            <div className="mt-4 min-h-[48px] md:mt-5">
+              <p className="mx-auto max-w-[460px] text-[15px] font-medium leading-[1.5] text-[#E4E1DC] md:mx-0 md:max-w-[520px] md:border-l-[3px] md:border-[color:var(--ib-cta)] md:pl-5 md:text-[18px] lg:text-[19px]">
+                {currentSlide.description}
+              </p>
+            </div>
+
+            {/* Price + COD cue */}
+            <div className="mt-6 flex min-h-[48px] flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-start md:gap-x-5">
+              {slidePrice != null && (
+                <span className="flex items-baseline gap-3">
+                  <span className="text-[15px] font-extrabold uppercase tracking-[0.04em] text-white md:text-[17px]">
+                    Mula
+                  </span>
+                  <span className="ib-text-gold text-[40px] font-black italic leading-none md:text-[48px]">
+                    {peso(slidePrice)}
+                  </span>
+                </span>
+              )}
+              {slidePrice != null && (
+                <span aria-hidden className="hidden h-9 w-px bg-[rgba(255,255,255,0.7)] md:block" />
+              )}
+              <span className="flex items-center gap-2.5">
+                <span className="rounded-[6px] bg-[color:var(--ib-red)] px-2 py-0.5 text-[13px] font-extrabold uppercase tracking-[0.04em] text-white md:text-[15px]">
+                  COD
+                </span>
+                <span className="text-[14px] font-medium text-white md:text-[16px]">
+                  Bayad pagdating ng padala
+                </span>
+              </span>
+            </div>
+
+            <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:gap-4">
+              <Link
+                to="/product/$slug"
+                params={{ slug: currentSlide.slug }}
+                className="ib-shimmer ib-pulse-glow inline-flex min-h-[58px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-8 text-[16px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 lg:px-10 lg:text-[17px]"
+              >
+                <ShoppingCart size={22} strokeWidth={2.5} aria-hidden />
+                I-Order (COD)
+              </Link>
+              <Link
+                to="/products"
+                className="group inline-flex min-h-[58px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full border-2 border-[color:var(--ib-gold)] px-7 text-[16px] font-extrabold uppercase tracking-[0.04em] text-[color:var(--ib-gold)] transition-colors duration-150 hover:bg-[color:var(--ib-gold)] hover:text-black lg:text-[17px]"
+              >
+                Tingnan ang Produkto
+                <ChevronRight
+                  size={22}
+                  strokeWidth={3}
+                  className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+                  aria-hidden
+                />
+              </Link>
+            </div>
+
+            <dl className="mt-8 flex items-stretch justify-center md:justify-start">
+              {HERO_STATS.map((s, i) => {
+                const Icon = STAT_ICONS[i] ?? ShieldCheck;
+                return (
+                  <div
+                    key={s.caption}
+                    className={`flex flex-col items-center gap-1.5 px-3 text-center md:flex-row md:gap-3 md:px-5 md:text-left ${
+                      i === 0 ? "md:pl-0" : "md:border-l md:border-[rgba(255,255,255,0.28)]"
+                    }`}
+                  >
+                    <Icon
+                      strokeWidth={2}
+                      className="size-7 shrink-0 text-[color:var(--ib-gold)] md:size-9"
+                      aria-hidden
+                    />
+                    <div className="flex flex-col-reverse">
+                      <dt className="mt-1 text-[11px] font-medium uppercase leading-[1.2] tracking-[0.04em] text-white/85 md:text-[13px]">
+                        {s.caption}
+                      </dt>
+                      <dd className="whitespace-nowrap text-[16px] font-black uppercase leading-none tracking-tight text-[color:var(--ib-gold)] md:text-[20px]">
+                        {s.value}
+                      </dd>
+                    </div>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
+      </div>
+    </section>
+  );
+}
+
+export default Hero;
