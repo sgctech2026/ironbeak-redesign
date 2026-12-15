@@ -1,3 +1,4 @@
+import { YouTubeStory } from "@/components/home/YouTubeStory";
 import { MessengerShots } from "@/components/shared/MessengerShots";
 import { OfficialPagesNotice } from "@/components/shared/OfficialPages";
 import { Hero } from "@/components/home/Hero";
@@ -24,6 +25,7 @@ export function HomePage() {
       <ProblemSolution />
       <ProductPicker />
       <Benefits />
+      <YouTubeStory />
       <Community />
       <MessengerShots className="bg-[color:var(--ib-bg)]" />
       <HowItWorks />
