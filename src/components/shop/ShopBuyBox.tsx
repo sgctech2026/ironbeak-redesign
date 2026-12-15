@@ -117,7 +117,7 @@ export function ShopBuyBox() {
       className="w-full scroll-mt-[90px] bg-[color:var(--ib-bg)]"
       style={{ backgroundImage: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(179,13,13,0.28), transparent 70%)" }}
     >
-      <section ref={boxRef} className="mx-auto max-w-[1200px] px-5 pb-12 pt-6 md:grid md:grid-cols-12 md:items-start md:gap-10 md:px-8 md:pb-16 md:pt-7">
+      <section ref={boxRef} className="mx-auto max-w-[1200px] px-5 pb-12 pt-6 md:grid md:grid-cols-12 md:items-stretch md:gap-10 md:px-8 md:pb-16 md:pt-7">
         {/* Gallery */}
         <div className="md:col-span-6">
           <div className="md:sticky md:top-[100px]">
