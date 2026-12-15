@@ -66,39 +66,9 @@ export function ShopProof() {
           </p>
         </div>
 
-        {/* Review cards with photos: endless loop */}
-        {cards.length > 0 && (
-          <div className="ib-photo-marquee -mx-5 mt-8 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${cards.length * 6}s` }}>
-            <ul className="ib-photo-track !gap-0 py-1">
-              {[0, 1].map((copy) =>
-                cards.map((t) => (
-                  <li
-                    key={`${t.id}-${copy}`}
-                    aria-hidden={copy === 1 || undefined}
-                    className="mr-3 flex w-[250px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-white/10 bg-[color:var(--ib-surface)] md:mr-4 md:w-[260px]"
-                  >
-                    <img src={t.image_url!} alt={copy === 0 ? `Larawan mula kay ${t.author ?? "customer"}` : ""} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                    <div className="flex flex-1 flex-col p-4">
-                      <div className="flex gap-0.5" aria-label="5 bituin">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} size={13} className="fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" aria-hidden />
-                        ))}
-                      </div>
-                      <p className="mt-2 line-clamp-5 text-[14px] leading-[1.5] text-white/90">“{t.body}”</p>
-                      <p className="mt-auto pt-3 text-[13px] font-bold text-white">
-                        {t.author ?? "Customer"}
-                      </p>
-                    </div>
-                  </li>
-                )),
-              )}
-            </ul>
-          </div>
-        )}
-
         {/* Customer videos */}
         {showVideos && (
-          <div className="mt-10">
+          <div className="mt-8">
             <h3 className="text-center text-[18px] font-black uppercase text-white md:text-[22px]">Sa video</h3>
             <div className="relative mt-4">
             <button type="button" onClick={() => scrollRow(-1)} disabled={edge.start} aria-label="Nakaraang video" className={`${arrowCls} left-0 md:-left-2`}>
@@ -137,6 +107,36 @@ export function ShopProof() {
           </div>
         )}
 
+
+        {/* Review cards with photos: endless loop */}
+        {cards.length > 0 && (
+          <div className="ib-photo-marquee -mx-5 mt-10 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${cards.length * 6}s` }}>
+            <ul className="ib-photo-track !gap-0 py-1">
+              {[0, 1].map((copy) =>
+                cards.map((t) => (
+                  <li
+                    key={`${t.id}-${copy}`}
+                    aria-hidden={copy === 1 || undefined}
+                    className="mr-3 flex w-[250px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-white/10 bg-[color:var(--ib-surface)] md:mr-4 md:w-[260px]"
+                  >
+                    <img src={t.image_url!} alt={copy === 0 ? `Larawan mula kay ${t.author ?? "customer"}` : ""} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                    <div className="flex flex-1 flex-col p-4">
+                      <div className="flex gap-0.5" aria-label="5 bituin">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star key={i} size={13} className="fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" aria-hidden />
+                        ))}
+                      </div>
+                      <p className="mt-2 line-clamp-5 text-[14px] leading-[1.5] text-white/90">“{t.body}”</p>
+                      <p className="mt-auto pt-3 text-[13px] font-bold text-white">
+                        {t.author ?? "Customer"}
+                      </p>
+                    </div>
+                  </li>
+                )),
+              )}
+            </ul>
+          </div>
+        )}
       </section>
 
     </div>
