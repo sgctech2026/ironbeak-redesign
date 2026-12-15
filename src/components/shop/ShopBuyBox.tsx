@@ -4,11 +4,9 @@ import { Skeleton, CatalogErrorCard } from "@/components/catalog/CatalogStates";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PRODUKTO_IMAGES } from "@/components/home/ProductPicker";
 import { SHOPEE_RATING } from "@/components/home/Community";
-import { GALLERY_VIDEOS_BY_SLUG } from "@/config/combo-media";
 import { PRODUCT_SOLO_IMAGES } from "@/config/product-images";
 import { BENEFITS_BY_SLUG } from "@/config/draft-content";
 import { PRODUCT_DESCRIPTIONS } from "@/config/product-descriptions";
-import { TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
 import { useOffer } from "@/context/OfferContext";
 import { useSearch } from "@tanstack/react-router";
 import { trackPixel } from "@/lib/meta-pixel";
@@ -28,11 +26,6 @@ const SUPPLY_NOTE: Partial<Record<Slug, string>> = {
   "power-on": "1 bote = 120 mL, mga 24 kutsarita.",
   "gamefowl-drops": "1 bote = 30 mL na dropper.",
 };
-
-/** Two short customer videos (under 1 MB each) shown at the end of every product gallery. */
-const CUSTOMER_GALLERY_VIDEOS = [TESTIMONIAL_VIDEOS[2], TESTIMONIAL_VIDEOS[3]]
-  .filter(Boolean)
-  .map((v) => ({ src: v.src, poster: v.poster }));
 
 const ORDER_STEPS = [
   { icon: ShoppingCart, label: "Mag-order" },
@@ -140,7 +133,6 @@ export function ShopBuyBox() {
                 key={slug}
                 productName={TAB_NAME[slug]}
                 images={images}
-                videos={[...(GALLERY_VIDEOS_BY_SLUG[slug] ?? []), ...CUSTOMER_GALLERY_VIDEOS]}
                 loading={loading}
               />
             )}
