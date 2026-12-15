@@ -24,9 +24,10 @@ export function ShopProof() {
   );
   const showVideos = TESTIMONIAL_VIDEOS.length > 0 || SHOW_PROOF_PLACEHOLDERS;
 
-  // Video row: arrows on both sides (swipe still works), disabled at each end.
+  // Review row: arrows on both sides (swipe still works), disabled at each end.
   const rowRef = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
+  const [playing, setPlaying] = useState(0);
   const updateEdge = useCallback(() => {
     const el = rowRef.current;
     if (!el) return;
@@ -36,7 +37,7 @@ export function ShopProof() {
     updateEdge();
     window.addEventListener("resize", updateEdge);
     return () => window.removeEventListener("resize", updateEdge);
-  }, [updateEdge]);
+  }, [updateEdge, cards.length]);
   const scrollRow = (dir: 1 | -1) => {
     const el = rowRef.current;
     if (!el) return;
@@ -66,74 +67,77 @@ export function ShopProof() {
           </p>
         </div>
 
-        {/* Customer videos */}
+        {/* Customer videos: endless loop, stops while one is playing */}
         {showVideos && (
           <div className="mt-8">
             <h3 className="text-center text-[18px] font-black uppercase text-white md:text-[22px]">Sa video</h3>
-            <div className="relative mt-4">
-            <button type="button" onClick={() => scrollRow(-1)} disabled={edge.start} aria-label="Nakaraang video" className={`${arrowCls} left-0 md:-left-2`}>
+            {TESTIMONIAL_VIDEOS.length > 0 ? (
+              <div className="ib-photo-marquee -mx-5 mt-4 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${TESTIMONIAL_VIDEOS.length * 6}s` }}>
+                <ul className="ib-photo-track !gap-0 py-1" style={playing > 0 ? { animationPlayState: "paused" } : undefined}>
+                  {[0, 1].map((copy) =>
+                    TESTIMONIAL_VIDEOS.map((v, i) => (
+                      <li key={`${v.src}-${copy}`} aria-hidden={copy === 1 || undefined} className="mr-3 w-[180px] shrink-0 md:mr-4 md:w-[200px]">
+                        <video
+                          src={v.poster ? v.src : `${v.src}#t=0.1`}
+                          poster={v.poster}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          tabIndex={copy === 1 ? -1 : undefined}
+                          onPlay={() => setPlaying((n) => n + 1)}
+                          onPause={() => setPlaying((n) => Math.max(0, n - 1))}
+                          aria-label={copy === 0 ? `Video ng customer ${i + 1}` : undefined}
+                          className="aspect-[9/16] w-full rounded-[16px] border border-white/10 bg-black object-cover"
+                        />
+                        {v.name && <p className="mt-1.5 text-center text-[13px] font-bold text-white">{v.name}</p>}
+                      </li>
+                    )),
+                  )}
+                </ul>
+              </div>
+            ) : (
+              <ul className="-mx-5 mt-4 flex gap-3 overflow-x-auto px-5 md:mx-0 md:px-0">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <li key={i} className="w-[150px] shrink-0 md:w-[170px]">
+                    <Placeholder icon={PlayCircle} label="Testimonial video (9:16)" className="aspect-[9/16] w-full" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
+        {/* Review cards with photos: arrows on both sides, swipe still works */}
+        {cards.length > 0 && (
+          <div className="relative mt-10">
+            <button type="button" onClick={() => scrollRow(-1)} disabled={edge.start} aria-label="Nakaraang review" className={`${arrowCls} left-0 md:-left-2`}>
               <ChevronLeft size={22} />
             </button>
-            <button type="button" onClick={() => scrollRow(1)} disabled={edge.end} aria-label="Susunod na video" className={`${arrowCls} right-0 md:-right-2`}>
+            <button type="button" onClick={() => scrollRow(1)} disabled={edge.end} aria-label="Susunod na review" className={`${arrowCls} right-0 md:-right-2`}>
               <ChevronRight size={22} />
             </button>
             <ul
               ref={rowRef}
               onScroll={updateEdge}
-              className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:scroll-px-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 py-1 md:mx-0 md:gap-4 md:scroll-px-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {TESTIMONIAL_VIDEOS.length > 0
-                ? TESTIMONIAL_VIDEOS.map((v, i) => (
-                    <li key={v.src} className="w-[180px] shrink-0 snap-start md:w-[200px]">
-                      <video
-                        src={v.poster ? v.src : `${v.src}#t=0.1`}
-                        poster={v.poster}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        aria-label={`Video ng customer ${i + 1}`}
-                        className="aspect-[9/16] w-full rounded-[16px] border border-white/10 bg-black object-cover"
-                      />
-                      {v.name && <p className="mt-1.5 text-center text-[13px] font-bold text-white">{v.name}</p>}
-                    </li>
-                  ))
-                : Array.from({ length: 5 }).map((_, i) => (
-                    <li key={i} className="w-[150px] shrink-0 md:w-[170px]">
-                      <Placeholder icon={PlayCircle} label="Testimonial video (9:16)" className="aspect-[9/16] w-full" />
-                    </li>
-                  ))}
-            </ul>
-            </div>
-          </div>
-        )}
-
-
-        {/* Review cards with photos: endless loop */}
-        {cards.length > 0 && (
-          <div className="ib-photo-marquee -mx-5 mt-10 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${cards.length * 6}s` }}>
-            <ul className="ib-photo-track !gap-0 py-1">
-              {[0, 1].map((copy) =>
-                cards.map((t) => (
-                  <li
-                    key={`${t.id}-${copy}`}
-                    aria-hidden={copy === 1 || undefined}
-                    className="mr-3 flex w-[250px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-white/10 bg-[color:var(--ib-surface)] md:mr-4 md:w-[260px]"
-                  >
-                    <img src={t.image_url!} alt={copy === 0 ? `Larawan mula kay ${t.author ?? "customer"}` : ""} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                    <div className="flex flex-1 flex-col p-4">
-                      <div className="flex gap-0.5" aria-label="5 bituin">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} size={13} className="fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" aria-hidden />
-                        ))}
-                      </div>
-                      <p className="mt-2 line-clamp-5 text-[14px] leading-[1.5] text-white/90">“{t.body}”</p>
-                      <p className="mt-auto pt-3 text-[13px] font-bold text-white">
-                        {t.author ?? "Customer"}
-                      </p>
+              {cards.map((t) => (
+                <li
+                  key={t.id}
+                  className="flex w-[250px] shrink-0 snap-start flex-col overflow-hidden rounded-[18px] border border-white/10 bg-[color:var(--ib-surface)] md:w-[260px]"
+                >
+                  <img src={t.image_url!} alt={`Larawan mula kay ${t.author ?? "customer"}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <div className="flex flex-1 flex-col p-4">
+                    <div className="flex gap-0.5" aria-label="5 bituin">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} size={13} className="fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" aria-hidden />
+                      ))}
                     </div>
-                  </li>
-                )),
-              )}
+                    <p className="mt-2 line-clamp-5 text-[14px] leading-[1.5] text-white/90">“{t.body}”</p>
+                    <p className="mt-auto pt-3 text-[13px] font-bold text-white">{t.author ?? "Customer"}</p>
+                  </div>
+                </li>
+              ))}
             </ul>
           </div>
         )}
