@@ -40,8 +40,8 @@ export function MessengerShots({ className = "ib-bg-a" }: { className?: string }
     <div className={`ib-sec w-full ${className}`}>
       <section className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
         <div className="text-center">
-          <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">Totoong usapan</p>
-          <h2 className="mt-2 text-[26px] font-black uppercase leading-[1.1] text-white md:text-[38px]">Mensahe mula sa mga suki</h2>
+          <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">Mensahe mula sa mga suki</p>
+          <h2 className="mt-2 text-[26px] font-black uppercase leading-[1.1] text-white md:text-[38px]">Hindi kami ang nag-type nito.</h2>
         </div>
         {/* Messenger screenshots */}
         {showChats && (
