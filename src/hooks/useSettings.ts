@@ -7,6 +7,7 @@ import {
   LOGO_URL,
   SHIPPING,
 } from "@/config/draft-content";
+import { MESSENGER_URL } from "@/config/official-pages";
 
 export type SiteSettings = {
   announcement: string;
@@ -28,7 +29,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   logo_url: LOGO_URL,
   shipping_fee: SHIPPING.fee,
   shipping_label: SHIPPING.feeLabel,
-  contact_messenger: null,
+  contact_messenger: MESSENGER_URL,
   contact_phone: null,
   legal_disclaimer: LEGAL_DISCLAIMER,
 };
@@ -75,7 +76,7 @@ function load() {
       logo_url: str(map.get("logo_url"), FALLBACK_SETTINGS.logo_url),
       shipping_fee: num(map.get("shipping_fee"), FALLBACK_SETTINGS.shipping_fee),
       shipping_label: str(map.get("shipping_label"), FALLBACK_SETTINGS.shipping_label),
-      contact_messenger: nullableStr(map.get("contact_messenger")),
+      contact_messenger: nullableStr(map.get("contact_messenger")) ?? MESSENGER_URL,
       contact_phone: nullableStr(map.get("contact_phone")),
       legal_disclaimer: str(map.get("legal_disclaimer"), FALLBACK_SETTINGS.legal_disclaimer),
     };

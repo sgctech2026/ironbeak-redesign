@@ -329,7 +329,7 @@ export const NEXT_STEPS = [
 ] as const;
 
 export const CONTACT_FALLBACK = {
-  messengerUrl: "#",                       // ⚠️ DRAFT — real Facebook Page URL to be added
+  messengerUrl: "https://m.me/61593719562418", // Main Account (official pages list)
   phoneDisplay: "09974295564",             // VERIFIED
   phoneHref: "tel:09974295564" as string | null,
   draft: true,

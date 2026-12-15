@@ -1,3 +1,4 @@
+import { OfficialPagesNotice } from "@/components/shared/OfficialPages";
 import { Hero } from "@/components/home/Hero";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { ProblemSolution } from "@/components/home/ProblemSolution";
@@ -25,6 +26,7 @@ export function HomePage() {
       <Community />
       <HowItWorks />
       <HomeFaq />
+      <OfficialPagesNotice />
       <FinalCTA />
       {/* The legal disclaimer lives in the footer's bottom bar. */}
     </>

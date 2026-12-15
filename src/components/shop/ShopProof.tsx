@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, ImageIcon, MessageCircle, PlayCircle, Star, 
 import { SHOPEE_RATING } from "@/components/home/Community";
 import { MESSENGER_SHOTS, SHOW_PROOF_PLACEHOLDERS, TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
 import { useTestimonials } from "@/hooks/useTestimonials";
+import { SHOPEE_URL } from "@/config/official-pages";
 
 function Placeholder({ icon: Icon, label, className }: { icon: typeof ImageIcon; label: string; className: string }) {
   return (
@@ -56,7 +57,10 @@ export function ShopProof() {
                 <Star key={i} size={14} className="fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" />
               ))}
             </span>
-            {SHOPEE_RATING} sa Shopee · mga review mula sa aming mga customer
+            <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-white hover:decoration-[color:var(--ib-gold)]">
+              {SHOPEE_RATING} sa Shopee
+            </a>
+            · mga review mula sa aming mga customer
           </p>
         </div>
 
