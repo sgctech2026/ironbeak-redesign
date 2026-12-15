@@ -1,3 +1,4 @@
+import { MessengerShots } from "@/components/shared/MessengerShots";
 import { useEffect } from "react";
 import { useOffer } from "@/context/OfferContext";
 import { ShopBuyBox } from "@/components/shop/ShopBuyBox";
@@ -21,6 +22,7 @@ export function ShopPage() {
       <Benefits />
       <ShopGuarantee />
       <HowItWorks />
+      <MessengerShots className="ib-bg-b" />
       <ShopFaq />
       <FinalCTA />
     </div>

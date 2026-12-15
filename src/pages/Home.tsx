@@ -1,3 +1,4 @@
+import { MessengerShots } from "@/components/shared/MessengerShots";
 import { OfficialPagesNotice } from "@/components/shared/OfficialPages";
 import { Hero } from "@/components/home/Hero";
 import { TrustStrip } from "@/components/home/TrustStrip";
@@ -24,6 +25,7 @@ export function HomePage() {
       <ProductPicker />
       <Benefits />
       <Community />
+      <MessengerShots className="bg-[color:var(--ib-bg)]" />
       <HowItWorks />
       <HomeFaq />
       <OfficialPagesNotice />

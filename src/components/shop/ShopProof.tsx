@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, ImageIcon, MessageCircle, PlayCircle, Star, X } from "lucide-react";
+import { useMemo } from "react";
+import { ImageIcon, PlayCircle, Star } from "lucide-react";
 import { SHOPEE_RATING } from "@/components/home/Community";
-import { MESSENGER_SHOTS, SHOW_PROOF_PLACEHOLDERS, TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
+import { SHOW_PROOF_PLACEHOLDERS, TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
 import { useTestimonials } from "@/hooks/useTestimonials";
 import { SHOPEE_URL } from "@/config/official-pages";
 
@@ -14,36 +14,15 @@ function Placeholder({ icon: Icon, label, className }: { icon: typeof ImageIcon;
   );
 }
 
-/** Reviews with photos, customer videos and Messenger screenshots. */
+/** Reviews with photos and customer videos. */
 export function ShopProof() {
   const { testimonials } = useTestimonials();
-  const [shot, setShot] = useState<number | null>(null);
-  const n = MESSENGER_SHOTS.length;
-  const step = useCallback((d: number) => setShot((i) => (i == null ? i : (i + d + n) % n)), [n]);
-
-  useEffect(() => {
-    if (shot == null) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShot(null);
-      if (e.key === "ArrowLeft") step(-1);
-      if (e.key === "ArrowRight") step(1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [shot, step]);
-
   const withPhoto = useMemo(() => testimonials.filter((t) => t.body?.trim() && t.image_url), [testimonials]);
   const cards = useMemo(
     () => withPhoto.slice(0, 12),
     [withPhoto],
   );
   const showVideos = TESTIMONIAL_VIDEOS.length > 0 || SHOW_PROOF_PLACEHOLDERS;
-  const showChats = MESSENGER_SHOTS.length > 0 || SHOW_PROOF_PLACEHOLDERS;
 
   return (
     <div id="mga-review" className="ib-sec ib-bg-b w-full scroll-mt-[90px]">
@@ -123,73 +102,8 @@ export function ShopProof() {
           </div>
         )}
 
-        {/* Messenger screenshots */}
-        {showChats && (
-          <div className="mt-10">
-            <h3 className="text-center text-[18px] font-black uppercase text-white md:text-[22px]">Mula sa aming Messenger</h3>
-            {MESSENGER_SHOTS.length > 0 ? (
-              <div className="ib-photo-marquee -mx-5 mt-4 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${n * 5}s` }}>
-                <ul className="ib-photo-track !gap-0 py-1">
-                  {[0, 1].map((copy) =>
-                    MESSENGER_SHOTS.map((src, i) => (
-                      <li key={`${src}-${copy}`} aria-hidden={copy === 1 || undefined} className="mr-3 w-[240px] shrink-0 md:mr-4 md:w-[280px]">
-                        <button
-                          type="button"
-                          tabIndex={copy === 1 ? -1 : undefined}
-                          onClick={() => setShot(i)}
-                          aria-label={`Buksan ang review ${i + 1} sa ${n}`}
-                          className="block w-full overflow-hidden rounded-[16px] border border-white/10 transition-colors hover:border-[color:var(--ib-gold)]"
-                        >
-                          <img src={src} alt={copy === 0 ? `Review ng customer sa Messenger ${i + 1}` : ""} loading="lazy" width={1080} height={1080} className="aspect-square w-full object-cover" />
-                        </button>
-                      </li>
-                    )),
-                  )}
-                </ul>
-              </div>
-            ) : (
-              <ul className="-mx-5 mt-4 flex gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:justify-center md:px-0">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <li key={i} className="w-[170px] shrink-0 md:w-[190px]">
-                    <Placeholder icon={MessageCircle} label="Messenger screenshot (takpan ang pangalan)" className="aspect-[9/16] w-full" />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
       </section>
 
-      {shot != null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Review ng customer"
-          onClick={() => setShot(null)}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 p-4 [backdrop-filter:blur(6px)]"
-        >
-          <button type="button" onClick={() => setShot(null)} aria-label="Isara" className="absolute right-4 top-4 flex size-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:border-[color:var(--ib-gold)]">
-            <X size={22} />
-          </button>
-          <img
-            src={MESSENGER_SHOTS[shot]}
-            alt={`Review ng customer sa Messenger ${shot + 1}`}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[78vh] w-auto max-w-full rounded-[16px] object-contain"
-          />
-          <div className="mt-4 flex items-center gap-4" onClick={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => step(-1)} aria-label="Nakaraan" className="flex size-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:border-[color:var(--ib-gold)]">
-              <ChevronLeft size={22} />
-            </button>
-            <span className="text-[13px] font-semibold text-white/70">
-              {shot + 1} / {n}
-            </span>
-            <button type="button" onClick={() => step(1)} aria-label="Susunod" className="flex size-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:border-[color:var(--ib-gold)]">
-              <ChevronRight size={22} />
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
