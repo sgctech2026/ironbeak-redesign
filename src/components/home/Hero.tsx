@@ -79,20 +79,24 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto flex min-h-[520px] max-w-[1320px] flex-col items-center gap-6 px-5 py-10 md:min-h-[640px] md:grid md:grid-cols-12 md:items-center md:gap-10 md:px-10 md:pt-12 md:pb-20">
-          {/* Carousel first on mobile; moves to right column on desktop */}
-          <div className="order-1 relative flex w-full min-w-0 items-center justify-center overflow-x-clip md:order-2 md:col-span-6">
+          {/* Mobile order: heading + sub, carousel, size pill, the rest. Desktop: carousel in the right column. */}
+          <div className="order-2 relative flex w-full min-w-0 items-center justify-center overflow-x-clip md:order-2 md:col-span-6">
             <div className="relative w-full">
               <HeroCoverflow active={active} setActive={setActive} />
             </div>
           </div>
 
-          {/* Info block below the carousel on mobile; left column on desktop */}
-          <div className="order-2 text-center md:order-1 md:col-span-6 md:text-left">
+          {/* Info block: its parts join the mobile column (display: contents); left column on desktop */}
+          <div className="contents text-center md:order-1 md:col-span-6 md:flex md:flex-col md:items-start md:text-left">
+            <div className="order-3 md:order-1">
             <span className="inline-flex items-center rounded-[10px] border-2 border-[color:var(--ib-cta)] bg-black/40 px-3.5 py-0.5 text-[15px] font-black italic leading-[1.5] text-white shadow-[0_0_16px_rgba(255,59,48,0.4)] md:text-[19px]">
               {currentSlide.volume}
             </span>
+            </div>
 
-            <div className="relative mt-3 min-h-[76px] md:min-h-[96px] lg:min-h-[132px]">
+            <div className="order-1 w-full md:order-2">
+
+            <div className="relative min-h-[76px] md:mt-3 md:min-h-[96px] lg:min-h-[132px]">
               <h1 className="text-[36px] font-black uppercase italic leading-[1.02] tracking-tight md:text-[44px] lg:text-[62px]">
                 {currentSlide.headline.split(" — ").map((part, i, arr) => (
                   <span key={i} className={i === 1 ? "ib-text-gold" : "ib-text-steel"}>
@@ -109,6 +113,9 @@ export function Hero() {
                 {currentSlide.description}
               </p>
             </div>
+            </div>
+
+            <div className="order-4 -mt-6 w-full md:order-3 md:mt-0">
 
             {/* Price + COD cue */}
             <div className="mt-6 flex min-h-[48px] flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-start md:gap-x-5">
@@ -186,6 +193,7 @@ export function Hero() {
                 );
               })}
             </dl>
+            </div>
           </div>
       </div>
     </section>
