@@ -16,10 +16,10 @@ function PageLink({ page, icon: Icon }: { page: OfficialPage; icon: typeof Faceb
   );
 }
 
-/** Every official page and shop, as one grid of links. */
+/** Every official page and shop. Desktop: Facebook pages fill columns 1–2, the shops column 3. */
 export function OfficialPagesList({ className = "" }: { className?: string }) {
   return (
-    <ul className={`grid gap-2 sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
+    <ul className={`grid gap-2 sm:grid-cols-2 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-3 ${className}`}>
       {OFFICIAL_FACEBOOK_PAGES.map((p) => (
         <li key={p.url}>
           <PageLink page={p} icon={Facebook} />
