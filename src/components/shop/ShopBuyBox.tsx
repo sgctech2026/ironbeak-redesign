@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, ChevronDown, PackageCheck, PhoneCall, ShoppingCart, Star, Truck, Wallet } from "lucide-react";
+import { ArrowRight, Check, PackageCheck, PhoneCall, ShoppingCart, Star, Truck, Wallet } from "lucide-react";
 import { Skeleton, CatalogErrorCard } from "@/components/catalog/CatalogStates";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PRODUKTO_IMAGES } from "@/components/home/ProductPicker";
 import { SHOPEE_RATING } from "@/components/home/Community";
 import { PRODUCT_SOLO_IMAGES } from "@/config/product-images";
 import { BENEFITS_BY_SLUG } from "@/config/draft-content";
-import { PRODUCT_DESCRIPTIONS } from "@/config/product-descriptions";
 import { useOffer } from "@/context/OfferContext";
 import { useSearch } from "@tanstack/react-router";
 import { trackPixel } from "@/lib/meta-pixel";
@@ -310,16 +309,6 @@ export function ShopBuyBox() {
               </li>
             ))}
           </ol>
-
-          {PRODUCT_DESCRIPTIONS[slug] && (
-            <details key={slug} className="group mt-4 rounded-[16px] border border-white/10 bg-white/[0.03] px-4 py-3">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[14px] font-extrabold uppercase tracking-[0.06em] text-white [&::-webkit-details-marker]:hidden">
-                Tungkol sa {TAB_NAME[slug]}
-                <ChevronDown size={18} className="text-[color:var(--ib-gold)] transition-transform group-open:rotate-180" aria-hidden />
-              </summary>
-              <p className="mt-2 text-[14px] leading-[1.6] text-white/75">{PRODUCT_DESCRIPTIONS[slug]}</p>
-            </details>
-          )}
         </div>
       </section>
 
