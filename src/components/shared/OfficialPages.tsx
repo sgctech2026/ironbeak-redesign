@@ -7,7 +7,7 @@ function PageLink({ page, icon: Icon }: { page: OfficialPage; icon: typeof Faceb
       href={page.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center gap-2.5 rounded-[12px] border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[14px] font-semibold text-white/85 transition-colors hover:border-[color:var(--ib-gold)] hover:text-white"
+      className="group flex h-full items-center gap-2.5 rounded-[12px] border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[14px] font-semibold text-white/85 transition-colors hover:border-[color:var(--ib-gold)] hover:text-white"
     >
       <Icon size={16} className="shrink-0 text-[color:var(--ib-gold)]" aria-hidden />
       <span className="min-w-0 flex-1 break-words leading-snug">{page.name}</span>
@@ -19,14 +19,14 @@ function PageLink({ page, icon: Icon }: { page: OfficialPage; icon: typeof Faceb
 /** Every official page and shop. Desktop: Facebook pages fill columns 1–2, the shops column 3. */
 export function OfficialPagesList({ className = "" }: { className?: string }) {
   return (
-    <ul className={`grid gap-2 sm:grid-cols-2 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-3 ${className}`}>
+    <ul className={`grid gap-2 sm:grid-cols-2 auto-rows-fr lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-3 ${className}`}>
       {OFFICIAL_FACEBOOK_PAGES.map((p) => (
-        <li key={p.url}>
+        <li key={p.url} className="h-full">
           <PageLink page={p} icon={Facebook} />
         </li>
       ))}
       {OFFICIAL_SHOPS.map((p) => (
-        <li key={p.url}>
+        <li key={p.url} className="h-full">
           <PageLink page={p} icon={ShoppingBag} />
         </li>
       ))}
