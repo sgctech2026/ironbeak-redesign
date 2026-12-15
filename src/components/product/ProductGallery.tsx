@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, useCallback } from "react";
-import { Pause, Play, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import type { GalleryVideo } from "@/config/combo-media";
 
@@ -97,33 +97,6 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [srcKey, paused, currentIsVideo, list.length]);
 
-  // keep active thumbnail visible — adjusts ONLY the strip's horizontal scrollLeft
-  useEffect(() => {
-    const strip = stripRef.current;
-    const el = strip?.querySelector<HTMLElement>('[data-active="true"]');
-    if (!strip || !el) return;
-    const left = el.offsetLeft;
-    const right = left + el.offsetWidth;
-    const viewLeft = strip.scrollLeft;
-    const viewRight = viewLeft + strip.clientWidth;
-    let next = viewLeft;
-    if (left < viewLeft) next = left - 8;
-    else if (right > viewRight) next = right - strip.clientWidth + 8;
-    if (next !== viewLeft) {
-      strip.scrollLeft = Math.max(0, next);
-    }
-  }, [selected]);
-
-  const scrollStrip = useCallback((dir: "left" | "right") => {
-    const strip = stripRef.current;
-    if (!strip) return;
-    const scrollAmount = strip.clientWidth * 0.8;
-    strip.scrollBy({
-      left: dir === "left" ? -scrollAmount : scrollAmount,
-      behavior: "smooth",
-    });
-  }, []);
-
   useEffect(() => () => {
     if (resumeTimer.current) clearTimeout(resumeTimer.current);
   }, []);
@@ -138,11 +111,11 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
     return (
       <div>
         <div className="aspect-square w-full animate-pulse rounded-[var(--ib-radius)] bg-[color:var(--ib-surface-2)] motion-reduce:animate-none" />
-        <div className="mt-2 hidden gap-2 md:flex">
-          {[0, 1, 2, 3].map((i) => (
+        <div className="mt-3 hidden grid-cols-5 gap-2 md:grid">
+          {[0, 1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="h-16 w-16 shrink-0 animate-pulse rounded-lg bg-[color:var(--ib-surface-2)] motion-reduce:animate-none"
+              className="aspect-square w-full animate-pulse rounded-lg bg-[color:var(--ib-surface-2)] motion-reduce:animate-none"
             />
           ))}
         </div>
@@ -226,23 +199,13 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
       </div>
 
       {list.length > 1 && (
-        <div className="mt-4 hidden items-center gap-2 md:flex">
-          {/* Left Arrow */}
-          <button
-            type="button"
-            onClick={() => scrollStrip("left")}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[color:var(--ib-border)] bg-[color:var(--ib-surface)] text-[color:var(--ib-gold)] transition-all hover:border-[color:var(--ib-gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ib-gold)] active:scale-95 disabled:opacity-30"
-            aria-label="I-scroll pabalik"
-          >
-            <ChevronLeft size={20} />
-          </button>
-
+        <div className="mt-3 hidden md:block">
           {/* Middle Strip */}
           <div
             ref={stripRef}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className="flex snap-x gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="grid grid-cols-5 gap-2"
           >
             {list.map((m, i) => {
               const src = m.src;
@@ -258,9 +221,7 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
                     setSelected(src);
                     pauseFor(5000);
                   }}
-                  className={`relative shrink-0 snap-start overflow-hidden rounded-lg bg-[color:var(--ib-surface)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] 
-                    w-[calc((100%-24px)/4)] aspect-square 
-                    sm:h-16 sm:w-16 ${
+                  className={`relative aspect-square w-full overflow-hidden rounded-lg bg-[color:var(--ib-surface)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] ${
                     isSel
                       ? "border-2 border-[color:var(--ib-gold)]"
                       : "border border-[color:var(--ib-border)]"
@@ -308,15 +269,6 @@ export function ProductGallery({ productName, images, videos, loading }: Props) 
             })}
           </div>
 
-          {/* Right Arrow */}
-          <button
-            type="button"
-            onClick={() => scrollStrip("right")}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[color:var(--ib-border)] bg-[color:var(--ib-surface)] text-[color:var(--ib-gold)] transition-all hover:border-[color:var(--ib-gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ib-gold)] active:scale-95 disabled:opacity-30"
-            aria-label="I-scroll pasulong"
-          >
-            <ChevronRight size={20} />
-          </button>
         </div>
       )}
     </div>
