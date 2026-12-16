@@ -227,12 +227,12 @@ export const WHY_IRONBEAK = [
 ];
 
 export const KEY_ACTIVES = [
-  { name: "Cordyceps Militaris", role: "Oxygen at Stamina", icon: "Wind",     note: "Suporta sa oxygen uptake at endurance" },
-  { name: "Panax Ginseng",       role: "Focus",             icon: "Target",   note: "Suporta sa alertness at reaction" },
-  { name: "Creatine",            role: "Lakas",             icon: "Dumbbell", note: "Suporta sa muscle recovery at power" },
-  { name: "L-Citrulline",        role: "Blood Flow",        icon: "Activity", note: "Suporta sa daloy ng dugo at endurance" },
-  { name: "B-Complex",           role: "Enerhiya",          icon: "Zap",      note: "Suporta sa metabolismo at nerve function" },
-  { name: "Electrolytes",        role: "Hydration",         icon: "Droplets", note: "Suporta sa hydration habang pagod" },
+  { name: "Cordyceps Militaris", role: "Oxygen at Stamina", icon: "Sprout",   note: "Suporta sa oxygen uptake at endurance.", img: "/images/ingredients/cordyceps.webp" },
+  { name: "Panax Ginseng",       role: "Focus",             icon: "Target",   note: "Suporta sa alertness at reaction.", img: "/images/ingredients/ginseng.webp" },
+  { name: "Creatine",            role: "Lakas",             icon: "Dumbbell", note: "Suporta sa muscle recovery at power.", img: "/images/ingredients/creatine.webp" },
+  { name: "L-Citrulline",        role: "Blood Flow",        icon: "Activity", note: "Suporta sa sirkulasyon ng dugo at endurance.", img: "/images/ingredients/citrulline.webp" },
+  { name: "B-Complex",           role: "Enerhiya",          icon: "Zap",      note: "Suporta sa mas aktibong katawan at nerve function.", img: "/images/ingredients/bcomplex.webp" },
+  { name: "Electrolytes",        role: "Hydration",         icon: "Droplets", note: "Suporta sa hydration at tamang paggana.", img: "/images/ingredients/electrolytes.webp" },
 ];
 
 export const POWER_ON_ACTIVES = [
