@@ -14,7 +14,7 @@ function ActiveCard({ a, index, visible }: { a: Active; index: number; visible: 
         visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       }`}
       // Phones: each card sticks a little lower than the one before, so they pile up with a sliver showing.
-      style={{ transitionDelay: `${index * 60}ms`, "--stack-top": `${80 + index * 14}px` } as React.CSSProperties}
+      style={{ transitionDelay: `${index * 60}ms`, "--stack-top": `calc(var(--stack-base, 80px) + ${index * 14}px)` } as React.CSSProperties}
     >
       {/* Ingredient picture on the right, fading into the card on its left edge */}
       {a.img ? (
@@ -47,6 +47,26 @@ function ActiveCard({ a, index, visible }: { a: Active; index: number; visible: 
 export function Benefits() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const headRef = useRef<HTMLDivElement>(null);
+  const [nav, setNav] = useState(64);
+  const [stackBase, setStackBase] = useState(80);
+
+  // Phones: the heading sticks under the nav, and the cards stack just under the heading.
+  useEffect(() => {
+    const head = headRef.current;
+    const navEl = document.querySelector<HTMLElement>("header.sticky");
+    if (!head) return;
+    const measure = () => {
+      const n = navEl?.offsetHeight ?? 64;
+      setNav(n);
+      setStackBase(n + head.offsetHeight + 12);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(head);
+    if (navEl) ro.observe(navEl);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -69,7 +89,11 @@ export function Benefits() {
       className="ib-bg-red relative w-full overflow-x-clip px-5 py-14 md:px-8 md:py-20"
     >
       <div className="relative mx-auto max-w-[1440px]">
-        <div className="text-center">
+        <div
+          ref={headRef}
+          style={{ "--nav-h": `${nav}px` } as React.CSSProperties}
+          className="ib-stack-head text-center"
+        >
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] md:tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[15px] lg:text-[18px]">
             ANG NASA LOOB
           </p>
@@ -81,7 +105,10 @@ export function Benefits() {
           </p>
         </div>
 
-        <div ref={ref} className="mt-9 grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-3">
+        <div
+          ref={ref}
+          style={{ "--stack-base": `${stackBase}px` } as React.CSSProperties}
+          className="mt-9 grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-3">
           {KEY_ACTIVES.map((a, i) => (
             <ActiveCard key={a.name} a={a} index={i} visible={visible} />
           ))}

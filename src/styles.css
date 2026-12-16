@@ -1141,3 +1141,18 @@
     box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.45), 0 10px 30px rgba(0, 0, 0, 0.35);
   }
 }
+
+/* Ingredient section heading on phones: stays under the nav while the cards stack below it. */
+@media (max-width: 639px) {
+  .ib-stack-head {
+    position: sticky;
+    top: var(--nav-h, 64px);
+    z-index: 5;
+    margin: 0 -20px;
+    padding: 12px 20px 14px;
+    background: rgba(84, 9, 9, 0.88);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.6);
+  }
+}
