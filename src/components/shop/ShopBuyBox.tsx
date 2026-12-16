@@ -106,7 +106,10 @@ export function ShopBuyBox() {
     if (!product) return [];
     const solo = PRODUCT_SOLO_IMAGES[product.slug];
     const rest = (product.gallery ?? []).filter((u) => u !== solo);
-    return solo ? [solo, ...rest.slice(1)] : rest;
+    const old = solo ? [solo, ...rest.slice(1)] : rest;
+    // New sunset photo leads; the older shots stay as extra thumbnails.
+    const lead = PRODUKTO_IMAGES[product.slug];
+    return lead ? [lead, ...old.slice(1)] : old;
   })();
   const benefits = (BENEFITS_BY_SLUG[slug] ?? []).slice(0, 3);
 

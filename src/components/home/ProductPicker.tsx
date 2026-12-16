@@ -8,13 +8,11 @@ import { PRODUCT_BENEFITS, PRODUCT_BLURBS } from "@/config/draft-content";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { Product, Variant } from "@/types/catalog";
 
+/** Square sunset product photos (thumbnails, buy box, cards). */
 export const PRODUKTO_IMAGES: Record<string, string> = {
-  "gamefowl-drops":
-    "https://ironbeakphilippines.b-cdn.net/Homepage/iron%20beak%20drops%20solo%20(produkto).png",
-  "power-on":
-    "https://ironbeakphilippines.b-cdn.net/Homepage/power%20on%20(produkto).png",
-  combo:
-    "https://ironbeakphilippines.b-cdn.net/Homepage/bundle%20combo%20(produkto).png",
+  "gamefowl-drops": "/images/compare/drops.webp",
+  "power-on": "/images/compare/power.webp",
+  combo: "/images/compare/combo.webp",
 };
 
 /** Short names for the tabs; the full name is shown in the panel. */
@@ -32,7 +30,7 @@ const USE_LINE: Record<string, string> = {
 };
 
 /** Sunset photos for this picker (same shoot as the Shop compare cards). */
-const PICKER_IMAGES: Record<string, string> = {
+export const PICKER_IMAGES: Record<string, string> = {
   "gamefowl-drops": "/images/compare/drops-wide.webp",
   "power-on": "/images/compare/power-wide.webp",
   combo: "/images/compare/combo-wide.webp",
