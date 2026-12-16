@@ -155,7 +155,7 @@ export const LEGAL_DISCLAIMER =
   "Para sa hayop lamang. Ang produktong ito ay pandagdag-sustansya at hindi gamot. " +
   "Ang resulta ay maaaring mag-iba depende sa alaga, pagkain, at kondisyon.";
 
-export const ANNOUNCEMENT = "COD Nationwide · Bayad pagdating ng padala"; // VERIFIED
+export const ANNOUNCEMENT = "COD Nationwide · Tatawagan ka muna bago ipadala";
 
 export const PRELAUNCH_CHECKLIST = [
   "B1 — Confirm final LIVE price for every SKU",
