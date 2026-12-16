@@ -1096,3 +1096,18 @@
   background: linear-gradient(180deg, #ffe070 0%, #ffc107 55%, #e09a00 100%);
   box-shadow: 0 0 0 5px rgba(255, 193, 7, 0.12);
 }
+
+/* Band whose top and bottom edges dip inward at the centre (full height at the sides). */
+.ib-curve-in {
+  --ib-curve: 32px;
+  box-shadow: none;
+  -webkit-mask:
+    radial-gradient(ellipse 50% var(--ib-curve) at 50% 0, transparent 98%, #000 100%) top / 100% 51% no-repeat,
+    radial-gradient(ellipse 50% var(--ib-curve) at 50% 100%, transparent 98%, #000 100%) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(ellipse 50% var(--ib-curve) at 50% 0, transparent 98%, #000 100%) top / 100% 51% no-repeat,
+    radial-gradient(ellipse 50% var(--ib-curve) at 50% 100%, transparent 98%, #000 100%) bottom / 100% 51% no-repeat;
+}
+@media (min-width: 768px) {
+  .ib-curve-in { --ib-curve: 64px; }
+}

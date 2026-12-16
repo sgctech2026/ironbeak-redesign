@@ -323,8 +323,8 @@ export function Community() {
         )}
 
         {photos.length > 0 ? (
-          /* Full-width maroon band with curved top and bottom edges */
-          <div className="ib-bg-red relative left-1/2 mt-12 w-screen -translate-x-1/2 rounded-[50%/40px] py-12 md:mt-16 md:rounded-[50%/80px] md:py-16">
+          /* Full-width maroon band; top and bottom edges curve inward toward the middle */
+          <div className="ib-bg-red ib-curve-in relative left-1/2 mt-12 w-screen -translate-x-1/2 py-16 md:mt-16 md:py-24">
             <h3 className="mb-6 text-center text-[22px] font-extrabold text-white md:text-[32px]">
               Kuha mismo ng mga customer
             </h3>
