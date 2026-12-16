@@ -14,7 +14,7 @@ export function TribeInvite() {
               </span>
               <div>
                 <h2 className="text-[24px] font-black uppercase leading-[1.1] tracking-tight text-white md:text-[32px] lg:text-[36px]">
-                  Sumali sa <span className="ib-text-gold whitespace-nowrap">Sabungeros' Tribe</span>
+                  Sumali sa <span className="whitespace-nowrap">Sabungeros' Tribe</span>
                 </h2>
                 <p className="mt-2 max-w-[560px] text-[15px] leading-[1.5] text-white/85 md:text-[17px]">
                   7k+ Ka-IBgan na nagpapalitan ng tips at kuwento sa aming Facebook group.

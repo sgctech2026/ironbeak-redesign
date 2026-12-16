@@ -73,7 +73,7 @@ export function ProductPicker() {
             Produkto
           </p>
           <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:whitespace-nowrap md:text-[38px] lg:text-[48px]">
-            Alin ang kailangan <span className="ib-text-gold pr-1">ng manok mo?</span>
+            Alin ang kailangan ng manok mo?
           </h2>
           <p className="mt-2 text-[15px] leading-[1.5] text-[#CFCBC6] md:text-[17px]">
             Pang-araw-araw o pang-laban, dito ka pumili.

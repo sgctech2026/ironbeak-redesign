@@ -63,10 +63,10 @@ export function FinalCTA() {
               Huling Hakbang na Lang
               <span aria-hidden className="hidden h-[2px] w-16 bg-[color:var(--ib-gold)] md:block lg:w-24" />
             </p>
-            <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.02] tracking-tight md:text-[38px] lg:text-[48px]">
-              <span className="ib-text-steel md:whitespace-nowrap">Simulan Na Ang</span>
+            <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.02] tracking-tight text-white md:text-[38px] lg:text-[48px]">
+              <span className="md:whitespace-nowrap">Simulan Na Ang</span>
               <br />
-              <span className="ib-text-gold md:whitespace-nowrap">Paghahanda Ngayon</span>
+              <span className="md:whitespace-nowrap">Paghahanda Ngayon</span>
             </h2>
             <p className="mx-auto mt-4 max-w-[520px] text-[15px] font-medium leading-[1.55] text-white md:mx-0 md:text-[19px]">
               Order ngayon, bayad pagdating. Padala sa buong Pilipinas, at tatawagan ka muna namin bago ipadala.

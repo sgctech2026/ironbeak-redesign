@@ -128,7 +128,7 @@ function PhotoCarousel({ photos, onOpen }: { photos: string[]; onOpen: (i: numbe
           <span aria-hidden className="h-[2px] w-8 bg-[color:var(--ib-gold)] md:w-16" />
         </p>
         <h3 className="mt-3 text-[26px] font-black uppercase leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[48px]">
-          Kuha mismo ng mga <span className="ib-text-gold pr-1">Customer</span>
+          Kuha mismo ng mga Customer
         </h3>
       </div>
 
@@ -311,7 +311,7 @@ export function Community() {
             Community
           </p>
           <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
-            Sabi ng mga <span className="ib-text-gold pr-1">kapwa sabungero</span>
+            Sabi ng mga kapwa sabungero
           </h2>
           <p className="mt-3 text-[15px] leading-[1.5] text-white/85 md:text-[18px]">
             Tunay na feedback mula sa aming Shopee community.

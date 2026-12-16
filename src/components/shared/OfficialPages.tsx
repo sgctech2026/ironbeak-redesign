@@ -147,7 +147,7 @@ export function OfficialPagesNotice() {
           <div>
             <h2 className="text-[24px] font-black uppercase leading-[1.05] tracking-tight md:text-[32px] lg:text-[36px] xl:text-[40px]">
               <span className="text-white">Siguraduhing orig </span>
-              <span className="ib-text-gold">ang hawak mo</span>
+              <span className="text-white">ang hawak mo</span>
             </h2>
             <p className="mt-3 max-w-[820px] text-[15px] leading-[1.55] text-white/85 md:text-[19px]">
               Ito ang mga official page at shop ng Iron Beak Philippines. Maaari kang mag-message sa alinman sa mga

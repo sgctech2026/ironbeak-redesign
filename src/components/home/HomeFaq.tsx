@@ -18,7 +18,7 @@ export function HomeFaq() {
           Mga Madalas Itanong
         </p>
         <h2 className="mt-3 text-center text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
-          May duda ka pa? <span className="ib-text-gold pr-1">Sagot na namin.</span>
+          May duda ka pa? Sagot na namin.
         </h2>
 
         <div className="mt-8 md:mt-10">

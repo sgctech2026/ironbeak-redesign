@@ -74,7 +74,7 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
           </p>
           <h2 className="mt-5 text-[28px] font-black uppercase leading-[1.02] tracking-tight md:text-[38px] xl:text-[44px] 2xl:text-[52px]">
             <span className="block text-[color:var(--ib-text)]">Handa sa Ensayo,</span>
-            <span className="ib-text-gold block">Handa sa Laban.</span>
+            <span className="block">Handa sa Laban.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-[440px] text-[15px] leading-[1.55] text-white/90 md:text-[19px] xl:mx-0">
             Ito ang dahilan kung bakit binabalik-balikan ng mga sabungero.

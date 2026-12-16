@@ -163,7 +163,7 @@ export function HowItWorks() {
               Paano Mag-order?
             </p>
             <h2 className="mt-2 text-[28px] font-black uppercase leading-[1.08] tracking-tight text-white md:text-[38px] lg:text-[44px]">
-              Gusto mong umorder nang <span className="ib-text-gold pr-1">walang hassle?</span>
+              Gusto mong umorder nang walang hassle?
             </h2>
           </div>
 
