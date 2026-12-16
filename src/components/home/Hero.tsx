@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, Package, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import { ChevronRight, Package, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
+import { SHOPEE_RATING } from "@/components/home/Community";
 import { HERO_STATS, HERO_SLIDES } from "@/config/draft-content";
 import { HeroCoverflow } from "@/components/home/HeroCoverflow";
 import { useCatalog } from "@/hooks/useCatalog";
@@ -107,6 +108,25 @@ export function Hero() {
             </div>
 
             <div className="order-1 w-full md:order-2">
+
+            {/* Rating line above the heading */}
+            <a
+              href="#mga-review"
+              className="mb-3 inline-flex items-center gap-2 whitespace-nowrap rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ib-gold)] md:mb-0 md:mt-4 md:gap-3"
+            >
+              <span className="flex items-center gap-0.5" aria-hidden>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="size-[14px] text-[color:var(--ib-gold)] md:size-[18px]" fill="currentColor" strokeWidth={0} />
+                ))}
+              </span>
+              <span className="text-[13px] text-white md:text-[16px]">
+                <span className="text-[17px] font-black text-[color:var(--ib-gold)] md:text-[22px]">{SHOPEE_RATING}</span>
+                <span className="font-semibold"> Overall Rating</span>
+                <span className="mx-1 text-white/50 md:mx-1.5">·</span>
+                <span className="font-semibold">7k+</span>
+                <span className="text-[#CFCBC6]"> Ka-IBgan</span>
+              </span>
+            </a>
 
             <div className="relative min-h-[76px] md:mt-3 md:min-h-[96px] lg:min-h-[132px]">
               <h1 className="text-[36px] font-black uppercase italic leading-[1.02] tracking-tight md:text-[44px] lg:text-[62px]">
