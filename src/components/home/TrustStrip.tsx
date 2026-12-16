@@ -8,17 +8,17 @@ export function TrustStrip() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 items-center gap-y-4 px-5 py-5 md:flex md:justify-center md:gap-0 md:py-6">
         <a
           href="#mga-review"
-          className="col-span-2 flex items-center justify-center gap-3 rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ib-gold)] md:px-10"
+          className="col-span-2 flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] md:gap-3 outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ib-gold)] md:px-10"
         >
           <span className="flex items-center gap-0.5" aria-hidden>
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} size={18} className="text-[color:var(--ib-gold)]" fill="currentColor" strokeWidth={0} />
+              <Star key={i} className="size-[14px] text-[color:var(--ib-gold)] md:size-[18px]" fill="currentColor" strokeWidth={0} />
             ))}
           </span>
-          <span className="text-[15px] text-white md:text-[16px]">
-            <span className="text-[20px] font-black text-[color:var(--ib-gold)] md:text-[22px]">{SHOPEE_RATING}</span>
+          <span className="text-[13px] text-white md:text-[16px]">
+            <span className="text-[17px] font-black text-[color:var(--ib-gold)] md:text-[22px]">{SHOPEE_RATING}</span>
             <span className="font-semibold"> Overall Rating</span>
-            <span className="mx-1.5 text-white/50">·</span>
+            <span className="mx-1 text-white/50 md:mx-1.5">·</span>
             <span className="font-semibold">7k+</span>
             <span className="text-[#CFCBC6]"> Ka-IBgan</span>
           </span>

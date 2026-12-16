@@ -172,15 +172,7 @@ function ProductPanel({
       {/* Photo */}
       <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[400px]">
         {img ? (
-          p.slug === "combo" ? (
-            /* Portrait photo in a landscape frame: show it whole over a blurred copy of itself. */
-            <>
-              <img src={img} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-75" />
-              <img src={img} alt={p.name} className="absolute inset-0 h-full w-full object-contain" />
-            </>
-          ) : (
-            <img src={img} alt={p.name} className="absolute inset-0 h-full w-full object-cover object-[center_60%] md:object-center" />
-          )
+          <img src={img} alt={p.name} className="absolute inset-0 h-full w-full object-cover object-[center_60%] md:object-center" />
         ) : (
           <ImagePlaceholder aspect="square" label={p.name} className="absolute inset-0 h-full w-full rounded-none" />
         )}

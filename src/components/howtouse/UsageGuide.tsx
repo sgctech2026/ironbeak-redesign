@@ -76,19 +76,11 @@ export function UsageGuide() {
         >
           {/* Photo */}
           <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[420px]">
-            {guide.slug === "combo" ? (
-              /* Portrait photo in a landscape frame: show it whole over a blurred copy of itself. */
-              <>
-                <img src={PICKER_IMAGES[guide.slug]} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-75" />
-                <img src={PICKER_IMAGES[guide.slug]} alt={guide.name} className="absolute inset-0 h-full w-full object-contain" />
-              </>
-            ) : (
-              <img
-                src={PICKER_IMAGES[guide.slug] ?? PRODUKTO_IMAGES[guide.slug]}
-                alt={guide.name}
-                className="absolute inset-0 h-full w-full object-cover object-[center_60%] md:object-center"
-              />
-            )}
+            <img
+              src={PICKER_IMAGES[guide.slug] ?? PRODUKTO_IMAGES[guide.slug]}
+              alt={guide.name}
+              className="absolute inset-0 h-full w-full object-cover object-[center_60%] md:object-center"
+            />
             <span
               aria-hidden
               className="pointer-events-none absolute inset-0 hidden md:block"
