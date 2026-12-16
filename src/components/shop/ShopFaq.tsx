@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { Accordion } from "@/components/shared/Accordion";
 import { ContactTrigger } from "@/context/ContactContext";
 import { useFaqs, toAccordionItems } from "@/hooks/useFaqs";
@@ -24,10 +23,6 @@ export function ShopFaq() {
           <Accordion items={toAccordionItems(rows)} tone="onDark" defaultOpenIndex={null} />
         </div>
         <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-[14px] text-white/70 md:text-[15px]">
-          <Link to="/" hash="faq" className="font-bold text-[color:var(--ib-gold)] underline underline-offset-2">
-            Tingnan lahat ng FAQ
-          </Link>
-          <span aria-hidden>·</span>
           <ContactTrigger className="font-bold text-white underline underline-offset-2 hover:text-[color:var(--ib-gold)]">Magtanong sa amin</ContactTrigger>
         </p>
       </section>
