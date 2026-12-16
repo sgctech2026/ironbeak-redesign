@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Phone, PhoneCall, Truck, Wallet, type LucideIcon } from "lucide-react";
+import { Facebook, Phone, PhoneCall, Wallet, type LucideIcon } from "lucide-react";
 import { useSettings } from "@/hooks/useSettings";
 import { CONTACT_FALLBACK } from "@/config/draft-content";
 import { OfficialPagesList } from "@/components/shared/OfficialPages";
@@ -22,7 +22,6 @@ const HELP: FooterLink[] = [
 ];
 
 const ORDER_POINTS: { icon: LucideIcon; label: string }[] = [
-  { icon: Truck, label: "COD Nationwide" },
   { icon: Wallet, label: "Bayad pagdating" },
   { icon: PhoneCall, label: "Tatawagan ka muna" },
 ];
