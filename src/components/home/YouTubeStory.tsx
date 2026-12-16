@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Play } from "lucide-react";
 
 /** Interviews from the Iron Beak YouTube channel (IRON BEAK PH). */
@@ -39,6 +39,23 @@ export function YouTubeStory() {
   };
   const v = VIDEOS[active];
 
+  // The player loads once, with the first video picked. Later picks are sent to the running
+  // player (YouTube's loadVideoById), so the frame never reloads and keeps its full size.
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const [frameVideo, setFrameVideo] = useState<string | null>(null);
+  const pick = (i: number) => {
+    setActive(i);
+    if (!autoplay || !frameVideo) {
+      setFrameVideo(VIDEOS[i].id);
+      setAutoplay(true);
+      return;
+    }
+    frameRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func: "loadVideoById", args: [VIDEOS[i].id] }),
+      "*",
+    );
+  };
+
   return (
     <div className="ib-sec ib-bg-b w-full">
       <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-8 md:py-16">
@@ -54,7 +71,8 @@ export function YouTubeStory() {
               <iframe
                 /* One frame for every video (no remount), so it keeps its size when switching */
                 onLoad={nudgeSize}
-                src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&autoplay=1&playsinline=1`}
+                ref={frameRef}
+                src={`https://www.youtube-nocookie.com/embed/${frameVideo ?? v.id}?rel=0&autoplay=1&playsinline=1&enablejsapi=1`}
                 title={`${v.title} | ${v.guest}`}
                 width="100%"
                 height="100%"
@@ -67,7 +85,7 @@ export function YouTubeStory() {
               /* Thumbnail first; the player loads on tap, already at the right size. */
               <button
                 type="button"
-                onClick={() => setAutoplay(true)}
+                onClick={() => pick(active)}
                 aria-label={`I-play: ${v.title}`}
                 className="group absolute inset-0 h-full w-full"
               >
@@ -92,10 +110,7 @@ export function YouTubeStory() {
                 <li key={item.id} className="lg:flex lg:flex-1">
                   <button
                     type="button"
-                    onClick={() => {
-                      setActive(i);
-                      setAutoplay(true);
-                    }}
+                    onClick={() => pick(i)}
                     aria-current={on || undefined}
                     className={`group flex w-full flex-col gap-2.5 rounded-[12px] border p-1 text-left lg:rounded-[14px] lg:p-3 transition-colors lg:h-full lg:justify-between ${
                       on ? "border-[color:var(--ib-gold)] bg-white/[0.06]" : "border-white/10 bg-white/[0.03] hover:border-white/30"
