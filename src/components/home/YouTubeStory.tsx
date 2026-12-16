@@ -24,6 +24,19 @@ const VIDEOS = [
 export function YouTubeStory() {
   const [active, setActive] = useState(0);
   const [autoplay, setAutoplay] = useState(false);
+
+  // Some phones draw the YouTube player at a tiny size after it loads. Changing the
+  // frame's width by a hair fires a resize inside it, and the player re-fits the box.
+  const nudgeSize = (e: React.SyntheticEvent<HTMLIFrameElement>) => {
+    const f = e.currentTarget;
+    const bump = () => {
+      f.style.width = "99.9%";
+      requestAnimationFrame(() => requestAnimationFrame(() => (f.style.width = "")));
+    };
+    bump();
+    window.setTimeout(bump, 700);
+    window.setTimeout(bump, 1800);
+  };
   const v = VIDEOS[active];
 
   return (
@@ -39,7 +52,8 @@ export function YouTubeStory() {
           <div className="relative aspect-video w-full overflow-hidden rounded-[18px] border border-white/10 bg-black">
             {autoplay ? (
               <iframe
-                key={v.id}
+                /* One frame for every video (no remount), so it keeps its size when switching */
+                onLoad={nudgeSize}
                 src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&autoplay=1&playsinline=1`}
                 title={`${v.title} | ${v.guest}`}
                 width="100%"
