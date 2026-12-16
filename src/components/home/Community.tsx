@@ -190,7 +190,7 @@ export function Community() {
   return (
     <section
       id="mga-review"
-      className={`ib-sec ib-bg-b relative w-full scroll-mt-[100px] overflow-hidden px-5 pt-14 md:px-8 md:pt-20 lg:pt-24 ${photos.length > 0 ? "pb-0" : "pb-14 md:pb-20 lg:pb-24"}`}
+      className="ib-sec ib-bg-b relative w-full scroll-mt-[100px] overflow-hidden px-5 py-14 md:px-8 md:py-20 lg:py-24"
     >
       <div className="relative mx-auto max-w-[1420px]">
         <div className="text-center">
@@ -323,12 +323,8 @@ export function Community() {
         )}
 
         {photos.length > 0 ? (
-          /* Full-width maroon band: top edge curves inward, bottom fades into the next (black) section */
-          <div className="ib-bg-red ib-curve-top relative left-1/2 mt-12 w-screen -translate-x-1/2 pb-28 pt-16 md:mt-16 md:pb-40 md:pt-24">
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,transparent_0%,var(--ib-bg)_100%)] md:h-40"
-            />
+          /* Full-width maroon band; top and bottom edges curve inward toward the middle */
+          <div className="ib-bg-red ib-curve-in relative left-1/2 mt-12 w-screen -translate-x-1/2 py-16 md:mt-16 md:py-24">
             <h3 className="mb-6 text-center text-[22px] font-extrabold text-white md:text-[32px]">
               Kuha mismo ng mga customer
             </h3>
