@@ -45,6 +45,39 @@ export function ShopProof() {
     const stepPx = item ? item.getBoundingClientRect().width + 12 : el.clientWidth * 0.8;
     el.scrollBy({ left: dir * stepPx, behavior: "smooth" });
   };
+  // Customer videos: the row drifts on its own, but it is a real scroller, so a finger can
+  // swipe it either way. Drifting pauses while touched/hovered or while a video is open.
+  const vidRef = useRef<HTMLDivElement>(null);
+  const holdUntil = useRef(0);
+  const hovering = useRef(false);
+  useEffect(() => {
+    const el = vidRef.current;
+    if (!el || TESTIMONIAL_VIDEOS.length === 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let last = performance.now();
+    let pos = el.scrollLeft;
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 64);
+      last = now;
+      const half = el.scrollWidth / 2; // one copy of the list
+      const busy = hovering.current || now < holdUntil.current || openVideo != null;
+      if (busy) {
+        pos = el.scrollLeft;
+      } else if (half > 0) {
+        pos += (half / (TESTIMONIAL_VIDEOS.length * 6)) * (dt / 1000);
+        el.scrollLeft = pos;
+      }
+      // Seamless loop in both directions
+      if (half > 0 && el.scrollLeft >= half) { pos = el.scrollLeft - half; el.scrollLeft = pos; }
+      else if (half > 0 && el.scrollLeft <= 0 && busy) { pos = el.scrollLeft + half; el.scrollLeft = pos; }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [openVideo]);
+  const hold = () => { holdUntil.current = performance.now() + 2500; };
+
   const arrowCls =
     "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-[color:var(--ib-gold)] bg-black/70 text-[color:var(--ib-gold)] backdrop-blur-sm transition-opacity hover:bg-black/85 disabled:pointer-events-none disabled:opacity-0";
 
@@ -69,8 +102,17 @@ export function ShopProof() {
         {showVideos && (
           <div className="mt-8">
             {TESTIMONIAL_VIDEOS.length > 0 ? (
-              <div className="ib-photo-marquee -mx-5 mt-4 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${TESTIMONIAL_VIDEOS.length * 6}s` }}>
-                <ul className="ib-photo-track !gap-0 py-1" style={openVideo != null ? { animationPlayState: "paused" } : undefined}>
+              <div
+                ref={vidRef}
+                onTouchStart={hold}
+                onTouchMove={hold}
+                onTouchEnd={hold}
+                onWheel={hold}
+                onMouseEnter={() => (hovering.current = true)}
+                onMouseLeave={() => (hovering.current = false)}
+                className="ib-photo-marquee -mx-5 mt-4 !overflow-x-auto [scrollbar-width:none] md:mx-0 [&::-webkit-scrollbar]:hidden"
+              >
+                <ul className="flex w-max py-1">
                   {[0, 1].map((copy) =>
                     TESTIMONIAL_VIDEOS.map((v, i) => (
                       <li key={`${v.src}-${copy}`} aria-hidden={copy === 1 || undefined} className="mr-3 w-[180px] shrink-0 md:mr-4 md:w-[200px]">
