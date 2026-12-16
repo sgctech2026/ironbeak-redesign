@@ -116,7 +116,7 @@ function PhotoCarousel({ photos, onOpen }: { photos: string[]; onOpen: (i: numbe
   };
 
   const ctrl =
-    "flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] text-[color:var(--ib-gold)] transition-colors hover:bg-[color:var(--ib-gold)] hover:text-black md:size-12";
+    "absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] bg-black/60 text-[color:var(--ib-gold)] backdrop-blur-sm transition-colors hover:bg-[color:var(--ib-gold)] hover:text-black md:size-12 md:bg-black/30";
 
   return (
     <div>
@@ -131,10 +131,16 @@ function PhotoCarousel({ photos, onOpen }: { photos: string[]; onOpen: (i: numbe
         </h3>
       </div>
 
+      <div className="relative mx-auto mt-8 max-w-[1504px] md:mt-10 md:px-16">
+        {pages > 1 && (
+          <button type="button" onClick={() => go(-1)} aria-label="Nakaraang mga litrato" className={`${ctrl} left-1 md:left-0`}>
+            <ChevronLeft size={22} strokeWidth={2.5} />
+          </button>
+        )}
       <div
         ref={rail}
         onScroll={measure}
-        className="mx-auto mt-8 flex max-w-[1376px] snap-x snap-mandatory gap-3 overflow-x-auto py-2 [-ms-overflow-style:none] [scrollbar-width:none] md:mt-10 md:gap-4 [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-3 overflow-x-auto py-2 [-ms-overflow-style:none] [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden"
       >
         {photos.map((src, i) => (
           <button
@@ -153,28 +159,12 @@ function PhotoCarousel({ photos, onOpen }: { photos: string[]; onOpen: (i: numbe
         ))}
       </div>
 
-      {pages > 1 && (
-        /* One control row for every screen size: arrows around a progress bar and counter */
-        <div className="mt-6 flex items-center justify-center gap-4 md:mt-8 md:gap-6">
-          <button type="button" onClick={() => go(-1)} aria-label="Nakaraang mga litrato" className={ctrl}>
-            <ChevronLeft size={22} strokeWidth={2.5} />
-          </button>
-          <div className="flex flex-col items-center gap-2">
-            <span aria-hidden className="relative block h-1 w-[120px] overflow-hidden rounded-full bg-white/20 md:w-[220px]">
-              <span
-                className="absolute inset-y-0 left-0 rounded-full bg-[color:var(--ib-gold)] transition-[width] duration-300"
-                style={{ width: `${((page + 1) / pages) * 100}%` }}
-              />
-            </span>
-            <span className="text-[12px] font-bold tracking-[0.08em] text-white/80 md:text-[13px]" aria-live="polite">
-              {page + 1} / {pages}
-            </span>
-          </div>
-          <button type="button" onClick={() => go(1)} aria-label="Susunod na mga litrato" className={ctrl}>
+        {pages > 1 && (
+          <button type="button" onClick={() => go(1)} aria-label="Susunod na mga litrato" className={`${ctrl} right-1 md:right-0`}>
             <ChevronRight size={22} strokeWidth={2.5} />
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
