@@ -67,7 +67,7 @@ export function ProductPicker() {
 
   return (
     <div className="ib-sec ib-bg-a w-full">
-      <section className="mx-auto max-w-[1160px] px-5 py-12 md:px-8 md:py-12 lg:pb-16 lg:pt-10">
+      <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-8 md:py-12 lg:pb-16 lg:pt-10">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
             Produkto

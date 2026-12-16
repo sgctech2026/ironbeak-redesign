@@ -66,7 +66,7 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
 
   return (
     <div className={`ib-sec ${className} w-full overflow-hidden`}>
-      <section className="mx-auto grid max-w-[1360px] items-center gap-10 px-5 py-14 md:px-8 md:py-20 xl:grid-cols-[minmax(0,0.62fr)_minmax(0,1.38fr)] xl:gap-6 xl:py-24">
+      <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-14 md:px-8 md:py-20 xl:grid-cols-[minmax(0,0.62fr)_minmax(0,1.38fr)] xl:gap-6 xl:py-24">
         {/* Copy */}
         <div className="text-center xl:text-left">
           <p className="inline-block rounded-full border-2 border-[color:var(--ib-gold)] px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[color:var(--ib-gold)] md:text-[14px]">

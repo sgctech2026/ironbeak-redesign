@@ -172,7 +172,7 @@ export function ProblemSolution() {
 
   return (
     <div className="ib-sec ib-bg-a relative w-full overflow-hidden">
-      <section ref={sectionRef} className="relative mx-auto max-w-[1420px] px-5 py-14 md:px-8 md:py-20 lg:px-10 lg:py-24">
+      <section ref={sectionRef} className="relative mx-auto max-w-[1440px] px-5 py-14 md:px-8 md:py-20 lg:py-24">
         <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] md:tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[15px] lg:text-[18px]">
           Mga Karaniwang Problema
         </p>

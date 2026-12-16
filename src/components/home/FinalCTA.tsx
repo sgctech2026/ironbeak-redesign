@@ -31,7 +31,7 @@ export function FinalCTA() {
 
   return (
     <div className="ib-bg-a relative w-full px-4 py-14 md:px-8 md:py-20 lg:py-24">
-      <section className="ib-cta-card relative mx-auto max-w-[1160px] overflow-hidden rounded-[28px]">
+      <section className="ib-cta-card relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px]">
         {/* Background sparks */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
           {SPARKS.map(([x, y, size, dur, delay], i) => (

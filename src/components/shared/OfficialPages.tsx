@@ -140,7 +140,7 @@ function NoticeGroup({
 export function OfficialPagesNotice() {
   return (
     <div className="ib-bg-red w-full px-4 py-12 md:px-8 md:py-16">
-      <section className="mx-auto max-w-[1240px]">
+      <section className="mx-auto max-w-[1440px]">
         <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-start md:gap-7 md:text-left">
           <ShieldCheck size={64} strokeWidth={1.75} className="shrink-0 text-[color:var(--ib-gold)] md:mt-1" aria-hidden />
           <span aria-hidden className="hidden w-px self-stretch bg-white/20 md:block" />

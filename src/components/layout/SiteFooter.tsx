@@ -59,7 +59,7 @@ export function SiteFooter() {
 
   return (
     <footer className="relative border-t border-white/10 bg-[#080808] pb-[88px] md:pb-0">
-      <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-6 md:px-8 md:pt-14 md:pb-8">
+      <div className="mx-auto max-w-[1440px] px-5 pt-10 pb-6 md:px-8 md:pt-14 md:pb-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-10">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">

@@ -84,7 +84,7 @@ export function SiteNav() {
     <header className="sticky top-0 z-50 border-b border-[color:var(--ib-border)] backdrop-blur-md" style={{ backgroundColor: "rgba(13,13,13,0.92)" }}>
       {/* Desktop: logo left, links centred, order button right. Equal side
           columns keep the links in the true centre of the bar. */}
-      <div className="mx-auto hidden h-[88px] max-w-[1320px] grid-cols-[1fr_auto_1fr] items-center px-10 lg:grid">
+      <div className="mx-auto hidden h-[88px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-8 lg:grid">
         <div className="flex items-center justify-self-start">
           <Logo height={54} />
         </div>

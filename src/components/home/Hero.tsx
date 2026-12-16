@@ -78,7 +78,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative mx-auto flex min-h-[520px] max-w-[1320px] flex-col items-center gap-6 px-5 py-10 md:min-h-[640px] md:grid md:grid-cols-12 md:items-center md:gap-10 md:px-10 md:pt-12 md:pb-20">
+      <div className="relative mx-auto flex min-h-[520px] max-w-[1440px] flex-col items-center gap-6 px-5 py-10 md:min-h-[640px] md:grid md:grid-cols-12 md:items-center md:gap-10 md:px-8 md:pt-12 md:pb-20">
           {/* Mobile order: heading + sub, carousel, size pill, the rest. Desktop: carousel in the right column. */}
           <div className="order-2 relative flex w-full min-w-0 items-center justify-center overflow-x-clip md:order-2 md:col-span-6">
             <div className="relative w-full">

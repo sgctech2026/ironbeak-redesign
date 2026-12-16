@@ -5,7 +5,7 @@ import { MESSENGER_URL, TRIBE_GROUP_URL } from "@/config/official-pages";
 export function TribeInvite() {
   return (
     <div className="ib-sec w-full bg-[color:var(--ib-bg)]">
-      <section className="mx-auto max-w-[1240px] px-5 pb-14 md:px-8 md:pb-20">
+      <section className="mx-auto max-w-[1440px] px-5 pb-14 md:px-8 md:pb-20">
         <div className="relative overflow-hidden rounded-[24px] border border-[rgba(255,193,7,0.45)] bg-[linear-gradient(135deg,rgba(120,14,10,0.9)_0%,rgba(40,8,6,0.95)_60%,rgba(14,6,6,1)_100%)] px-5 py-8 shadow-[0_20px_60px_rgba(0,0,0,0.45)] md:px-10 md:py-10">
           <div className="relative flex flex-col items-center gap-6 text-center lg:flex-row lg:justify-between lg:text-left">
             <div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-6">

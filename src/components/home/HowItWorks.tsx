@@ -151,7 +151,7 @@ export function HowItWorks() {
     <div className="ib-sec ib-bg-a relative w-full px-4 py-14 md:px-8 md:py-20 lg:py-24">
       <div
         ref={cardRef}
-        className="ib-ord ib-card relative mx-auto max-w-[1420px] overflow-hidden rounded-[24px] px-5 py-8 md:px-10 md:py-10 lg:px-12"
+        className="ib-ord ib-card relative mx-auto max-w-[1440px] overflow-hidden rounded-[24px] px-5 py-8 md:px-10 md:py-10 lg:px-12"
         style={{ ["--ib-drive" as string]: reduced ? "0ms" : `${DRIVE_MS}ms` }}
       >
         <span aria-hidden data-on={arrived} className="ib-ord-glow pointer-events-none absolute inset-0" />

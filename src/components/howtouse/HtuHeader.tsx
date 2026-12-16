@@ -4,7 +4,7 @@ import { Droplet, Utensils } from "lucide-react";
 export function HtuHeader() {
   return (
     <div className="ib-bg-hero relative w-full overflow-hidden">
-      <div className="relative mx-auto grid max-w-[1200px] items-center gap-6 px-5 pb-4 pt-8 md:grid-cols-[1fr_1.1fr] md:gap-10 md:px-8 md:pb-8 md:pt-12">
+      <div className="relative mx-auto grid max-w-[1440px] items-center gap-6 px-5 pb-4 pt-8 md:grid-cols-[1fr_1.1fr] md:gap-10 md:px-8 md:pb-8 md:pt-12">
         <div className="text-center md:text-left">
           <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-[color:var(--ib-gold)] md:text-[14px]">
             Gabay sa Paggamit

@@ -5,7 +5,7 @@ import { SHOPEE_RATING } from "@/components/home/Community";
 export function TrustStrip() {
   return (
     <div className="relative w-full border-y border-[rgba(255,255,255,0.08)] bg-[#0e0d0d]">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-2 items-center gap-y-4 px-5 py-5 md:flex md:justify-center md:gap-0 md:py-6">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-2 items-center gap-y-4 px-5 py-5 md:flex md:justify-center md:gap-0 md:py-6">
         <a
           href="#mga-review"
           className="col-span-2 flex items-center justify-center gap-3 rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ib-gold)] md:px-10"

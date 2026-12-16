@@ -10,7 +10,7 @@ const ICONS: Record<string, LucideIcon> = { Snowflake, Sun, Lock, Baby };
 export function StorageWarnings() {
   return (
     <div className="ib-sec ib-bg-red w-full">
-      <section className="mx-auto max-w-[1360px] px-5 py-12 md:px-8 md:py-16 lg:py-20">
+      <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-8 md:py-16 lg:py-20">
         <div className="text-center">
           <p className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--ib-gold)] md:gap-5 md:text-[15px] lg:text-[18px]">
             <span aria-hidden className="h-[2px] w-8 bg-[color:var(--ib-gold)] md:w-16" />

@@ -33,7 +33,7 @@ export function UsageGuide() {
 
   return (
     <div id="gabay" className="ib-sec ib-bg-a w-full scroll-mt-[90px]">
-      <section className="mx-auto max-w-[1280px] px-5 py-10 md:px-8 md:pb-14 md:pt-8">
+      <section className="mx-auto max-w-[1440px] px-5 py-10 md:px-8 md:pb-14 md:pt-8">
         {/* Product tabs: same as the home page picker */}
         <div role="tablist" aria-label="Piliin ang produkto" className="mx-auto grid max-w-[760px] grid-cols-3 gap-2 md:gap-3">
           {USAGE_GUIDES.map((g) => {

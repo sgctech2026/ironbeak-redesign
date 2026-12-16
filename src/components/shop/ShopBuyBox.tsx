@@ -117,7 +117,7 @@ export function ShopBuyBox() {
       className="w-full scroll-mt-[90px] bg-[color:var(--ib-bg)]"
       style={{ backgroundImage: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(179,13,13,0.28), transparent 70%)" }}
     >
-      <section ref={boxRef} className="mx-auto max-w-[1200px] px-5 pb-12 pt-6 md:grid md:grid-cols-12 md:items-stretch md:gap-10 md:px-8 md:pb-16 md:pt-7">
+      <section ref={boxRef} className="mx-auto max-w-[1440px] px-5 pb-12 pt-6 md:grid md:grid-cols-12 md:items-stretch md:gap-10 md:px-8 md:pb-16 md:pt-7">
         {/* Gallery */}
         <div className="md:col-span-6">
           <div className="md:sticky md:top-[100px]">
@@ -305,7 +305,7 @@ export function ShopBuyBox() {
           boxVisible ? "translate-y-full" : "translate-y-0"
         }`}
       >
-        <div className="mx-auto flex max-w-[1200px] items-center gap-4 px-8 py-3">
+        <div className="mx-auto flex max-w-[1440px] items-center gap-4 px-8 py-3">
           <img src={PRODUKTO_IMAGES[slug]} alt="" className="size-11 rounded-[10px] object-cover" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-black uppercase text-white">

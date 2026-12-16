@@ -28,7 +28,7 @@ export function YouTubeStory() {
 
   return (
     <div className="ib-sec ib-bg-b w-full">
-      <section className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
+      <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-8 md:py-16">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">Iron Beak Talks</p>
           <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[48px]">Pakinggan mismo sa kanila</h2>

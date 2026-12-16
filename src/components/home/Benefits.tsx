@@ -67,7 +67,7 @@ export function Benefits() {
     <div
       className="ib-bg-red relative w-full overflow-x-clip px-5 py-14 md:px-8 md:py-20"
     >
-      <div className="relative mx-auto max-w-[1240px]">
+      <div className="relative mx-auto max-w-[1440px]">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] md:tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[15px] lg:text-[18px]">
             ANG NASA LOOB

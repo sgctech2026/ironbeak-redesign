@@ -116,8 +116,8 @@ function PhotoCarousel({ photos, onOpen }: { photos: string[]; onOpen: (i: numbe
     else el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
   };
 
-  const arrow =
-    "absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] bg-black/30 text-[color:var(--ib-gold)] transition-colors hover:bg-[color:var(--ib-gold)] hover:text-black md:flex lg:size-14";
+  const ctrl =
+    "flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] text-[color:var(--ib-gold)] transition-colors hover:bg-[color:var(--ib-gold)] hover:text-black md:size-12";
 
   return (
     <div>
@@ -132,62 +132,48 @@ function PhotoCarousel({ photos, onOpen }: { photos: string[]; onOpen: (i: numbe
         </h3>
       </div>
 
-      <div className="relative mx-auto mt-8 max-w-[1400px] md:mt-10 md:px-16 lg:px-20">
-        <button type="button" onClick={() => go(-1)} aria-label="Nakaraang mga litrato" className={`${arrow} left-0`}>
-          <ChevronLeft size={26} strokeWidth={2.5} />
-        </button>
-        <div
-          ref={rail}
-          onScroll={measure}
-          className="flex snap-x snap-mandatory gap-3 overflow-x-auto py-2 [-ms-overflow-style:none] [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden"
-        >
-          {photos.map((src, i) => (
-            <button
-              key={src}
-              type="button"
-              onClick={() => onOpen(i)}
-              className="group aspect-[3/4] w-[calc((100%-12px)/2)] shrink-0 snap-start overflow-hidden rounded-[18px] border-2 border-[rgba(255,193,7,0.8)] shadow-[0_0_18px_rgba(255,170,30,0.25)] transition-transform duration-200 sm:w-[calc((100%-24px)/3)] md:w-[calc((100%-48px)/4)] lg:w-[calc((100%-64px)/5)] [@media(hover:hover)]:hover:-translate-y-1"
-            >
-              <img
-                src={src}
-                alt={`Litrato mula sa customer ${i + 1}`}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105"
-              />
-            </button>
-          ))}
-        </div>
-        <button type="button" onClick={() => go(1)} aria-label="Susunod na mga litrato" className={`${arrow} right-0`}>
-          <ChevronRight size={26} strokeWidth={2.5} />
-        </button>
+      <div
+        ref={rail}
+        onScroll={measure}
+        className="mx-auto mt-8 flex max-w-[1376px] snap-x snap-mandatory gap-3 overflow-x-auto py-2 [-ms-overflow-style:none] [scrollbar-width:none] md:mt-10 md:gap-4 [&::-webkit-scrollbar]:hidden"
+      >
+        {photos.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            onClick={() => onOpen(i)}
+            className="group aspect-[4/5] w-[calc((100%-12px)/2)] shrink-0 snap-start overflow-hidden rounded-[16px] border border-white/15 bg-black/30 shadow-[0_14px_30px_rgba(0,0,0,0.35)] transition-[border-color,transform] duration-200 sm:w-[calc((100%-24px)/3)] md:w-[calc((100%-48px)/4)] lg:w-[calc((100%-64px)/5)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[color:var(--ib-gold)]"
+          >
+            <img
+              src={src}
+              alt={`Litrato mula sa customer ${i + 1}`}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105"
+            />
+          </button>
+        ))}
       </div>
 
       {pages > 1 && (
-        /* Phones: arrows + page counter (too many pages for dots) */
-        <div className="mt-5 flex items-center justify-center gap-5 md:hidden">
-          <button type="button" onClick={() => go(-1)} aria-label="Nakaraang mga litrato" className="flex size-11 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] text-[color:var(--ib-gold)]">
+        /* One control row for every screen size: arrows around a progress bar and counter */
+        <div className="mt-6 flex items-center justify-center gap-4 md:mt-8 md:gap-6">
+          <button type="button" onClick={() => go(-1)} aria-label="Nakaraang mga litrato" className={ctrl}>
             <ChevronLeft size={22} strokeWidth={2.5} />
           </button>
-          <span className="min-w-[56px] text-center text-[14px] font-bold text-white/85">
-            {page + 1} / {pages}
-          </span>
-          <button type="button" onClick={() => go(1)} aria-label="Susunod na mga litrato" className="flex size-11 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] text-[color:var(--ib-gold)]">
+          <div className="flex flex-col items-center gap-2">
+            <span aria-hidden className="relative block h-1 w-[120px] overflow-hidden rounded-full bg-white/20 md:w-[220px]">
+              <span
+                className="absolute inset-y-0 left-0 rounded-full bg-[color:var(--ib-gold)] transition-[width] duration-300"
+                style={{ width: `${((page + 1) / pages) * 100}%` }}
+              />
+            </span>
+            <span className="text-[12px] font-bold tracking-[0.08em] text-white/80 md:text-[13px]" aria-live="polite">
+              {page + 1} / {pages}
+            </span>
+          </div>
+          <button type="button" onClick={() => go(1)} aria-label="Susunod na mga litrato" className={ctrl}>
             <ChevronRight size={22} strokeWidth={2.5} />
           </button>
-        </div>
-      )}
-      {pages > 1 && (
-        <div className="mt-6 hidden items-center justify-center gap-2 md:flex">
-          {Array.from({ length: pages }).map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Pahina ${i + 1}`}
-              aria-current={i === page}
-              onClick={() => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: "smooth" })}
-              className={`h-2.5 rounded-full transition-all duration-200 ${i === page ? "w-11 bg-[color:var(--ib-gold)]" : "w-10 bg-white/20 hover:bg-white/35"}`}
-            />
-          ))}
         </div>
       )}
     </div>
@@ -305,7 +291,7 @@ export function Community() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(180deg,transparent_0%,var(--ib-bg)_100%)]"
       />
-      <div className="relative mx-auto max-w-[1420px]">
+      <div className="relative mx-auto max-w-[1440px]">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
             Community
@@ -318,7 +304,7 @@ export function Community() {
           </p>
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-[1320px] grid-cols-1 gap-4 md:mt-10 md:grid-cols-[minmax(220px,300px)_1fr] md:gap-5">
+        <div className="mx-auto mt-8 grid max-w-[1440px] grid-cols-1 gap-4 md:mt-10 md:grid-cols-[minmax(220px,300px)_1fr] md:gap-5">
           {/* Rating */}
           <div className="ib-card flex flex-row items-center justify-center gap-4 rounded-[18px] px-6 py-5 md:flex-col md:gap-3 md:py-8">
             <p className="ib-text-gold text-[56px] font-black leading-none md:text-[84px]">{SHOPEE_RATING}</p>
