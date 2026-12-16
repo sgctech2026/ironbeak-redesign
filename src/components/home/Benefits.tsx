@@ -72,7 +72,7 @@ export function Benefits() {
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] md:tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[15px] lg:text-[18px]">
             ANG NASA LOOB
           </p>
-          <h2 className="mt-3 text-[28px] font-black uppercase italic leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
+          <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
             Ito ang laman ng bawat patak
           </h2>
           <p className="mx-auto mt-3 max-w-[680px] text-[15px] font-medium leading-[1.5] text-white/90 md:text-[19px]">

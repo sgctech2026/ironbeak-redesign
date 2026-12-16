@@ -127,7 +127,7 @@ function PhotoCarousel({ photos, onOpen }: { photos: string[]; onOpen: (i: numbe
           Tunay na Feedback
           <span aria-hidden className="h-[2px] w-8 bg-[color:var(--ib-gold)] md:w-16" />
         </p>
-        <h3 className="mt-3 text-[26px] font-black uppercase italic leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[48px]">
+        <h3 className="mt-3 text-[26px] font-black uppercase leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[48px]">
           Kuha mismo ng mga <span className="ib-text-gold pr-1">Customer</span>
         </h3>
       </div>
@@ -310,7 +310,7 @@ export function Community() {
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
             Community
           </p>
-          <h2 className="mt-3 text-[28px] font-black uppercase italic leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
+          <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
             Sabi ng mga <span className="ib-text-gold pr-1">kapwa sabungero</span>
           </h2>
           <p className="mt-3 text-[15px] leading-[1.5] text-white/85 md:text-[18px]">

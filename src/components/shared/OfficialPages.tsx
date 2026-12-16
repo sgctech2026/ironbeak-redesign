@@ -145,7 +145,7 @@ export function OfficialPagesNotice() {
           <ShieldCheck size={64} strokeWidth={1.75} className="shrink-0 text-[color:var(--ib-gold)] md:mt-1" aria-hidden />
           <span aria-hidden className="hidden w-px self-stretch bg-white/20 md:block" />
           <div>
-            <h2 className="text-[24px] font-black uppercase italic leading-[1.05] tracking-tight md:text-[32px] lg:text-[36px] xl:text-[40px]">
+            <h2 className="text-[24px] font-black uppercase leading-[1.05] tracking-tight md:text-[32px] lg:text-[36px] xl:text-[40px]">
               <span className="text-white">Siguraduhing orig </span>
               <span className="ib-text-gold">ang hawak mo</span>
             </h2>

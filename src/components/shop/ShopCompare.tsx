@@ -21,7 +21,7 @@ export function ShopCompare() {
             Hindi sigurado?
             <span aria-hidden className="h-[2px] w-8 bg-[color:var(--ib-gold)] md:w-16 lg:w-28" />
           </p>
-          <h2 className="mt-3 text-[28px] font-black uppercase italic leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[48px]">
+          <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[48px]">
             Ensayo o laban? <span className="ib-text-gold pr-1">Dito ka pumili.</span>
           </h2>
         </div>

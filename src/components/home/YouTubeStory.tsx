@@ -31,7 +31,7 @@ export function YouTubeStory() {
       <section className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">Iron Beak Talks</p>
-          <h2 className="mt-3 text-[28px] font-black uppercase italic leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[48px]">Pakinggan mismo <span className="ib-text-gold pr-1">sa kanila</span></h2>
+          <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[48px]">Pakinggan mismo <span className="ib-text-gold pr-1">sa kanila</span></h2>
           <p className="mx-auto mt-2 max-w-[620px] text-[14px] leading-[1.5] text-white/70 md:text-[16px]">Mga kuwento ng mga gumagamit ng Iron Beak, mula sa aming YouTube channel.</p>
         </div>
 

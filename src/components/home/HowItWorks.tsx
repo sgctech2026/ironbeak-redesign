@@ -162,7 +162,7 @@ export function HowItWorks() {
             <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[15px]">
               Paano Mag-order?
             </p>
-            <h2 className="mt-2 text-[28px] font-black uppercase italic leading-[1.08] tracking-tight text-white md:text-[38px] lg:text-[44px]">
+            <h2 className="mt-2 text-[28px] font-black uppercase leading-[1.08] tracking-tight text-white md:text-[38px] lg:text-[44px]">
               Gusto mong umorder nang <span className="ib-text-gold pr-1">walang hassle?</span>
             </h2>
           </div>
