@@ -6,6 +6,7 @@ import { TrustStrip } from "@/components/home/TrustStrip";
 import { ProblemSolution } from "@/components/home/ProblemSolution";
 import { ProductPicker } from "@/components/home/ProductPicker";
 import { Benefits } from "@/components/home/Benefits";
+import { OutcomeBenefits } from "@/components/home/OutcomeBenefits";
 import { Community } from "@/components/home/Community";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { HomeFaq } from "@/components/home/HomeFaq";
@@ -24,6 +25,7 @@ export function HomePage() {
       <TrustStrip />
       <ProblemSolution />
       <ProductPicker />
+      <OutcomeBenefits />
       <Benefits />
       <YouTubeStory />
       <Community />
