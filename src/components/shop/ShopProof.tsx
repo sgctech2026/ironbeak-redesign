@@ -42,7 +42,8 @@ export function ShopProof() {
     const el = rowRef.current;
     if (!el) return;
     const item = el.querySelector("li");
-    const stepPx = item ? item.getBoundingClientRect().width + 12 : el.clientWidth * 0.8;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 12;
+    const stepPx = item ? item.getBoundingClientRect().width + gap : el.clientWidth * 0.8;
     el.scrollBy({ left: dir * stepPx, behavior: "smooth" });
   };
   // Customer videos: the row drifts on its own, but it is a real scroller, so a finger can
@@ -162,21 +163,21 @@ export function ShopProof() {
         {/* Review cards with photos: arrows on both sides, swipe still works */}
         {cards.length > 0 && (
           <div className="relative mt-10">
-            <button type="button" onClick={() => scrollRow(-1)} disabled={edge.start} aria-label="Nakaraang review" className={`${arrowCls} left-0 md:-left-2`}>
+            <button type="button" onClick={() => scrollRow(-1)} disabled={edge.start} aria-label="Nakaraang review" className={`${arrowCls} -left-4 md:-left-2`}>
               <ChevronLeft size={22} />
             </button>
-            <button type="button" onClick={() => scrollRow(1)} disabled={edge.end} aria-label="Susunod na review" className={`${arrowCls} right-0 md:-right-2`}>
+            <button type="button" onClick={() => scrollRow(1)} disabled={edge.end} aria-label="Susunod na review" className={`${arrowCls} -right-4 md:-right-2`}>
               <ChevronRight size={22} />
             </button>
             <ul
               ref={rowRef}
               onScroll={updateEdge}
-              className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 py-1 md:mx-0 md:gap-4 md:scroll-px-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="-mx-5 flex snap-x snap-mandatory gap-12 overflow-x-auto px-12 py-1 md:mx-0 md:gap-4 md:scroll-px-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {cards.map((t) => (
                 <li
                   key={t.id}
-                  className="flex w-[250px] shrink-0 snap-start flex-col overflow-hidden rounded-[18px] border border-white/10 bg-[color:var(--ib-surface)] md:w-[260px]"
+                  className="flex w-[calc(100vw-96px)] max-w-[340px] shrink-0 snap-center flex-col md:w-[260px] md:max-w-none md:snap-start overflow-hidden rounded-[18px] border border-white/10 bg-[color:var(--ib-surface)]"
                 >
                   <img src={t.image_url!} alt={`Larawan mula kay ${t.author ?? "customer"}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                   <div className="flex flex-1 flex-col p-4">
