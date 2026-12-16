@@ -34,20 +34,7 @@ export function OfficialPagesList({ className = "" }: { className?: string }) {
   );
 }
 
-/* Brand marks for the official-page links (logos of the platforms the links open). */
-function FacebookMark() {
-  return (
-    <span className="flex size-12 items-center justify-center rounded-full bg-white md:size-[52px]">
-      <svg viewBox="0 0 24 24" className="size-full" aria-hidden>
-        <path
-          fill="#1877F2"
-          d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"
-        />
-      </svg>
-    </span>
-  );
-}
-
+/* Brand marks for the shop links (logos of the platforms the links open). */
 function ShopeeMark() {
   return (
     <span className="flex size-12 items-center justify-center rounded-[12px] bg-[#EE4D2D] text-white md:size-[52px]">
@@ -79,16 +66,21 @@ function TikTokMark() {
   );
 }
 
-function NoticeLink({ page, mark }: { page: OfficialPage; mark: React.ReactNode }) {
+/** `mark` is optional: the Facebook links skip it (the panel badge already says Facebook). */
+function NoticeLink({ page, mark }: { page: OfficialPage; mark?: React.ReactNode }) {
   return (
     <a
       href={page.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-full items-center gap-3 rounded-[16px] border border-[rgba(230,60,50,0.45)] bg-[linear-gradient(135deg,rgba(70,12,10,0.75)_0%,rgba(28,8,8,0.85)_100%)] px-3 py-3 transition-[border-color,transform] duration-200 md:gap-4 md:px-4 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[color:var(--ib-gold)]"
+      className={`group flex h-full items-center gap-3 rounded-[16px] border border-[rgba(230,60,50,0.45)] bg-[linear-gradient(135deg,rgba(70,12,10,0.75)_0%,rgba(28,8,8,0.85)_100%)] px-3 py-3 transition-[border-color,transform] duration-200 md:gap-4 md:px-4 ${mark ? "" : "min-h-[60px] px-4 md:min-h-[64px] md:px-5"} [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[color:var(--ib-gold)]`}
     >
-      <span className="shrink-0">{mark}</span>
-      <span aria-hidden className="h-10 w-px shrink-0 bg-white/20" />
+      {mark ? (
+        <>
+          <span className="shrink-0">{mark}</span>
+          <span aria-hidden className="h-10 w-px shrink-0 bg-white/20" />
+        </>
+      ) : null}
       <span className="min-w-0 flex-1 text-[15px] font-extrabold leading-[1.25] text-white [overflow-wrap:anywhere] md:text-[17px]">
         {page.name.includes(": ") ? (
           <>
@@ -164,7 +156,7 @@ export function OfficialPagesNotice() {
             <ul className="grid auto-rows-fr gap-3 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3">
               {OFFICIAL_FACEBOOK_PAGES.map((p) => (
                 <li key={p.url} className="h-full">
-                  <NoticeLink page={p} mark={<FacebookMark />} />
+                  <NoticeLink page={p} />
                 </li>
               ))}
             </ul>
