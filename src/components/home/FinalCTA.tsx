@@ -63,7 +63,6 @@ export function FinalCTA() {
             <div className="order-1 text-left">
             <p className="flex items-center gap-4 text-[11px] font-extrabold uppercase tracking-[0.28em] text-white md:text-[14px] md:tracking-[0.34em]">
               Huling Hakbang na Lang
-              <span aria-hidden className="h-[2px] w-12 bg-[#e8211b] md:w-16 lg:w-24" />
             </p>
             <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.02] tracking-tight text-white md:text-[38px] lg:text-[48px]">
               <span className="md:whitespace-nowrap">Simulan Na Ang</span>
