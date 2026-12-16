@@ -24,6 +24,13 @@ const TAB_LABEL: Record<string, string> = {
   combo: "Combo",
 };
 
+/** Plain-Tagalog line shown above the product name (the database subtitle is English). */
+const USE_LINE: Record<string, string> = {
+  "gamefowl-drops": "Ipatak bago ang laban",
+  "power-on": "Halo sa patuka araw-araw",
+  combo: "Pang-araw-araw + pang-laban",
+};
+
 const imageOf = (p: Product) => PRODUKTO_IMAGES[p.slug] || p.gallery?.[0] || null;
 
 /** Single-unit price, and the cheapest per-unit multi-buy if it is cheaper. */
@@ -60,16 +67,16 @@ export function ProductPicker() {
 
   return (
     <div className="ib-sec ib-bg-a w-full">
-      <section className="mx-auto max-w-[1160px] px-5 py-14 md:px-8 md:py-20 lg:py-24">
+      <section className="mx-auto max-w-[1160px] px-5 py-12 md:px-8 md:py-12 lg:pb-16 lg:pt-10">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
             Produkto
           </p>
-          <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
-            Isang bote sa ensayo, isang bote bago ang laban
+          <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:whitespace-nowrap md:text-[38px] lg:text-[48px]">
+            Alin ang kailangan ng manok mo?
           </h2>
-          <p className="mt-3 text-[15px] leading-[1.5] text-[#CFCBC6] md:text-[17px]">
-            Ginawa para sa sabungerong Pilipino.
+          <p className="mt-2 text-[15px] leading-[1.5] text-[#CFCBC6] md:text-[17px]">
+            Pang-araw-araw o pang-laban, dito ka pumili.
           </p>
         </div>
 
@@ -87,12 +94,15 @@ export function ProductPicker() {
         ) : !active ? (
           <p className="mt-10 text-center text-[15px] text-[color:var(--ib-muted)]">Wala pang produktong nakalista.</p>
         ) : (
-          <>
-            {/* Product tabs */}
+          <ProductPanel
+            key={active.id}
+            product={active}
+            info={priceInfo(active)}
+            tabs={
             <div
               role="tablist"
               aria-label="Piliin ang produkto"
-              className="mx-auto mt-8 grid max-w-[760px] grid-cols-3 gap-2 md:mt-10 md:gap-3"
+              className="grid grid-cols-3 gap-2"
             >
               {products.map((p) => {
                 const on = p.id === active.id;
@@ -105,17 +115,17 @@ export function ProductPicker() {
                     aria-selected={on}
                     aria-controls="product-panel"
                     onClick={() => setSlug(p.slug)}
-                    className={`flex min-h-[56px] flex-col items-center justify-center gap-2 rounded-[14px] border px-2 py-2.5 text-center transition-all duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] motion-reduce:transition-none md:flex-row md:gap-3 md:px-4 md:py-3 md:text-left ${
+                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border px-2 py-2 text-center transition-all duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] motion-reduce:transition-none md:justify-start md:px-2.5 md:text-left ${
                       on
                         ? "border-[color:var(--ib-cta)] bg-[rgba(255,59,48,0.12)] shadow-[0_0_24px_rgba(255,40,24,0.18)]"
                         : "border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.03)] [@media(hover:hover)]:hover:border-[rgba(255,59,48,0.5)]"
                     }`}
                   >
-                    <span className="block size-10 shrink-0 overflow-hidden rounded-[8px] bg-black/40 md:size-11">
+                    <span className="hidden size-8 shrink-0 overflow-hidden rounded-[6px] bg-black/40 sm:block">
                       {img && <img src={img} alt="" loading="lazy" className="h-full w-full object-cover" />}
                     </span>
                     <span
-                      className={`text-[12px] font-extrabold uppercase leading-[1.2] tracking-[0.02em] md:text-[14px] ${
+                      className={`text-[11.5px] font-extrabold uppercase leading-[1.15] tracking-[0.02em] md:text-[12.5px] ${
                         on ? "text-[color:var(--ib-gold)]" : "text-[#E4E1DC]"
                       }`}
                     >
@@ -125,9 +135,8 @@ export function ProductPicker() {
                 );
               })}
             </div>
-
-            <ProductPanel key={active.id} product={active} info={priceInfo(active)} />
-          </>
+            }
+          />
         )}
       </section>
     </div>
@@ -137,9 +146,12 @@ export function ProductPicker() {
 function ProductPanel({
   product: p,
   info,
+  tabs,
 }: {
   product: Product;
   info: ReturnType<typeof pricing>;
+  /** Product switcher, shown at the top of the details column. */
+  tabs: React.ReactNode;
 }) {
   const img = imageOf(p);
   const benefits = PRODUCT_BENEFITS[p.slug] ?? [];
@@ -150,10 +162,10 @@ function ProductPanel({
     <div
       id="product-panel"
       role="tabpanel"
-      className="ib-card mt-5 grid animate-[ib-show_300ms_ease-out] overflow-hidden rounded-[24px] motion-reduce:animate-none md:mt-6 md:grid-cols-[1.05fr_1fr]"
+      className="ib-card mt-6 grid overflow-hidden rounded-[24px] md:mt-6 md:grid-cols-[1fr_1.05fr]"
     >
       {/* Photo */}
-      <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[460px]">
+      <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[400px]">
         {img ? (
           <img src={img} alt={p.name} className="absolute inset-0 h-full w-full object-cover object-[center_60%] md:object-center" />
         ) : (
@@ -172,38 +184,40 @@ function ProductPanel({
       </div>
 
       {/* Details */}
-      <div className="flex flex-col justify-center px-4 pb-5 pt-4 text-center md:p-8 md:text-left lg:p-10">
-        {p.subtitle && (
+      <div className="flex flex-col justify-center px-4 pb-5 pt-4 text-center md:px-7 md:py-5 md:text-left lg:px-8">
+        <div className="order-first mb-4">{tabs}</div>
+        <div key={p.id} className="animate-[ib-show_300ms_ease-out] motion-reduce:animate-none">
+        {(USE_LINE[p.slug] ?? p.subtitle) && (
           <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[13px] md:tracking-[0.12em]">
-            {p.subtitle}
+            {USE_LINE[p.slug] ?? p.subtitle}
           </p>
         )}
-        <h3 className="mt-1 text-[26px] font-black uppercase leading-[1.05] tracking-tight text-[color:var(--ib-text)] md:text-[34px] lg:text-[40px]">
+        <h3 className="mt-1 text-[26px] font-black uppercase leading-[1.05] tracking-tight text-[color:var(--ib-text)] md:text-[32px] lg:text-[36px]">
           {p.name}
         </h3>
         {blurb && (
-          <p className="mt-3 hidden text-[15px] leading-[1.55] text-[#D6D2CD] md:block md:text-[16px]">{blurb}</p>
+          <p className="mt-2 hidden text-[15px] leading-[1.5] text-[#D6D2CD] md:block md:text-[16px]">{blurb}</p>
         )}
 
         {benefits.length > 0 && (
-          <ul className="mt-3 flex flex-wrap justify-center gap-1.5 text-left md:mx-0 md:mt-5 md:w-fit md:flex-col md:items-start md:gap-2.5">
+          <ul className="mt-3 flex flex-wrap justify-center gap-1.5 text-left md:mt-4 md:justify-start md:gap-2">
             {benefits.map((b) => (
-              <li key={b} className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 md:gap-2.5 md:rounded-none md:border-0 md:bg-transparent md:p-0">
-                <CircleCheck strokeWidth={2.5} className="size-[15px] shrink-0 text-[color:var(--ib-gold)] md:size-5" aria-hidden />
-                <span className="text-[12.5px] font-semibold text-[color:var(--ib-text)] md:text-[16px] md:font-medium">{b}</span>
+              <li key={b} className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 md:px-3 md:py-1.5">
+                <CircleCheck strokeWidth={2.5} className="size-[15px] shrink-0 text-[color:var(--ib-gold)] md:size-4" aria-hidden />
+                <span className="text-[12.5px] font-semibold text-[color:var(--ib-text)] md:text-[14px]">{b}</span>
               </li>
             ))}
           </ul>
         )}
 
-        <div className="mt-4 border-t border-white/10 pt-4 md:mt-6 md:pt-5">
+        <div className="mt-4 border-t border-white/10 pt-4 md:mt-5 md:pt-4">
           {info.from != null ? (
             <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 md:justify-start">
               <span className="text-[14px] font-extrabold uppercase tracking-[0.04em] text-white">Mula</span>
               <span className="ib-text-gold text-[34px] font-black italic leading-none md:text-[46px]">
                 {peso(info.from)}
               </span>
-              <span className="text-[13px] font-medium text-[#CFCBC6] md:text-[14px]">COD · Bayad pagdating</span>
+              <span className="text-[13px] font-medium text-[#CFCBC6] md:text-[14px]">Bayad pagdating</span>
             </div>
           ) : (
             <p className="text-[15px] text-[color:var(--ib-muted)]">Presyo: Malapit nang ilabas</p>
@@ -218,15 +232,15 @@ function ProductPanel({
               <Tag size={15} strokeWidth={2.5} className="text-[color:var(--ib-success)]" aria-hidden />
               <span>
                 <span className="font-black text-[color:var(--ib-success)]">
-                  {peso((info.best.price as number) / info.best.qty)}/{unit}
+                  {peso((info.best.price as number) / info.best.qty)}
                 </span>{" "}
-                kapag {info.best.qty} {unit}
+                na lang bawat {unit} kapag {info.best.qty}
               </span>
             </Link>
           )}
         </div>
 
-        <div className="mt-4 grid grid-cols-[1fr_auto] gap-2 sm:flex sm:justify-center sm:gap-3 md:mt-6 md:justify-start">
+        <div className="mt-4 grid grid-cols-[1fr_auto] gap-2 sm:flex sm:justify-center sm:gap-3 md:mt-5 md:justify-start">
           <Link
             to="/products"
             search={{ product: p.slug }}
@@ -244,9 +258,10 @@ function ProductPanel({
             preload="intent"
             className="group inline-flex min-h-[52px] items-center justify-center gap-1 whitespace-nowrap rounded-full border-2 border-[rgba(255,255,255,0.25)] px-4 text-[14px] md:min-h-[56px] md:gap-2 md:px-7 md:text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:border-[color:var(--ib-gold)] hover:text-[color:var(--ib-gold)]"
           >
-            Detalye
+            Tingnan
             <ChevronRight size={20} strokeWidth={3} className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
           </Link>
+        </div>
         </div>
       </div>
     </div>

@@ -497,14 +497,14 @@ export const CONTACT_REASONS = [
 
 export const PRODUCT_BLURBS: Record<string, string> = {
   "gamefowl-drops":
-    "Dropper para sa suporta sa stamina, focus, at recovery bago at pagkatapos ng laban.",
+    "Ipatak bago at pagkatapos ng laban. Tulong sa tibay, focus at pagbawi ng lakas.",
   "power-on":
-    "Pang-araw-araw na conditioning na halo sa patuka. Suporta sa resistensya at bulto.",
-  combo: "Iron Beak Drops at Power On sa isang order. Kumpletong suporta, mas sulit.",
+    "Ihalo lang sa patuka araw-araw. Para sa resistensya, gana at bulto.",
+  combo: "Pang-araw-araw at pang-laban sa isang order. Mas tipid.",
 };
 
 export const PRODUCT_BENEFITS: Record<string, string[]> = {
-  "gamefowl-drops": ["Suporta sa stamina", "Mas mabilis na recovery", "Suporta sa focus"],
-  "power-on": ["Pang-araw-araw na conditioning", "Suporta sa resistensya", "Suporta sa gana"],
-  combo: ["Kumpletong suporta", "Drops + Power On", "Mas sulit"],
+  "gamefowl-drops": ["Tibay sa laban", "Mabilis makabawi", "Alerto at nakatutok"],
+  "power-on": ["Malakas kumain", "Matibay ang resistensya", "Maganda ang bulto"],
+  combo: ["Pang-araw-araw + pang-laban", "Isang order lang", "Mas tipid"],
 };
