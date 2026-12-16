@@ -1111,3 +1111,18 @@
 @media (min-width: 768px) {
   .ib-curve-in { --ib-curve: 64px; }
 }
+
+/* Band with only the top edge dipping inward; the bottom is left straight for a fade. */
+.ib-curve-top {
+  --ib-curve: 32px;
+  box-shadow: none;
+  -webkit-mask:
+    radial-gradient(ellipse 50% var(--ib-curve) at 50% 0, transparent 98%, #000 100%) top / 100% 51% no-repeat,
+    linear-gradient(#000, #000) bottom / 100% 50% no-repeat;
+  mask:
+    radial-gradient(ellipse 50% var(--ib-curve) at 50% 0, transparent 98%, #000 100%) top / 100% 51% no-repeat,
+    linear-gradient(#000, #000) bottom / 100% 50% no-repeat;
+}
+@media (min-width: 768px) {
+  .ib-curve-top { --ib-curve: 64px; }
+}
