@@ -83,12 +83,24 @@ export function Hero() {
           <div className="order-2 relative flex w-full min-w-0 items-center justify-center overflow-x-clip md:order-2 md:col-span-6">
             <div className="relative w-full">
               <HeroCoverflow active={active} setActive={setActive} />
+              {/* Phones: size + price float on the bottle photo so they are seen right away */}
+              <div className="pointer-events-none absolute -bottom-1 right-0 z-20 flex flex-col items-end gap-1 rounded-[14px] border border-white/15 bg-black/55 px-3 py-2 text-right shadow-[0_10px_24px_rgba(0,0,0,0.5)] backdrop-blur-md md:hidden">
+                <span className="rounded-[8px] border-2 border-[color:var(--ib-cta)] bg-black/40 px-2.5 py-0.5 text-[12px] font-black italic leading-[1.4] text-white">
+                  {currentSlide.volume}
+                </span>
+                {slidePrice != null && (
+                  <span className="flex items-baseline gap-1.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white">Mula</span>
+                    <span className="ib-text-gold text-[26px] font-black italic leading-none">{peso(slidePrice)}</span>
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
           {/* Info block: its parts join the mobile column (display: contents); left column on desktop */}
           <div className="contents text-center md:order-1 md:col-span-6 md:flex md:flex-col md:items-start md:text-left">
-            <div className="order-3 md:order-1">
+            <div className="order-3 hidden md:order-1 md:block">
             <span className="inline-flex items-center rounded-[10px] border-2 border-[color:var(--ib-cta)] bg-black/40 px-3.5 py-0.5 text-[15px] font-black italic leading-[1.5] text-white shadow-[0_0_16px_rgba(255,59,48,0.4)] md:text-[19px]">
               {currentSlide.volume}
             </span>
@@ -120,7 +132,7 @@ export function Hero() {
             {/* Price + COD cue */}
             <div className="mt-6 flex min-h-[48px] flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-start md:gap-x-5">
               {slidePrice != null && (
-                <span className="flex items-baseline gap-3">
+                <span className="hidden items-baseline gap-3 md:flex">
                   <span className="text-[15px] font-extrabold uppercase tracking-[0.04em] text-white md:text-[17px]">
                     Mula
                   </span>
