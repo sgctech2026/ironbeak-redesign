@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { Accordion } from "@/components/shared/Accordion";
 import { useFaqs, toAccordionItems } from "@/hooks/useFaqs";
 
@@ -19,12 +18,6 @@ export function UsageFaq() {
         <div className="mt-8">
           <Accordion items={items} tone="onDark" defaultOpenIndex={null} />
         </div>
-        <p className="mt-6 text-center text-[14px] text-white/70 md:text-[15px]">
-          May iba pang tanong?{" "}
-          <Link to="/" hash="faq" className="font-bold text-[color:var(--ib-gold)] underline underline-offset-2">
-            Tingnan lahat ng FAQ
-          </Link>
-        </p>
       </section>
     </div>
   );
