@@ -118,6 +118,15 @@ function Card({
           <span className="ib-hint-pointer">Tingnan ang tugon</span>
           <span className="ib-hint-touch">I-tap</span>
         </span>
+        {/* Same chip on the TUGON side, so it is clear a tap flips it back */}
+        <span
+          aria-hidden
+          className="ib-ba-hint--after absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-white backdrop-blur-sm md:bottom-4 md:right-4"
+        >
+          <MoveHorizontal size={14} strokeWidth={2.5} />
+          <span className="ib-hint-pointer">Tingnan ang problema</span>
+          <span className="ib-hint-touch">I-tap</span>
+        </span>
       </button>
 
       {/* Two text blocks share one grid cell so the card height never jumps;
