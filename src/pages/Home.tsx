@@ -25,8 +25,8 @@ export function HomePage() {
       <TrustStrip />
       <ProblemSolution />
       <ProductPicker />
-      <OutcomeBenefits />
       <Benefits />
+      <OutcomeBenefits className="ib-bg-b" />
       <YouTubeStory />
       <Community />
       <MessengerShots className="bg-[color:var(--ib-bg)]" layout="grid" />

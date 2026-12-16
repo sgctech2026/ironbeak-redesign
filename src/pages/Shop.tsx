@@ -5,6 +5,7 @@ import { ShopBuyBox } from "@/components/shop/ShopBuyBox";
 import { ShopProof } from "@/components/shop/ShopProof";
 import { ShopCompare } from "@/components/shop/ShopCompare";
 import { Benefits } from "@/components/home/Benefits";
+import { OutcomeBenefits } from "@/components/home/OutcomeBenefits";
 import { ShopGuarantee } from "@/components/shop/ShopGuarantee";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ShopFaq } from "@/components/shop/ShopFaq";
@@ -19,6 +20,7 @@ export function ShopPage() {
       <ShopBuyBox />
       <ShopProof />
       <Benefits />
+      <OutcomeBenefits />
       <ShopCompare />
       <ShopGuarantee />
       <HowItWorks />

@@ -30,11 +30,12 @@ function OutcomeCard({ icon: Icon, title, sub }: Outcome) {
   );
 }
 
-export function OutcomeBenefits() {
+/** `className` sets the section background so neighbours never match (default ib-bg-a). */
+export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string }) {
   const combo = HERO_SLIDES.find((s) => s.slug === "combo") ?? HERO_SLIDES[0]!;
 
   return (
-    <div className="ib-sec ib-bg-a w-full overflow-hidden">
+    <div className={`ib-sec ${className} w-full overflow-hidden`}>
       <section className="mx-auto max-w-[1240px] px-5 py-14 md:px-8 md:py-20 lg:py-24">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
