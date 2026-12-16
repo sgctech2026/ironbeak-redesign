@@ -19,8 +19,8 @@ export type TipidBundle = {
 export const TIPID_BUNDLES: TipidBundle[] = [
   {
     slug: "gamefowl-drops",
-    name: "Iron Beak Gamefowl Drops",
-    label: "IRON BEAK GAMEFOWL DROPS",
+    name: "Iron Beak Drops",
+    label: "IRON BEAK DROPS",
     unit: "bote",
     tiers: [
       { qty: 1, label: "1 Bote", price: 499, compareAt: null, perUnit: null },

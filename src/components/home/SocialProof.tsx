@@ -15,7 +15,7 @@ export function SocialProof() {
         <SectionHeading
           eyebrow="COMMUNITY"
           title="MULA SA MGA SABUNGERONG PILIPINO"
-          subtitle="4.9★ · 335 review sa Shopee (mula sa aming Shopee store)."
+          subtitle="4.9★ Overall Rating."
         />
 
         <div className="mt-10 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3.5">

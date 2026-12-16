@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ShoppingCart, Star, User, X } from "lucide-react";
-import { SHOPEE_URL } from "@/config/official-pages";
 import { useTestimonials } from "@/hooks/useTestimonials";
 import { COMMUNITY_PHOTOS } from "@/config/shop-proof";
 
@@ -300,7 +299,7 @@ export function Community() {
             Sabi ng mga kapwa sabungero
           </h2>
           <p className="mt-3 text-[15px] leading-[1.5] text-white/85 md:text-[18px]">
-            Tunay na feedback mula sa aming Shopee community.
+            Tunay na feedback mula sa aming mga customer.
           </p>
         </div>
 
@@ -315,9 +314,7 @@ export function Community() {
                 ))}
               </div>
               <p className="text-[12px] font-semibold text-white/70 md:text-[13px]">
-                <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-2 underline decoration-white/30 underline-offset-2 hover:text-white">
-                  Rating sa Shopee
-                </a>
+                Overall Rating
               </p>
             </div>
           </div>

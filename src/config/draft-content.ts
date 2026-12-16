@@ -81,7 +81,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "ironbeak-drops-30",
     slug: "gamefowl-drops",
-    name: "Iron Beak Gamefowl Drops",
+    name: "Iron Beak Drops",
     subtitle: "Triple Edge Bio-Boost Formula",
     size: "30 mL",
     price: null,         // ⚠️ DRAFT — CONFLICTING SOURCES (550 vs 1200)

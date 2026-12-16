@@ -9,7 +9,6 @@ import { BENEFITS_BY_SLUG } from "@/config/draft-content";
 import { useOffer } from "@/context/OfferContext";
 import { useSearch } from "@tanstack/react-router";
 import { trackPixel } from "@/lib/meta-pixel";
-import { SHOPEE_URL } from "@/config/official-pages";
 import { useCatalog } from "@/hooks/useCatalog";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { Variant } from "@/types/catalog";
@@ -142,9 +141,9 @@ export function ShopBuyBox() {
                 <Star key={i} size={13} className="fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" />
               ))}
             </span>
-            <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-white hover:decoration-[color:var(--ib-gold)]">
-              <strong className="text-white">{SHOPEE_RATING}</strong> sa Shopee
-            </a>
+            <span>
+              <strong className="text-white">{SHOPEE_RATING}</strong> Overall Rating
+            </span>
             {product?.origin && (
               <>
                 <span aria-hidden className="text-white/30">·</span>

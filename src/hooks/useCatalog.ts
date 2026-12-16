@@ -30,6 +30,8 @@ export function useCatalog() {
       setProducts(
         ((p.data ?? []) as Product[]).map((row) => ({
           ...row,
+          // The DB still holds the old long name; the brand uses "Iron Beak Drops".
+          name: row.name.replace(/Iron Beak Gamefowl Drops/i, "Iron Beak Drops"),
           description:
             PRODUCT_DESCRIPTIONS[row.id] ??
             PRODUCT_DESCRIPTIONS[row.slug] ??

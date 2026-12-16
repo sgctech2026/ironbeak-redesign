@@ -32,7 +32,7 @@ export function HtuHeader() {
           <div className="relative overflow-hidden rounded-[22px] border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
             <img
               src="/images/howtouse/sabungero-power-on-drops.webp"
-              alt="Sabungerong hawak ang Power On at Iron Beak Gamefowl Drops, may manok sa likod"
+              alt="Sabungerong hawak ang Power On at Iron Beak Drops, may manok sa likod"
               width={1200}
               height={800}
               fetchPriority="high"

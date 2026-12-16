@@ -4,7 +4,7 @@ import { ShopPage } from "@/pages/Shop";
 const title =
   "Mag-order ng Iron Beak — COD, Bayad Pagdating | Iron Beak Philippines";
 const description =
-  "Piliin ang produkto ng Iron Beak Philippines — Gamefowl Drops, Power On, o Combination. COD nationwide.";
+  "Piliin ang produkto ng Iron Beak Philippines — Iron Beak Drops, Power On, o Combination. COD nationwide.";
 
 export const Route = createFileRoute("/products")({
   validateSearch: (s: Record<string, unknown>): { product?: string; variant?: string } => ({
