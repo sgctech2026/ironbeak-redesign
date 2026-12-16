@@ -6,6 +6,7 @@ import { TrustStrip } from "@/components/home/TrustStrip";
 import { ProblemSolution } from "@/components/home/ProblemSolution";
 import { ProductPicker } from "@/components/home/ProductPicker";
 import { Benefits } from "@/components/home/Benefits";
+import { TribeInvite } from "@/components/home/TribeInvite";
 import { OutcomeBenefits } from "@/components/home/OutcomeBenefits";
 import { Community } from "@/components/home/Community";
 import { HowItWorks } from "@/components/home/HowItWorks";
@@ -31,6 +32,7 @@ export function HomePage() {
       <OutcomeBenefits className="ib-bg-a hidden md:block" />
       <Community />
       <MessengerShots className="bg-[color:var(--ib-bg)]" layout="grid" />
+      <TribeInvite />
       <HowItWorks />
       <HomeFaq />
       <OfficialPagesNotice />

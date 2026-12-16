@@ -1,9 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X, ShoppingBag, ShoppingCart } from "lucide-react";
+import { Menu, X, ShoppingBag, ShoppingCart, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "./Logo";
 import { useContact } from "@/context/ContactContext";
+import { TRIBE_GROUP_URL } from "@/config/official-pages";
 
 type NavLinkItem = { to: string; label: string; exact?: boolean; hash?: string };
 
@@ -175,6 +176,16 @@ export function SiteNav() {
               >
                 Contact
               </button>
+              <a
+                href={TRIBE_GROUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="relative flex min-h-[52px] w-full items-center gap-2.5 rounded-[12px] px-[14px] py-3 text-[16px] font-semibold uppercase tracking-[0.04em] text-[color:var(--ib-gold)] transition-colors duration-150 hover:bg-[rgba(255,255,255,0.04)] active:bg-[rgba(255,255,255,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ib-gold)]"
+              >
+                <Users size={20} aria-hidden />
+                Sumali sa Tribe
+              </a>
             </nav>
             <div className="mt-4 border-t border-[color:var(--ib-border)] pt-4">
               <Link
