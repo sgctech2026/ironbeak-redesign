@@ -47,17 +47,25 @@ export function UsageGuide() {
                 aria-selected={on}
                 aria-controls="usage-panel"
                 onClick={() => select(g.slug)}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-2 rounded-[14px] border px-2 py-2.5 text-center transition-all duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] motion-reduce:transition-none md:flex-row md:gap-3 md:px-4 md:py-3 md:text-left ${
+                className={`group relative flex h-[112px] items-end justify-center overflow-hidden rounded-[14px] border-2 bg-black px-2 pb-2.5 text-center transition-all duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] motion-reduce:transition-none md:h-[150px] md:pb-3.5 ${
                   on
-                    ? "border-[color:var(--ib-cta)] bg-[rgba(255,59,48,0.12)] shadow-[0_0_24px_rgba(255,40,24,0.18)]"
-                    : "border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.03)] [@media(hover:hover)]:hover:border-[rgba(255,59,48,0.5)]"
+                    ? "border-[color:var(--ib-cta)] shadow-[0_0_24px_rgba(255,40,24,0.3)]"
+                    : "border-[rgba(255,255,255,0.14)] [@media(hover:hover)]:hover:border-[rgba(255,59,48,0.5)]"
                 }`}
               >
-                <span className="block size-10 shrink-0 overflow-hidden rounded-[8px] bg-black/40 md:size-11">
-                  {img && <img src={img} alt="" className="h-full w-full object-cover" />}
-                </span>
+                {/* Product photo fills the tile; the name sits on a dark fade at the bottom */}
+                {img && (
+                  <img
+                    src={img}
+                    alt=""
+                    className={`absolute inset-0 h-full w-full object-cover object-[center_35%] transition-[filter,transform] duration-300 motion-reduce:transition-none ${
+                      on ? "" : "brightness-[0.55] [@media(hover:hover)]:group-hover:brightness-[0.75]"
+                    }`}
+                  />
+                )}
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(to_top,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.6)_45%,transparent_100%)]" />
                 <span
-                  className={`text-[12px] font-extrabold uppercase leading-[1.2] tracking-[0.02em] md:text-[14px] ${
+                  className={`relative text-[12px] font-extrabold uppercase leading-[1.15] tracking-[0.02em] [text-shadow:0_1px_6px_rgba(0,0,0,0.8)] md:text-[15px] ${
                     on ? "text-[color:var(--ib-gold)]" : "text-[#E4E1DC]"
                   }`}
                 >
