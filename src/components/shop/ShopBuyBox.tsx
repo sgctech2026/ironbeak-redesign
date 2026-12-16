@@ -35,6 +35,13 @@ function compareFor(v: Variant, single: number | null) {
 }
 
 /** Shop hero: pick a product, pick a pack, order. Feeds the sticky order bars. */
+/** Bottle cut-outs for the quantity rows (a combo "set" shows both bottles). */
+const BOTTLE_IMAGES: Record<string, string> = {
+  "gamefowl-drops": "/images/bottles/drops.webp",
+  "power-on": "/images/bottles/power.webp",
+  combo: "/images/bottles/bundle.webp",
+};
+
 export function ShopBuyBox() {
   const { products, loading, error, refetch, variantsFor } = useCatalog();
   const { setOffer } = useOffer();
@@ -245,6 +252,21 @@ export function ShopBuyBox() {
                     <span aria-hidden className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-[color:var(--ib-gold)]" : "border-white/35"}`}>
                       {on && <span className="size-2.5 rounded-full bg-[color:var(--ib-gold)]" />}
                     </span>
+                    {/* One small bottle per unit, so "3 Bote" literally shows three */}
+                    {BOTTLE_IMAGES[slug] && (
+                      <span aria-hidden className="flex h-11 w-12 shrink-0 items-end">
+                        {Array.from({ length: Math.min(v.qty, 3) }).map((_, i) => (
+                          <img
+                            key={i}
+                            src={BOTTLE_IMAGES[slug]}
+                            alt=""
+                            className={`h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)] ${i > 0 ? (slug === "combo" ? "-ml-3" : "-ml-1.5") : ""}`}
+                            style={{ zIndex: 3 - i }}
+                          />
+                        ))}
+                        {v.qty > 3 && <span className="ml-1 text-[12px] font-black text-white/70">+{v.qty - 3}</span>}
+                      </span>
+                    )}
                     <span className="min-w-0 flex-1">
                       <span className="block text-[16px] font-black uppercase text-white">{v.label}</span>
                       {perUnit != null && (
