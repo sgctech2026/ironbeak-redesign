@@ -31,31 +31,19 @@ const OUTCOMES: Outcome[] = [
   { icon: BicepsFlexed, title: "Malakas Kumain", sub: "Suporta sa gana, bulto at performance.", pos: "xl:right-0 xl:top-[50%]", side: "right" },
 ];
 
-function OutcomeCard({ icon: Icon, title, sub, pos, side }: Outcome) {
-  const left = side === "left";
+function OutcomeCard({ icon: Icon, title, sub, pos }: Outcome) {
   return (
-    <li className={`relative flex items-center xl:absolute xl:z-10 xl:w-[280px] ${pos}`}>
+    <li className={`relative flex items-center xl:absolute xl:z-10 xl:w-[258px] 2xl:w-[310px] ${pos}`}>
       {/* Gold icon ring, half over the card's left edge */}
-      <span className="relative z-10 flex size-[72px] shrink-0 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] bg-[radial-gradient(circle_at_35%_30%,#2c1d0c_0%,#0f0b08_75%)] text-[color:var(--ib-gold)] shadow-[0_0_26px_rgba(255,170,0,0.35),inset_0_0_14px_rgba(255,170,0,0.18)] md:size-[84px]">
+      <span className="relative z-10 flex size-[72px] shrink-0 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] bg-[radial-gradient(circle_at_35%_30%,#2c1d0c_0%,#0f0b08_75%)] text-[color:var(--ib-gold)] shadow-[0_0_26px_rgba(255,170,0,0.35),inset_0_0_14px_rgba(255,170,0,0.18)] md:size-[84px] xl:size-[76px]">
         <Icon size={36} strokeWidth={2} aria-hidden />
       </span>
-      <span className="-ml-8 flex min-h-[112px] flex-1 flex-col justify-center rounded-[22px] border border-[color:var(--ib-gold)]/35 bg-[linear-gradient(135deg,rgba(40,24,14,0.78)_0%,rgba(12,9,8,0.82)_100%)] py-4 pl-12 pr-5 backdrop-blur-[2px] md:pl-14">
-        <span className="block text-[17px] font-black uppercase leading-[1.1] tracking-[0.01em] text-white md:text-[22px]">
+      <span className="-ml-8 flex min-h-[112px] flex-1 xl:min-h-[150px] 2xl:min-h-[158px] flex-col justify-center rounded-[22px] border border-[color:var(--ib-gold)]/35 bg-[linear-gradient(135deg,rgba(40,24,14,0.78)_0%,rgba(12,9,8,0.82)_100%)] py-4 pl-12 pr-5 backdrop-blur-[2px] md:pl-14 xl:pl-12">
+        <span className="block text-[17px] font-black uppercase leading-[1.1] tracking-[0.01em] text-white md:text-[22px] xl:text-[19px] 2xl:text-[22px]">
           {title}
         </span>
-        <span className="mt-1.5 block text-[14px] leading-[1.45] text-white/85 md:text-[16px]">{sub}</span>
+        <span className="mt-1.5 block text-[14px] leading-[1.45] text-white/85 md:text-[16px] xl:text-[14px] 2xl:text-[16px]">{sub}</span>
       </span>
-      {/* Connector dot pointing at the bottles (desktop only) */}
-      <span
-        aria-hidden
-        className={`absolute top-[calc(100%+14px)] hidden size-2.5 rounded-full bg-[color:var(--ib-gold)] shadow-[0_0_10px_rgba(255,170,0,0.8)] xl:block ${
-          left ? "right-2" : "left-2"
-        }`}
-      />
-      <span
-        aria-hidden
-        className={`absolute top-full hidden h-[18px] w-px bg-[color:var(--ib-gold)]/70 xl:block ${left ? "right-[13px]" : "left-[13px]"}`}
-      />
     </li>
   );
 }
@@ -82,7 +70,7 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
           <div className="mt-8 flex justify-center xl:justify-start">
             <Link
               to="/products"
-              className="ib-cta-gold ib-shimmer group inline-flex min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full px-9 text-[16px] font-black uppercase tracking-[0.04em] text-[#1a1000] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 md:text-[19px]"
+              className="ib-shimmer group inline-flex min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:text-[19px]"
             >
               <ShoppingCart size={24} strokeWidth={2.5} aria-hidden />
               I-Order Na (COD)
@@ -107,7 +95,7 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
               alt="Iron Beak Drops at Power On"
               loading="lazy"
               decoding="async"
-              className="ib-float relative h-[240px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.65)] md:h-[330px] xl:h-[380px]"
+              className="ib-float relative h-[240px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.65)] md:h-[330px] xl:h-[340px] 2xl:h-[380px]"
             />
           </div>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:mt-0">
