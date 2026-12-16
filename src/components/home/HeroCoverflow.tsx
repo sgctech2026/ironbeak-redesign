@@ -97,8 +97,8 @@ export function HeroCoverflow({ active, setActive }: { active: number, setActive
                 transform: `translate(-50%, -50%) translateX(${d * 38}%) translateZ(${
                   isActive ? 0 : -220
                 }px) rotateY(${d * -32}deg) scale(${isActive ? 1 : 0.78})`,
-                filter: isActive ? "none" : "blur(1.5px) brightness(0.7)",
-                opacity: visible ? (isActive ? 1 : 0.75) : 0,
+                filter: isActive ? "none" : "blur(4px) brightness(0.45)",
+                opacity: visible ? (isActive ? 1 : 0.6) : 0,
                 zIndex: isActive ? 3 : 1,
                 transition:
                   "transform 380ms ease, opacity 380ms ease, filter 380ms ease",
