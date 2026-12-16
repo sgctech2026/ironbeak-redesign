@@ -50,6 +50,7 @@ export function Benefits() {
   const headRef = useRef<HTMLDivElement>(null);
   const [nav, setNav] = useState(64);
   const [stackBase, setStackBase] = useState(80);
+  const [pull, setPull] = useState(0);
 
   // Phones: the heading sticks under the nav, and the cards stack just under the heading.
   useEffect(() => {
@@ -60,6 +61,10 @@ export function Benefits() {
       const n = navEl?.offsetHeight ?? 64;
       setNav(n);
       setStackBase(n + head.offsetHeight + 12);
+      // The heading lets go at the same moment as the first card, so no card ever
+      // slides up behind it: its sticky area ends one card (+ gap) before the grid does.
+      const card = ref.current?.firstElementChild as HTMLElement | null;
+      setPull(card ? card.offsetHeight + 12 : 0);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -88,7 +93,8 @@ export function Benefits() {
     <div
       className="ib-bg-red relative w-full overflow-x-clip px-5 py-14 md:px-8 md:py-20"
     >
-      <div className="relative mx-auto max-w-[1440px]">
+      <div className="relative mx-auto max-w-[1440px]" style={{ "--stack-pull": `${pull}px` } as React.CSSProperties}>
+        <div className="flow-root">
         <div
           ref={headRef}
           style={{ "--nav-h": `${nav}px` } as React.CSSProperties}
@@ -108,11 +114,13 @@ export function Benefits() {
         <div
           ref={ref}
           style={{ "--stack-base": `${stackBase}px` } as React.CSSProperties}
-          className="mt-9 grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-3">
+          className="ib-stack-grid mt-9 grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-3">
           {KEY_ACTIVES.map((a, i) => (
             <ActiveCard key={a.name} a={a} index={i} visible={visible} />
           ))}
         </div>
+        </div>
+        <div aria-hidden className="ib-stack-spacer" />
 
         <div className="mt-10 flex justify-center">
           <div className="inline-flex items-center gap-3">
