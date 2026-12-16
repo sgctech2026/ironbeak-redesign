@@ -192,6 +192,11 @@ export function Community() {
       id="mga-review"
       className="ib-sec ib-bg-b relative w-full scroll-mt-[100px] overflow-hidden px-5 py-14 md:px-8 md:py-20 lg:py-24"
     >
+      {/* Section background fades from grey into black at the bottom */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(180deg,transparent_0%,var(--ib-bg)_100%)]"
+      />
       <div className="relative mx-auto max-w-[1420px]">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
