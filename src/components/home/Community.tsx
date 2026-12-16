@@ -328,13 +328,13 @@ export function Community() {
         )}
 
         {photos.length > 0 ? (
-          /* Full-width maroon band; top and bottom edges curve inward toward the middle */
-          <div className="ib-bg-red ib-curve-in relative left-1/2 mt-12 w-screen -translate-x-1/2 py-16 md:mt-16 md:py-24">
+          /* Maroon band sized to about 5 photos; top and bottom edges curve inward toward the middle */
+          <div className="ib-bg-red ib-curve-in relative mx-auto mt-12 max-w-[1320px] overflow-hidden rounded-[24px] px-4 py-16 md:mt-16 md:px-8 md:py-24">
             <h3 className="mb-6 text-center text-[22px] font-extrabold text-white md:text-[32px]">
               Kuha mismo ng mga customer
             </h3>
             <div
-              className="ib-photo-marquee relative w-full"
+              className="ib-photo-marquee relative mx-auto w-full max-w-[1248px]"
               style={{ ["--ib-photo-duration" as string]: `${Math.max(30, photos.length * 5)}s` }}
             >
               <div className="ib-photo-track">
