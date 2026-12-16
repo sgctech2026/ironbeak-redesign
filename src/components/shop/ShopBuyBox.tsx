@@ -203,14 +203,23 @@ export function ShopBuyBox() {
                   role="radio"
                   aria-checked={on}
                   onClick={() => setSlug(s)}
-                  className={`flex flex-col items-center gap-1.5 rounded-[14px] border px-2 py-2.5 text-center transition-colors sm:flex-row sm:px-3 sm:text-left ${
+                  className={`group relative flex h-[104px] items-end justify-center overflow-hidden rounded-[14px] border-2 bg-black px-2 pb-2 text-center transition-colors sm:h-[120px] sm:pb-2.5 ${
                     on
-                      ? "border-[color:var(--ib-cta)] bg-[rgba(229,57,53,0.12)] shadow-[0_0_20px_rgba(229,57,53,0.25)]"
-                      : "border-white/12 bg-white/[0.03] hover:border-white/30"
+                      ? "border-[color:var(--ib-cta)] shadow-[0_0_20px_rgba(229,57,53,0.35)]"
+                      : "border-white/12 hover:border-white/30"
                   }`}
                 >
-                  <img src={PRODUKTO_IMAGES[s]} alt="" aria-hidden className="size-10 shrink-0 rounded-[10px] object-cover" />
-                  <span className={`text-[12px] font-extrabold uppercase leading-[1.15] sm:text-[13px] ${on ? "text-[color:var(--ib-gold)]" : "text-white"}`}>
+                  {/* Product photo fills the button; the name sits on a dark fade at the bottom */}
+                  <img
+                    src={PRODUKTO_IMAGES[s]}
+                    alt=""
+                    aria-hidden
+                    className={`absolute inset-0 h-full w-full object-cover object-[center_35%] transition-[filter] duration-300 ${
+                      on ? "" : "brightness-[0.55] [@media(hover:hover)]:group-hover:brightness-[0.75]"
+                    }`}
+                  />
+                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(to_top,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.6)_45%,transparent_100%)]" />
+                  <span className={`relative text-[12px] font-extrabold uppercase leading-[1.15] [text-shadow:0_1px_6px_rgba(0,0,0,0.8)] sm:text-[13px] ${on ? "text-[color:var(--ib-gold)]" : "text-white"}`}>
                     {TAB_NAME[s]}
                   </span>
                 </button>
