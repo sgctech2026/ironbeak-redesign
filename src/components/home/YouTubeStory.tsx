@@ -27,7 +27,7 @@ export function YouTubeStory() {
   const v = VIDEOS[active];
 
   return (
-    <div className="ib-sec ib-bg-a w-full">
+    <div className="ib-sec ib-bg-b w-full">
       <section className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">Iron Beak Talks</p>

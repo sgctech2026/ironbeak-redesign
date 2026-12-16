@@ -59,7 +59,7 @@ export function ProductPicker() {
   const priceInfo = useCallback((p: Product) => pricing(variantsFor(p.id)), [variantsFor]);
 
   return (
-    <div className="ib-sec ib-bg-b w-full">
+    <div className="ib-sec ib-bg-a w-full">
       <section className="mx-auto max-w-[1160px] px-5 py-14 md:px-8 md:py-20 lg:py-24">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">

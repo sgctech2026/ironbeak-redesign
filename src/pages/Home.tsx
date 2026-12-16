@@ -24,10 +24,10 @@ export function HomePage() {
       <Hero />
       <TrustStrip />
       <ProblemSolution />
+      <YouTubeStory />
       <ProductPicker />
       <Benefits />
-      <OutcomeBenefits className="ib-bg-b" />
-      <YouTubeStory />
+      <OutcomeBenefits />
       <Community />
       <MessengerShots className="bg-[color:var(--ib-bg)]" layout="grid" />
       <HowItWorks />
