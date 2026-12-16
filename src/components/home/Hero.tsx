@@ -85,7 +85,7 @@ export function Hero() {
             <div className="relative w-full">
               <HeroCoverflow active={active} setActive={setActive} />
               {/* Phones: size + price float on the bottle photo so they are seen right away */}
-              <div className="pointer-events-none absolute -bottom-1 right-0 z-20 flex flex-col items-end gap-1 rounded-[14px] border border-white/15 bg-black/55 px-3 py-2 text-right shadow-[0_10px_24px_rgba(0,0,0,0.5)] backdrop-blur-md md:hidden">
+              <div className="pointer-events-none absolute -bottom-1 right-0 z-20 flex min-w-[150px] flex-col items-end gap-1 rounded-[14px] border border-white/15 bg-black/55 px-3 py-2 text-right shadow-[0_10px_24px_rgba(0,0,0,0.5)] backdrop-blur-md md:hidden">
                 <span className="rounded-[8px] border-2 border-[color:var(--ib-cta)] bg-black/40 px-2.5 py-0.5 text-[12px] font-black italic leading-[1.4] text-white">
                   {currentSlide.volume}
                 </span>
@@ -128,22 +128,39 @@ export function Hero() {
               </span>
             </a>
 
-            <div className="relative min-h-[76px] md:mt-3 md:min-h-[96px] lg:min-h-[132px]">
-              <h1 className="text-[36px] font-black uppercase italic leading-[1.02] tracking-tight md:text-[44px] lg:text-[62px]">
-                {currentSlide.headline.split(" — ").map((part, i, arr) => (
-                  <span key={i} className={i === 1 ? "ib-text-gold" : "ib-text-steel"}>
-                    {part}
-                    {i < arr.length - 1 ? " — " : ""}
-                    {i < arr.length - 1 && <br />}
-                  </span>
-                ))}
-              </h1>
+            {/* Every slide's heading and text sit in one grid cell (others invisible), so the block is always
+                as tall as the longest one and the bottles and price card below never jump between slides. */}
+            <div className="relative grid min-h-[76px] md:mt-3 md:min-h-[96px] lg:min-h-[132px]">
+              {HERO_SLIDES.map((slide, si) => {
+                const Tag = si === active ? "h1" : "p";
+                return (
+                  <Tag
+                    key={si}
+                    aria-hidden={si === active ? undefined : true}
+                    className={`[grid-area:1/1] self-center text-[36px] font-black uppercase italic leading-[1.02] tracking-tight md:text-[44px] lg:text-[62px] ${si === active ? "" : "invisible"}`}
+                  >
+                    {slide.headline.split(" — ").map((part, i, arr) => (
+                      <span key={i} className={i === 1 ? "ib-text-gold" : "ib-text-steel"}>
+                        {part}
+                        {i < arr.length - 1 ? " — " : ""}
+                        {i < arr.length - 1 && <br />}
+                      </span>
+                    ))}
+                  </Tag>
+                );
+              })}
             </div>
 
-            <div className="mt-4 min-h-[48px] md:mt-5">
-              <p className="mx-auto max-w-[460px] text-[15px] font-medium leading-[1.5] text-[#E4E1DC] md:mx-0 md:max-w-[520px] md:border-l-[3px] md:border-[color:var(--ib-cta)] md:pl-5 md:text-[18px] lg:text-[19px]">
-                {currentSlide.description}
-              </p>
+            <div className="mt-4 grid min-h-[48px] md:mt-5">
+              {HERO_SLIDES.map((slide, si) => (
+                <p
+                  key={si}
+                  aria-hidden={si === active ? undefined : true}
+                  className={`[grid-area:1/1] mx-auto max-w-[460px] text-[15px] font-medium leading-[1.5] text-[#E4E1DC] md:mx-0 md:max-w-[520px] md:border-l-[3px] md:border-[color:var(--ib-cta)] md:pl-5 md:text-[18px] lg:text-[19px] ${si === active ? "" : "invisible"}`}
+                >
+                  {slide.description}
+                </p>
+              ))}
             </div>
             </div>
 
