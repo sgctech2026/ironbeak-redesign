@@ -87,7 +87,7 @@ export function Benefits() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <div className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-black/20 px-6 py-3 md:px-8 md:py-3.5">
+          <div className="inline-flex items-center gap-3">
             <FlaskConical size={22} strokeWidth={1.75} className="shrink-0 text-[color:var(--ib-gold)]" aria-hidden />
             <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-white md:text-[14px]">
               Made in Thailand. Ginawa para sa gamefowl.
