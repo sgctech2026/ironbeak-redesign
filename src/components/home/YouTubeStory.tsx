@@ -61,25 +61,27 @@ export function YouTubeStory() {
                       setAutoplay(true);
                     }}
                     aria-current={on || undefined}
-                    className={`group flex w-full items-center gap-3 rounded-[14px] lg:h-full border p-2 text-left transition-colors ${
+                    className={`group flex w-full flex-col gap-2.5 rounded-[14px] border p-3 text-left transition-colors lg:h-full lg:justify-between ${
                       on ? "border-[color:var(--ib-gold)] bg-white/[0.06]" : "border-white/10 bg-white/[0.03] hover:border-white/30"
                     }`}
                   >
-                    <span className="relative aspect-video w-[132px] shrink-0 overflow-hidden rounded-[10px] bg-black lg:w-[140px]">
-                      <img src={`https://i.ytimg.com/vi/${item.id}/mqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
-                      <span className="absolute inset-0 flex items-center justify-center bg-black/25" aria-hidden>
-                        {on ? (
-                          <span className="rounded-full bg-[color:var(--ib-gold)] px-2 py-0.5 text-[10px] font-extrabold uppercase text-black">Pinapanood</span>
-                        ) : (
-                          <span className="flex size-8 items-center justify-center rounded-full bg-black/60 text-white">
-                            <Play size={15} className="ml-0.5 fill-white" />
+                    {/* Title on top */}
+                    <span className={`line-clamp-2 text-[14px] font-bold leading-snug md:text-[15px] ${on ? "text-white" : "text-white/90"}`}>{item.title}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="relative aspect-video w-[128px] shrink-0 overflow-hidden rounded-[10px] bg-black lg:w-[136px]">
+                        <img src={`https://i.ytimg.com/vi/${item.id}/mqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/25" aria-hidden>
+                          <span className={`flex size-8 items-center justify-center rounded-full ${on ? "bg-[color:var(--ib-gold)] text-black" : "bg-black/60 text-white"}`}>
+                            <Play size={15} className={`ml-0.5 ${on ? "fill-black" : "fill-white"}`} />
                           </span>
-                        )}
+                        </span>
                       </span>
-                    </span>
-                    <span className="min-w-0">
-                      <span className={`line-clamp-3 text-[13px] font-bold leading-snug ${on ? "text-white" : "text-white/85"}`}>{item.title}</span>
-                      <span className="mt-1 block text-[11px] font-semibold text-[color:var(--ib-gold)]">{item.guest}</span>
+                      <span className="min-w-0">
+                        <span className="block text-[12px] font-semibold leading-snug text-[color:var(--ib-gold)]">{item.guest}</span>
+                        <span className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.04em] ${on ? "bg-[color:var(--ib-gold)] text-black" : "bg-white/10 text-white/80"}`}>
+                          {on ? "Pinapanood" : "Panoorin"}
+                        </span>
+                      </span>
                     </span>
                   </button>
                 </li>
