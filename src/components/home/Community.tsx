@@ -328,8 +328,8 @@ export function Community() {
         )}
 
         {photos.length > 0 ? (
-          /* Maroon band sized to about 5 photos; top and bottom edges curve inward toward the middle */
-          <div className="ib-bg-red ib-curve-in relative mx-auto mt-12 max-w-[1320px] overflow-hidden rounded-[24px] px-4 py-16 md:mt-16 md:px-8 md:py-24">
+          /* Full-width maroon band (edges curve inward); the photo row inside shows about 5 at a time */
+          <div className="ib-bg-red ib-curve-in relative left-1/2 mt-12 w-screen -translate-x-1/2 px-4 py-16 md:mt-16 md:px-8 md:py-24">
             <h3 className="mb-6 text-center text-[22px] font-extrabold text-white md:text-[32px]">
               Kuha mismo ng mga customer
             </h3>
