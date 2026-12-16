@@ -410,7 +410,7 @@ export function Community() {
 
         {photos.length > 0 ? (
           /* Full-width maroon band (edges curve inward) with a photo carousel inside */
-          <div className="ib-bg-red ib-curve-in relative left-1/2 my-16 w-screen -translate-x-1/2 px-4 py-16 md:my-24 md:px-8 md:py-24 lg:my-28">
+          <div className="ib-bg-red ib-curve-in relative left-1/2 -mb-6 mt-16 w-screen -translate-x-1/2 px-4 pb-12 pt-16 md:-mb-10 md:mt-24 md:px-8 md:pb-20 md:pt-24 lg:-mb-12 lg:mt-28">
             <PhotoCarousel photos={photos} onOpen={setLightbox} />
           </div>
         ) : null}
