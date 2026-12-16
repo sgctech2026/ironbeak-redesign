@@ -31,7 +31,14 @@ const USE_LINE: Record<string, string> = {
   combo: "Pang-araw-araw + pang-laban",
 };
 
-const imageOf = (p: Product) => PRODUKTO_IMAGES[p.slug] || p.gallery?.[0] || null;
+/** Sunset photos for this picker (same shoot as the Shop compare cards). */
+const PICKER_IMAGES: Record<string, string> = {
+  "gamefowl-drops": "/images/compare/drops-wide.webp",
+  "power-on": "/images/compare/power-wide.webp",
+  combo: "/images/compare/combo-wide.webp",
+};
+
+const imageOf = (p: Product) => PICKER_IMAGES[p.slug] || PRODUKTO_IMAGES[p.slug] || p.gallery?.[0] || null;
 
 /** Single-unit price, and the cheapest per-unit multi-buy if it is cheaper. */
 function pricing(variants: Variant[]) {
@@ -167,7 +174,15 @@ function ProductPanel({
       {/* Photo */}
       <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[400px]">
         {img ? (
-          <img src={img} alt={p.name} className="absolute inset-0 h-full w-full object-cover object-[center_60%] md:object-center" />
+          p.slug === "combo" ? (
+            /* Portrait photo in a landscape frame: show it whole over a blurred copy of itself. */
+            <>
+              <img src={img} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-75" />
+              <img src={img} alt={p.name} className="absolute inset-0 h-full w-full object-contain" />
+            </>
+          ) : (
+            <img src={img} alt={p.name} className="absolute inset-0 h-full w-full object-cover object-[center_60%] md:object-center" />
+          )
         ) : (
           <ImagePlaceholder aspect="square" label={p.name} className="absolute inset-0 h-full w-full rounded-none" />
         )}
