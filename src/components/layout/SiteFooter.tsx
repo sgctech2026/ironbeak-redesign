@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Phone, PhoneCall, Wallet, type LucideIcon } from "lucide-react";
+import { PhoneCall, Wallet, type LucideIcon } from "lucide-react";
 import { useSettings } from "@/hooks/useSettings";
 import { CONTACT_FALLBACK } from "@/config/draft-content";
 import { OfficialPagesList } from "@/components/shared/OfficialPages";
@@ -54,7 +54,6 @@ function LinkList({ title, links }: { title: string; links: FooterLink[] }) {
 export function SiteFooter() {
   const { settings } = useSettings();
   const year = new Date().getFullYear();
-  const messenger = settings.contact_messenger;
   const phone = settings.contact_phone || CONTACT_FALLBACK.phoneDisplay;
   const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : null;
 
@@ -68,35 +67,6 @@ export function SiteFooter() {
             <p className="mt-4 max-w-[300px] text-[14px] leading-[1.6] text-white/70">
               {settings.tagline || "Para sa tapang na hindi bumibitaw."} Made in Thailand, ginawa para sa gamefowl.
             </p>
-            <div className="mt-5 flex items-center gap-3">
-              {messenger ? (
-                <a
-                  href={messenger}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label="Iron Beak sa Facebook"
-                  className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-[color:var(--ib-gold)] hover:text-[color:var(--ib-gold)]"
-                >
-                  <Facebook size={18} aria-hidden />
-                </a>
-              ) : (
-                <ContactTrigger
-                  label="Makipag-ugnayan sa amin"
-                  className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-[color:var(--ib-gold)] hover:text-[color:var(--ib-gold)]"
-                >
-                  <Facebook size={18} aria-hidden />
-                </ContactTrigger>
-              )}
-              {phoneHref && (
-                <a
-                  href={phoneHref}
-                  aria-label={`Tawagan kami sa ${phone}`}
-                  className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-[color:var(--ib-gold)] hover:text-[color:var(--ib-gold)]"
-                >
-                  <Phone size={17} aria-hidden />
-                </a>
-              )}
-            </div>
           </div>
 
           <LinkList title="Mamili" links={SHOP} />
