@@ -4,7 +4,7 @@ import { TRIBE_GROUP_URL } from "@/config/official-pages";
 
 /** Top bar: invites visitors to the Sabungeros' Tribe Facebook group (the whole bar is the link). */
 export function AnnouncementBar() {
-  // "10K+ Ka-IBgan · Sumali sa…" -> white lead, gold remainder.
+  // "7K+ Ka-IBgan · Sumali sa…" -> white lead, gold remainder.
   const [lead, ...rest] = ANNOUNCEMENT.split(/\s*[·•|]\s*/);
   const tail = rest.join(" • ");
 

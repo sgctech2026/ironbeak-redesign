@@ -70,6 +70,11 @@ export function HeroCoverflow({ active, setActive }: { active: number, setActive
         className="relative mx-auto h-[330px] w-full md:h-[560px]"
         style={{ perspective: reduced ? undefined : "1100px" }}
       >
+        {/* Warm glow ring behind the bottles, tying them to the page's red/gold look. */}
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 size-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full md:size-[440px]">
+          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(255,90,30,0.38)_0%,rgba(200,30,20,0.18)_45%,transparent_70%)] blur-[6px]" />
+          <span className="absolute inset-[6%] rounded-full border-2 border-[rgba(255,120,40,0.55)] shadow-[0_0_40px_rgba(255,90,30,0.45),inset_0_0_30px_rgba(255,90,30,0.25)]" />
+        </div>
         {/* Contact shadow so the bottles sit on the floor instead of floating. */}
         <div
           aria-hidden
@@ -130,7 +135,8 @@ export function HeroCoverflow({ active, setActive }: { active: number, setActive
                     ? "drop-shadow(0 18px 22px rgba(0,0,0,0.6))"
                     : undefined,
                 }}
-                loading={i === 0 ? "eager" : "lazy"}
+                loading="eager"
+                fetchPriority={isActive ? "high" : "low"}
                 decoding="async"
                 draggable={false}
               />

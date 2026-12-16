@@ -19,21 +19,21 @@ export const HERO_PRODUCT_IMAGE =
 // Rendered with object-contain — never stretched.
 export const HERO_SLIDES = [
   {
-    img: "https://ironbeakphilippines.b-cdn.net/Homepage/POWER%20ON.png",
+    img: "/images/hero/power.webp",
     headline: "POWER ON — TIBAY NG PUNDASYON",
     description: "All-in-One daily liquid maintenance para sa kumpletong nutrisyon at matibay na pundasyon kahit 4 months pa lang.",
     volume: "120 mL",
     slug: "power-on",
   },
   {
-    img: "https://ironbeakphilippines.b-cdn.net/Homepage/IRONBEAK%20DROPS.png",
+    img: "/images/hero/drops.webp",
     headline: "IRON BEAK DROPS — TAPANG SA BAWAT LABAN",
     description: "Triple Edge Bio-Boost Formula na tumutulong sa stamina, focus, at recovery ng mga alaga nating warriors.",
     volume: "30 mL",
     slug: "gamefowl-drops",
   },
   {
-    img: "https://ironbeakphilippines.b-cdn.net/Homepage/BUNDLE%20TRANSPARENT(2).png",
+    img: "/images/hero/bundle.webp",
     headline: "POWER ON + IRON BEAK DROPS — KUMPLETONG SUPORTA",
     description: "Kumpletong pangangalaga: pundasyon at boost sa iisang bundle.",
     volume: "SET",
@@ -155,7 +155,7 @@ export const LEGAL_DISCLAIMER =
   "Para sa hayop lamang. Ang produktong ito ay pandagdag-sustansya at hindi gamot. " +
   "Ang resulta ay maaaring mag-iba depende sa alaga, pagkain, at kondisyon.";
 
-export const ANNOUNCEMENT = "10K+ Ka-IBgan · Sumali sa Sabungeros' Tribe";
+export const ANNOUNCEMENT = "7K+ Ka-IBgan · Sumali sa Sabungeros' Tribe";
 
 export const PRELAUNCH_CHECKLIST = [
   "B1 — Confirm final LIVE price for every SKU",
@@ -167,7 +167,7 @@ export const PRELAUNCH_CHECKLIST = [
 ];
 
 export const HERO_STATS = [
-  { value: "10K+", caption: "Ka-IBgan", draft: false },
+  { value: "7K+", caption: "Ka-IBgan", draft: false },
   { value: "THAILAND", caption: "Pinagmulan", draft: false },
   { value: "COD", caption: "Pilipinas", draft: false },
 ];

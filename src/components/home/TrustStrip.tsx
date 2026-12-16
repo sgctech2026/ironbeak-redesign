@@ -19,7 +19,7 @@ export function TrustStrip() {
             <span className="text-[20px] font-black text-[color:var(--ib-gold)] md:text-[22px]">{SHOPEE_RATING}</span>
             <span className="font-semibold"> sa Shopee</span>
             <span className="mx-1.5 text-white/50">·</span>
-            <span className="font-semibold">10k+</span>
+            <span className="font-semibold">7k+</span>
             <span className="text-[#CFCBC6]"> Ka-IBgan</span>
           </span>
         </a>
