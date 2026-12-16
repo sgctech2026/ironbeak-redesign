@@ -86,6 +86,114 @@ function Lightbox({
   );
 }
 
+/** Customer photos: about 5 per view, gold-ring arrows on the sides, page dots below. */
+function PhotoCarousel({ photos, onOpen }: { photos: string[]; onOpen: (i: number) => void }) {
+  const rail = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const [pages, setPages] = useState(1);
+
+  const measure = useCallback(() => {
+    const el = rail.current;
+    if (!el) return;
+    const n = Math.max(1, Math.ceil((el.scrollWidth - 4) / el.clientWidth));
+    setPages(n);
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    setPage(atEnd ? n - 1 : Math.round(el.scrollLeft / el.clientWidth));
+  }, []);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure, photos.length]);
+
+  const go = (dir: 1 | -1) => {
+    const el = rail.current;
+    if (!el) return;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    if (dir === 1 && atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
+    else if (dir === -1 && el.scrollLeft <= 4) el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+    else el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
+  };
+
+  const arrow =
+    "absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] bg-black/30 text-[color:var(--ib-gold)] transition-colors hover:bg-[color:var(--ib-gold)] hover:text-black md:flex lg:size-14";
+
+  return (
+    <div>
+      <div className="text-center">
+        <p className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--ib-gold)] md:gap-5 md:text-[15px] lg:text-[18px]">
+          <span aria-hidden className="h-[2px] w-8 bg-[color:var(--ib-gold)] md:w-16" />
+          Tunay na Feedback
+          <span aria-hidden className="h-[2px] w-8 bg-[color:var(--ib-gold)] md:w-16" />
+        </p>
+        <h3 className="mt-3 text-[26px] font-black uppercase italic leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[48px]">
+          Kuha mismo ng mga <span className="ib-text-gold pr-1">Customer</span>
+        </h3>
+      </div>
+
+      <div className="relative mx-auto mt-8 max-w-[1400px] md:mt-10 md:px-16 lg:px-20">
+        <button type="button" onClick={() => go(-1)} aria-label="Nakaraang mga litrato" className={`${arrow} left-0`}>
+          <ChevronLeft size={26} strokeWidth={2.5} />
+        </button>
+        <div
+          ref={rail}
+          onScroll={measure}
+          className="flex snap-x snap-mandatory gap-3 overflow-x-auto py-2 [-ms-overflow-style:none] [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden"
+        >
+          {photos.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => onOpen(i)}
+              className="group aspect-[3/4] w-[calc((100%-12px)/2)] shrink-0 snap-start overflow-hidden rounded-[18px] border-2 border-[rgba(255,193,7,0.8)] shadow-[0_0_18px_rgba(255,170,30,0.25)] transition-transform duration-200 sm:w-[calc((100%-24px)/3)] md:w-[calc((100%-48px)/4)] lg:w-[calc((100%-64px)/5)] [@media(hover:hover)]:hover:-translate-y-1"
+            >
+              <img
+                src={src}
+                alt={`Litrato mula sa customer ${i + 1}`}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105"
+              />
+            </button>
+          ))}
+        </div>
+        <button type="button" onClick={() => go(1)} aria-label="Susunod na mga litrato" className={`${arrow} right-0`}>
+          <ChevronRight size={26} strokeWidth={2.5} />
+        </button>
+      </div>
+
+      {pages > 1 && (
+        /* Phones: arrows + page counter (too many pages for dots) */
+        <div className="mt-5 flex items-center justify-center gap-5 md:hidden">
+          <button type="button" onClick={() => go(-1)} aria-label="Nakaraang mga litrato" className="flex size-11 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] text-[color:var(--ib-gold)]">
+            <ChevronLeft size={22} strokeWidth={2.5} />
+          </button>
+          <span className="min-w-[56px] text-center text-[14px] font-bold text-white/85">
+            {page + 1} / {pages}
+          </span>
+          <button type="button" onClick={() => go(1)} aria-label="Susunod na mga litrato" className="flex size-11 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] text-[color:var(--ib-gold)]">
+            <ChevronRight size={22} strokeWidth={2.5} />
+          </button>
+        </div>
+      )}
+      {pages > 1 && (
+        <div className="mt-6 hidden items-center justify-center gap-2 md:flex">
+          {Array.from({ length: pages }).map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Pahina ${i + 1}`}
+              aria-current={i === page}
+              onClick={() => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: "smooth" })}
+              className={`h-2.5 rounded-full transition-all duration-200 ${i === page ? "w-11 bg-[color:var(--ib-gold)]" : "w-10 bg-white/20 hover:bg-white/35"}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Community() {
   const { testimonials, loading, error } = useTestimonials();
   const [active, setActive] = useState(0);
@@ -328,35 +436,9 @@ export function Community() {
         )}
 
         {photos.length > 0 ? (
-          /* Full-width maroon band (edges curve inward); the photo row inside shows about 5 at a time */
+          /* Full-width maroon band (edges curve inward) with a photo carousel inside */
           <div className="ib-bg-red ib-curve-in relative left-1/2 mt-12 w-screen -translate-x-1/2 px-4 py-16 md:mt-16 md:px-8 md:py-24">
-            <h3 className="mb-6 text-center text-[22px] font-extrabold text-white md:text-[32px]">
-              Kuha mismo ng mga customer
-            </h3>
-            <div
-              className="ib-photo-marquee relative mx-auto w-full max-w-[1248px]"
-              style={{ ["--ib-photo-duration" as string]: `${Math.max(30, photos.length * 5)}s` }}
-            >
-              <div className="ib-photo-track">
-                {[...photos, ...photos].map((src, i) => (
-                  <button
-                    key={`${src}-${i}`}
-                    type="button"
-                    onClick={() => setLightbox(i % photos.length)}
-                    aria-hidden={i >= photos.length}
-                    tabIndex={i >= photos.length ? -1 : 0}
-                    className="group aspect-[3/4] w-[180px] shrink-0 overflow-hidden rounded-[16px] border-2 border-white/20 transition-[border-color,transform] duration-200 md:w-[240px] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[color:var(--ib-gold)]"
-                  >
-                    <img
-                      src={src}
-                      alt={`Litrato mula sa customer ${(i % photos.length) + 1}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105"
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
+            <PhotoCarousel photos={photos} onOpen={setLightbox} />
           </div>
         ) : null}
       </div>
