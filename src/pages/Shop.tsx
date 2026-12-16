@@ -18,8 +18,8 @@ export function ShopPage() {
     <div>
       <ShopBuyBox />
       <ShopProof />
-      <ShopCompare />
       <Benefits />
+      <ShopCompare />
       <ShopGuarantee />
       <HowItWorks />
       <MessengerShots className="ib-bg-b" />
