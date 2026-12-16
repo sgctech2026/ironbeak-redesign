@@ -59,7 +59,7 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
           <p className="inline-block rounded-full border border-[color:var(--ib-gold)]/45 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.24em] text-[color:var(--ib-gold)] md:text-[12px]">
             Ang Makukuha ng Manok Mo
           </p>
-          <h2 className="mt-5 text-[34px] font-black uppercase leading-[1.02] tracking-tight md:text-[48px] xl:text-[42px] 2xl:text-[50px]">
+          <h2 className="mt-5 text-[28px] font-black uppercase leading-[1.02] tracking-tight md:text-[38px] xl:text-[40px] 2xl:text-[48px]">
             <span className="block text-[color:var(--ib-text)]">Handa sa Ensayo,</span>
             <span className="ib-text-gold block">Handa sa Laban.</span>
           </h2>

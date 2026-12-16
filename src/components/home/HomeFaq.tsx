@@ -17,7 +17,7 @@ export function HomeFaq() {
         <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
           Mga Madalas Itanong
         </p>
-        <h2 className="mt-3 text-center text-[30px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[44px] lg:text-[56px]">
+        <h2 className="mt-3 text-center text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
           May duda ka pa? Sagot na namin.
         </h2>
 

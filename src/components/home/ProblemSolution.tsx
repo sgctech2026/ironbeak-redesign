@@ -176,7 +176,7 @@ export function ProblemSolution() {
         <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] md:tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[15px] lg:text-[18px]">
           Mga Karaniwang Problema
         </p>
-        <h2 className="mx-auto mt-3 max-w-[720px] text-center text-[30px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[44px] lg:text-[56px]">
+        <h2 className="mx-auto mt-3 max-w-[720px] text-center text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
           Ganito ba ang manok mo?
         </h2>
         <p className="mx-auto mt-3 max-w-[560px] text-center text-[15px] leading-[1.5] text-[#CFCBC6] md:text-[17px]">

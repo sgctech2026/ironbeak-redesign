@@ -62,7 +62,7 @@ export function FinalCTA() {
               Huling Hakbang na Lang
               <span aria-hidden className="hidden h-[2px] w-16 bg-[color:var(--ib-gold)] md:block lg:w-24" />
             </p>
-            <h2 className="mt-3 text-[34px] font-black uppercase italic leading-[1.02] tracking-tight md:text-[44px] lg:text-[56px]">
+            <h2 className="mt-3 text-[28px] font-black uppercase italic leading-[1.02] tracking-tight md:text-[38px] lg:text-[48px]">
               <span className="ib-text-steel md:whitespace-nowrap">Simulan Na Ang</span>
               <br />
               <span className="ib-text-gold md:whitespace-nowrap">Paghahanda Ngayon</span>

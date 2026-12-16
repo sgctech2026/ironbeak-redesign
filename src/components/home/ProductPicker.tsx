@@ -65,7 +65,7 @@ export function ProductPicker() {
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
             Produkto
           </p>
-          <h2 className="mt-3 text-[30px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[44px] lg:text-[56px]">
+          <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
             Isang bote sa ensayo, isang bote bago ang laban
           </h2>
           <p className="mt-3 text-[15px] leading-[1.5] text-[#CFCBC6] md:text-[17px]">
