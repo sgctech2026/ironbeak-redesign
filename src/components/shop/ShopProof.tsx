@@ -86,15 +86,20 @@ export function ShopProof() {
       <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-8 md:py-16">
         <div className="text-center">
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">Mga totoong review</p>
-          <h2 className="mt-2 text-[26px] font-black uppercase leading-[1.1] text-white md:text-[38px]">Subok na ng mga Ka-IBgan</h2>
-          <p className="mt-2 flex items-center justify-center gap-2 text-[14px] text-white/70 md:text-[15px]">
+          <h2 className="mt-2 text-[26px] font-black uppercase leading-[1.1] text-white md:text-[38px]">Subok na ng mga <span className="whitespace-nowrap">Ka-IBgan</span></h2>
+          {/* Phones: rating on one line, the note under it. Desktop: one line. */}
+          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[14px] text-white/70 md:text-[15px]">
             <span className="flex gap-0.5" aria-hidden>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} size={14} className="fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" />
               ))}
             </span>
-            <span>{SHOPEE_RATING} Overall Rating</span>
-            · mga review mula sa aming mga customer
+            <span className="whitespace-nowrap">
+              <span className="font-bold text-white">{SHOPEE_RATING}</span> Overall Rating
+            </span>
+            <span className="basis-full md:basis-auto">
+              <span className="hidden md:inline">· </span>mga review mula sa aming mga customer
+            </span>
           </p>
         </div>
 
