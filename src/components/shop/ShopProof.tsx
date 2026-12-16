@@ -4,6 +4,7 @@ import { VideoModal } from "@/components/shop/VideoModal";
 import { SHOPEE_RATING } from "@/components/home/Community";
 import { SHOW_PROOF_PLACEHOLDERS, TESTIMONIAL_VIDEOS } from "@/config/shop-proof";
 import { useTestimonials } from "@/hooks/useTestimonials";
+import { useDriftScroll } from "@/hooks/useDriftScroll";
 
 function Placeholder({ icon: Icon, label, className }: { icon: typeof ImageIcon; label: string; className: string }) {
   return (
@@ -46,38 +47,8 @@ export function ShopProof() {
     const stepPx = item ? item.getBoundingClientRect().width + gap : el.clientWidth * 0.8;
     el.scrollBy({ left: dir * stepPx, behavior: "smooth" });
   };
-  // Customer videos: the row drifts on its own, but it is a real scroller, so a finger can
-  // swipe it either way. Drifting pauses while touched/hovered or while a video is open.
-  const vidRef = useRef<HTMLDivElement>(null);
-  const holdUntil = useRef(0);
-  const hovering = useRef(false);
-  useEffect(() => {
-    const el = vidRef.current;
-    if (!el || TESTIMONIAL_VIDEOS.length === 0) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    let last = performance.now();
-    let pos = el.scrollLeft;
-    const tick = (now: number) => {
-      const dt = Math.min(now - last, 64);
-      last = now;
-      const half = el.scrollWidth / 2; // one copy of the list
-      const busy = hovering.current || now < holdUntil.current || openVideo != null;
-      if (busy) {
-        pos = el.scrollLeft;
-      } else if (half > 0) {
-        pos += (half / (TESTIMONIAL_VIDEOS.length * 6)) * (dt / 1000);
-        el.scrollLeft = pos;
-      }
-      // Seamless loop in both directions
-      if (half > 0 && el.scrollLeft >= half) { pos = el.scrollLeft - half; el.scrollLeft = pos; }
-      else if (half > 0 && el.scrollLeft <= 0 && busy) { pos = el.scrollLeft + half; el.scrollLeft = pos; }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [openVideo]);
-  const hold = () => { holdUntil.current = performance.now() + 2500; };
+  // Customer videos: drifts on its own, swipeable either way, pauses while a video is open.
+  const drift = useDriftScroll<HTMLDivElement>(TESTIMONIAL_VIDEOS.length * 6, openVideo != null);
 
   const arrowCls =
     "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-[color:var(--ib-gold)] bg-black/70 text-[color:var(--ib-gold)] backdrop-blur-sm transition-opacity hover:bg-black/85 disabled:pointer-events-none disabled:opacity-0";
@@ -109,13 +80,8 @@ export function ShopProof() {
           <div className="mt-8">
             {TESTIMONIAL_VIDEOS.length > 0 ? (
               <div
-                ref={vidRef}
-                onTouchStart={hold}
-                onTouchMove={hold}
-                onTouchEnd={hold}
-                onWheel={hold}
-                onMouseEnter={() => (hovering.current = true)}
-                onMouseLeave={() => (hovering.current = false)}
+                ref={drift.ref}
+                {...drift.handlers}
                 className="ib-photo-marquee -mx-5 mt-4 !overflow-x-auto [scrollbar-width:none] md:mx-0 [&::-webkit-scrollbar]:hidden"
               >
                 <ul className="flex w-max py-1">

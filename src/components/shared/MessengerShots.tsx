@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, MessageCircle, X } from "lucide-react";
 import { MESSENGER_SHOTS, SHOW_PROOF_PLACEHOLDERS } from "@/config/shop-proof";
+import { useDriftScroll } from "@/hooks/useDriftScroll";
 
 function Placeholder({ label, className }: { label: string; className: string }) {
   return (
@@ -22,6 +23,8 @@ export function MessengerShots({ className = "ib-bg-a", layout = "marquee" }: { 
   const n = MESSENGER_SHOTS.length;
   const step = useCallback((d: number) => setShot((i) => (i == null ? i : (i + d + n) % n)), [n]);
   const showChats = n > 0 || SHOW_PROOF_PLACEHOLDERS;
+  // Marquee row: drifts on its own, swipeable either way, pauses while a shot is open.
+  const drift = useDriftScroll<HTMLDivElement>(layout === "marquee" ? n * 5 : 0, shot != null);
 
   useEffect(() => {
     if (shot == null) return;
@@ -82,8 +85,12 @@ export function MessengerShots({ className = "ib-bg-a", layout = "marquee" }: { 
                 )}
               </>
             ) : MESSENGER_SHOTS.length > 0 ? (
-              <div className="ib-photo-marquee -mx-5 mt-8 md:mx-0" style={{ ["--ib-photo-duration" as string]: `${n * 5}s` }}>
-                <ul className="ib-photo-track !gap-0 py-1">
+              <div
+                ref={drift.ref}
+                {...drift.handlers}
+                className="ib-photo-marquee -mx-5 mt-8 !overflow-x-auto [scrollbar-width:none] md:mx-0 [&::-webkit-scrollbar]:hidden"
+              >
+                <ul className="flex w-max py-1">
                   {[0, 1].map((copy) =>
                     MESSENGER_SHOTS.map((src, i) => (
                       <li key={`${src}-${copy}`} aria-hidden={copy === 1 || undefined} className="mr-3 w-[240px] shrink-0 md:mr-4 md:w-[280px]">
