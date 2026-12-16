@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, Package, PhoneCall, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import { ChevronRight, PhoneCall, ShoppingCart, Truck, Wallet } from "lucide-react";
 import { HERO_SLIDES } from "@/config/draft-content";
 import { useCatalog } from "@/hooks/useCatalog";
 import { peso } from "@/lib/format";
@@ -12,11 +12,12 @@ const SPARKS = [
   [38, 46, 1.4, 11, -8.4], [57, 58, 1.8, 10.4, -6.6], [11, 54, 1.5, 8.6, -3.8], [72, 8, 2.1, 7.2, -5.6],
 ] as const;
 
-const PROOF = [
-  { icon: Truck, label: "COD Nationwide" },
-  { icon: Package, label: "Bayad Pagdating" },
-  { icon: PhoneCall, label: "Tatawagan Muna" },
-  { icon: ShieldCheck, label: "Sariwa at Selyado" },
+/** Same 4 order steps as the Shop buy box. */
+const ORDER_STEPS = [
+  { icon: ShoppingCart, label: "Mag-order" },
+  { icon: PhoneCall, label: "Tatawagan ka" },
+  { icon: Truck, label: "Ipapadala" },
+  { icon: Wallet, label: "Bayad pagdating" },
 ];
 
 export function FinalCTA() {
@@ -98,17 +99,17 @@ export function FinalCTA() {
               </Link>
             </div>
 
-            <ul className="mt-8 grid grid-cols-2 gap-y-4 md:flex md:items-center">
-              {PROOF.map(({ icon: Icon, label }, i) => (
-                <li
-                  key={label}
-                  className={`flex items-center justify-center gap-2.5 px-2 md:justify-start md:px-5 ${i === 0 ? "md:pl-0" : "md:border-l md:border-[color:var(--ib-gold)]/50"}`}
-                >
-                  <Icon size={30} strokeWidth={1.9} className="shrink-0 text-[color:var(--ib-gold)]" aria-hidden />
-                  <span className="max-w-[110px] text-left text-[12px] font-extrabold uppercase leading-[1.2] tracking-[0.03em] text-white md:text-[13px]">{label}</span>
+            <ol className="mt-8 grid max-w-[560px] grid-cols-4 rounded-[16px] border border-white/10 bg-black/25 px-2 py-3 md:py-4">
+              {ORDER_STEPS.map(({ icon: Icon, label }, i) => (
+                <li key={label} className="relative flex flex-col items-center gap-1.5 text-center">
+                  {i > 0 && <span aria-hidden className="absolute right-1/2 top-[16px] mr-[20px] h-px w-[calc(100%-40px)] border-t border-dashed border-white/20 md:top-[18px] md:mr-[22px] md:w-[calc(100%-44px)]" />}
+                  <span className="flex size-8 items-center justify-center rounded-full bg-[rgba(255,193,7,0.12)] text-[color:var(--ib-gold)] md:size-9">
+                    <Icon size={16} aria-hidden />
+                  </span>
+                  <span className="text-[11px] font-bold leading-tight text-white/85 md:text-[13px]">{label}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
 
           {/* Product */}
