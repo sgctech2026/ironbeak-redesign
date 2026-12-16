@@ -1129,3 +1129,15 @@
 /* Problem/solution cards: hint chip on the TUGON side (shown once flipped). */
 .ib-ba-hint--after { opacity: 0; transition: opacity 250ms ease; pointer-events: none; }
 .ib-ba-card[data-open="true"] .ib-ba-hint--after { opacity: 1; }
+
+/* Ingredient cards on phones: stacked sticky scroll, each one peeking above the next. */
+@media (max-width: 639px) {
+  .ib-stack-card,
+  .ib-bg-red .ib-stack-card {
+    position: sticky;
+    top: var(--stack-top, 80px);
+    height: auto;
+    background: linear-gradient(170deg, #1f1414 0%, #0f0b0b 100%);
+    box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.45), 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+}

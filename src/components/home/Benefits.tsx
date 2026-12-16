@@ -10,10 +10,11 @@ function ActiveCard({ a, index, visible }: { a: Active; index: number; visible: 
   const Icon = ICONS[a.icon] ?? Wind;
   return (
     <div
-      className={`ib-card relative flex h-full min-h-[150px] items-start gap-4 overflow-hidden rounded-[18px] p-5 transition-[opacity,transform] duration-500 motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:transition-none md:min-h-[176px] md:p-6 ${
+      className={`ib-card ib-stack-card relative flex h-full min-h-[150px] items-start gap-4 overflow-hidden rounded-[18px] p-5 transition-[opacity,transform] duration-500 motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:transition-none md:min-h-[176px] md:p-6 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       }`}
-      style={{ transitionDelay: `${index * 60}ms` }}
+      // Phones: each card sticks a little lower than the one before, so they pile up with a sliver showing.
+      style={{ transitionDelay: `${index * 60}ms`, "--stack-top": `${80 + index * 14}px` } as React.CSSProperties}
     >
       {/* Ingredient picture on the right, fading into the card on its left edge */}
       {a.img ? (
