@@ -231,7 +231,7 @@ export function ShopBuyBox() {
                     role="radio"
                     aria-checked={on}
                     onClick={() => setVariantId(v.id)}
-                    className={`relative flex w-full items-center gap-3 rounded-[16px] border px-4 py-2.5 text-left transition-colors ${
+                    className={`relative flex min-h-[68px] w-full items-center gap-3 rounded-[16px] border px-4 py-2.5 text-left transition-colors ${
                       on ? "border-[color:var(--ib-gold)] bg-[rgba(255,193,7,0.07)]" : "border-white/12 bg-white/[0.03] hover:border-white/30"
                     }`}
                   >
