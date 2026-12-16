@@ -310,8 +310,8 @@ export function Community() {
           <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
             Community
           </p>
-          <h2 className="mt-3 text-[28px] font-black leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
-            Sabi ng mga kapwa sabungero
+          <h2 className="mt-3 text-[28px] font-black uppercase italic leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
+            Sabi ng mga <span className="ib-text-gold pr-1">kapwa sabungero</span>
           </h2>
           <p className="mt-3 text-[15px] leading-[1.5] text-white/85 md:text-[18px]">
             Tunay na feedback mula sa aming Shopee community.
@@ -329,7 +329,7 @@ export function Community() {
                 ))}
               </div>
               <p className="text-[12px] font-semibold text-white/70 md:text-[13px]">
-                <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-white">
+                <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-2 underline decoration-white/30 underline-offset-2 hover:text-white">
                   Rating sa Shopee
                 </a>
               </p>
@@ -423,7 +423,7 @@ export function Community() {
                   onClick={() => goTo(i, i >= active ? 1 : -1)}
                   aria-label={`Review ${i + 1}`}
                   aria-current={i === active}
-                  className={`h-2 rounded-full transition-all duration-200 ${
+                  className={`relative h-2 rounded-full transition-all duration-200 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] ${
                     i === active ? "w-5 bg-[color:var(--ib-gold)]" : "w-2 bg-white/25 hover:bg-white/45"
                   }`}
                 />

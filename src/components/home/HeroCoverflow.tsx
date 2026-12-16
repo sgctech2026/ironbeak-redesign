@@ -139,7 +139,7 @@ export function HeroCoverflow({ active, setActive }: { active: number, setActive
         })}
       </div>
 
-      <div className="relative z-10 mt-5 flex items-center justify-center gap-[6px]">
+      <div className="relative z-10 mt-2 flex items-center justify-center">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -150,7 +150,7 @@ export function HeroCoverflow({ active, setActive }: { active: number, setActive
               pauseThenResume();
               setActive(i);
             }}
-            className="flex h-[7px] w-[7px] items-center justify-center"
+            className="flex size-7 items-center justify-center"
           >
             <span
               className={`block h-[7px] w-[7px] rounded-full transition-colors motion-reduce:transition-none ${

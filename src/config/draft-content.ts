@@ -167,7 +167,7 @@ export const PRELAUNCH_CHECKLIST = [
 ];
 
 export const HERO_STATS = [
-  { value: "60+", caption: "Sustansya", draft: true },
+  { value: "10K+", caption: "Ka-IBgan", draft: false },
   { value: "THAILAND", caption: "Pinagmulan", draft: false },
   { value: "COD", caption: "Pilipinas", draft: false },
 ];

@@ -17,8 +17,8 @@ export function HomeFaq() {
         <p className="ib-eyebrow text-[11px] font-extrabold uppercase tracking-[0.1em] text-[color:var(--ib-gold)] md:text-[15px] md:tracking-[0.14em] lg:text-[18px]">
           Mga Madalas Itanong
         </p>
-        <h2 className="mt-3 text-center text-[28px] font-black uppercase leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
-          May duda ka pa? Sagot na namin.
+        <h2 className="mt-3 text-center text-[28px] font-black uppercase italic leading-[1.1] tracking-tight text-[color:var(--ib-text)] md:text-[38px] lg:text-[48px]">
+          May duda ka pa? <span className="ib-text-gold pr-1">Sagot na namin.</span>
         </h2>
 
         <div className="mt-8 md:mt-10">
@@ -34,7 +34,7 @@ export function HomeFaq() {
         <div className="mt-7 flex flex-col items-center gap-3 text-center md:mt-8">
           <p className="text-[14px] text-[#CFCBC6] md:text-[15px]">
             Wala rito ang tanong mo?{" "}
-            <ContactTrigger className="font-bold text-[color:var(--ib-gold)] underline underline-offset-2">
+            <ContactTrigger className="inline-block py-2 font-bold text-[color:var(--ib-gold)] underline underline-offset-2">
               Magtanong sa amin
             </ContactTrigger>
           </p>

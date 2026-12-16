@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, ChevronRight, FileText, PackageCheck, ShoppingCart, Truck, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, FileText, PackageCheck, PhoneCall, ShoppingCart, Truck, type LucideIcon } from "lucide-react";
 
 const STEPS: { title: string; desc: string; icon: LucideIcon }[] = [
   { title: "Pumili", desc: "Piliin ang produkto o bundle na bagay sa alaga mo.", icon: ShoppingCart },
   { title: "Ilagay ang Detalye", desc: "Pangalan, numero, at address mo.", icon: FileText },
+  { title: "Tatawagan Ka", desc: "Kukumpirmahin namin ang order bago ipadala.", icon: PhoneCall },
   { title: "Bayad Pagdating", desc: "Bayaran ang order kapag natanggap na.", icon: PackageCheck },
 ];
 const LAST = STEPS.length - 1;
@@ -155,24 +156,23 @@ export function HowItWorks() {
       >
         <span aria-hidden data-on={arrived} className="ib-ord-glow pointer-events-none absolute inset-0" />
 
-        <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(240px,290px)_1px_1fr] lg:gap-9 xl:gap-12">
+        <div className="relative grid grid-cols-1 items-center gap-8 md:gap-10">
           {/* Heading (+ CTA on desktop) */}
-          <div className="text-center lg:text-left">
+          <div className="text-center">
             <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[15px]">
               Paano Mag-order?
             </p>
-            <h2 className="mt-2 text-[30px] font-black leading-[1.08] tracking-tight text-white md:text-[40px] lg:text-[30px] xl:text-[34px]">
-              Gusto Mong Umorder Nang Walang Hassle?
+            <h2 className="mt-2 text-[28px] font-black uppercase italic leading-[1.08] tracking-tight text-white md:text-[38px] lg:text-[44px]">
+              Gusto mong umorder nang <span className="ib-text-gold pr-1">walang hassle?</span>
             </h2>
           </div>
 
-          <span aria-hidden className="hidden h-full min-h-[120px] w-px bg-white/15 lg:block" />
-
+          
           {/* Steps + rail, with the order button in its own column on desktop so
               the rail spans exactly the width of the three steps. */}
-          <div className="lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-8">
+          <div className="xl:grid xl:grid-cols-[1fr_auto] xl:items-center xl:gap-8">
           <div className="relative min-w-0">
-            <ol className="relative grid grid-cols-1 gap-7 md:grid-cols-3 md:gap-5">
+            <ol className="relative grid grid-cols-1 gap-7 md:grid-cols-4 md:gap-4">
               {/* Vertical rail (phones): runs through the step icons */}
               <span ref={vRailRef} aria-hidden className="absolute -top-2 bottom-6 left-6 w-[3px] -translate-x-1/2 rounded-full bg-white/10 md:hidden">
                 <span className="ib-ord-vfill absolute inset-x-0 top-0 rounded-full" style={{ height: vertical ? pos : 0 }} />
@@ -250,11 +250,11 @@ export function HowItWorks() {
               </span>
             </div>
           </div>
-          <div className="hidden lg:block">{cta}</div>
+          <div className="hidden xl:block">{cta}</div>
           </div>
 
           {/* CTA (phones and tablets) */}
-          <div className="flex justify-center lg:hidden">{cta}</div>
+          <div className="flex justify-center xl:hidden">{cta}</div>
         </div>
       </div>
     </div>

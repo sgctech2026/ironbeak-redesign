@@ -27,7 +27,8 @@ export function HomePage() {
       <YouTubeStory />
       <ProductPicker />
       <Benefits />
-      <OutcomeBenefits />
+      {/* Phones skip this recap of the benefits to keep the page short */}
+      <OutcomeBenefits className="ib-bg-a hidden md:block" />
       <Community />
       <MessengerShots className="bg-[color:var(--ib-bg)]" layout="grid" />
       <HowItWorks />

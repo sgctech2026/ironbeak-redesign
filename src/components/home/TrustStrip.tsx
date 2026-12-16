@@ -1,5 +1,5 @@
 import { PhoneCall, Star, Wallet } from "lucide-react";
-import { SHOPEE_COUNT, SHOPEE_RATING } from "@/components/home/Community";
+import { SHOPEE_RATING } from "@/components/home/Community";
 
 /** Thin proof band right under the hero: rating first, then the two COD fears. */
 export function TrustStrip() {
@@ -17,9 +17,10 @@ export function TrustStrip() {
           </span>
           <span className="text-[15px] text-white md:text-[16px]">
             <span className="text-[20px] font-black text-[color:var(--ib-gold)] md:text-[22px]">{SHOPEE_RATING}</span>
+            <span className="font-semibold"> sa Shopee</span>
             <span className="mx-1.5 text-white/50">·</span>
-            <span className="font-semibold">{SHOPEE_COUNT} reviews</span>
-            <span className="text-[#CFCBC6]"> sa Shopee</span>
+            <span className="font-semibold">10k+</span>
+            <span className="text-[#CFCBC6]"> Ka-IBgan</span>
           </span>
         </a>
 
@@ -38,8 +39,8 @@ export function TrustStrip() {
         <div className="flex items-center justify-center gap-2.5 md:px-10">
           <Wallet size={20} strokeWidth={2.25} className="shrink-0 text-[color:var(--ib-cta)]" aria-hidden />
           <span className="text-[13px] font-semibold leading-[1.25] text-white md:text-[15px]">
-            Bayad pagdating
-            <span className="block text-[12px] font-medium text-[#CFCBC6] md:inline md:text-[15px]"> walang online</span>
+            Bayad pagdating<span className="hidden md:inline">,</span>
+            <span className="block text-[12px] font-medium text-[#CFCBC6] md:inline md:text-[15px]"> walang online payment</span>
           </span>
         </div>
       </div>
