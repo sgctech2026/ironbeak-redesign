@@ -31,7 +31,7 @@ export function FinalCTA() {
 
   return (
     <div className="ib-bg-a relative w-full px-4 py-14 md:px-8 md:py-20 lg:py-24">
-      <section className="ib-cta-card relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px]">
+      <section className="ib-cta-card ib-cta-card--dark relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px]">
         {/* Background sparks */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
           {SPARKS.map(([x, y, size, dur, delay], i) => (
@@ -61,14 +61,14 @@ export function FinalCTA() {
           <div className="order-2 text-center md:order-1 md:text-left">
             <p className="flex items-center justify-center gap-4 text-[11px] font-extrabold uppercase tracking-[0.28em] text-white md:justify-start md:text-[14px] md:tracking-[0.34em]">
               Huling Hakbang na Lang
-              <span aria-hidden className="hidden h-[2px] w-16 bg-[color:var(--ib-gold)] md:block lg:w-24" />
+              <span aria-hidden className="hidden h-[2px] w-16 bg-[#e8211b] md:block lg:w-24" />
             </p>
             <h2 className="mt-3 text-[28px] font-black uppercase leading-[1.02] tracking-tight text-white md:text-[38px] lg:text-[48px]">
               <span className="md:whitespace-nowrap">Simulan Na Ang</span>
               <br />
               <span className="md:whitespace-nowrap">Paghahanda Ngayon</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-[520px] text-[15px] font-medium leading-[1.55] text-white md:mx-0 md:text-[19px]">
+            <p className="mx-auto mt-4 max-w-[560px] text-[15px] font-medium leading-[1.55] text-white/90 md:mx-0 md:border-l-[3px] md:border-[#e8211b] md:pl-5 md:text-[19px]">
               Order ngayon, bayad pagdating. Padala sa buong Pilipinas, at tatawagan ka muna namin bago ipadala.
             </p>
 
@@ -89,24 +89,22 @@ export function FinalCTA() {
               >
                 <ShoppingCart size={22} strokeWidth={2.75} aria-hidden />
                 I-Order Na (COD)
+                <ChevronRight size={20} strokeWidth={3} aria-hidden />
               </Link>
               <Link
                 to="/how-to-use"
-                className="group inline-flex min-h-[60px] items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-white/35 px-7 text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:border-white hover:bg-white/10"
+                className="group inline-flex min-h-[60px] items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-white/70 px-7 text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:border-white hover:bg-white/10"
               >
                 Paano Gamitin
                 <ChevronRight size={20} strokeWidth={3} className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
               </Link>
             </div>
 
-            <ol className="mt-8 grid max-w-[560px] grid-cols-4 rounded-[16px] border border-white/10 bg-black/25 px-2 py-3 md:py-4">
-              {ORDER_STEPS.map(({ icon: Icon, label }, i) => (
-                <li key={label} className="relative flex flex-col items-center gap-1.5 text-center">
-                  {i > 0 && <span aria-hidden className="absolute right-1/2 top-[16px] mr-[20px] h-px w-[calc(100%-40px)] border-t border-dashed border-white/20 md:top-[18px] md:mr-[22px] md:w-[calc(100%-44px)]" />}
-                  <span className="flex size-8 items-center justify-center rounded-full bg-[rgba(255,193,7,0.12)] text-[color:var(--ib-gold)] md:size-9">
-                    <Icon size={16} aria-hidden />
-                  </span>
-                  <span className="text-[11px] font-bold leading-tight text-white/85 md:text-[13px]">{label}</span>
+            <ol className="mx-auto mt-8 grid max-w-[600px] grid-cols-4 divide-x divide-white/15 rounded-[16px] border border-white/10 bg-black/40 py-4 md:mx-0 md:py-5">
+              {ORDER_STEPS.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex flex-col items-center gap-2 px-1 text-center">
+                  <Icon className="size-6 text-[color:var(--ib-gold)] md:size-8" strokeWidth={1.75} aria-hidden />
+                  <span className="text-[11px] font-bold leading-tight text-white md:text-[15px]">{label}</span>
                 </li>
               ))}
             </ol>
@@ -114,15 +112,16 @@ export function FinalCTA() {
 
           {/* Product */}
           <div className="relative order-1 flex justify-center md:order-2">
-            <span aria-hidden className="ib-cta-halo absolute left-1/2 top-1/2 size-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full md:size-[420px]" />
+            <span aria-hidden className="absolute left-1/2 top-1/2 size-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,70,30,0.45)_0%,rgba(200,20,10,0.2)_45%,transparent_70%)] md:size-[480px]" />
             <img
               src={bundle.img}
               alt="Power On at Iron Beak Drops"
               loading="lazy"
               decoding="async"
-              className="ib-float relative h-[220px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)] md:h-[380px] lg:h-[420px]"
+              className="relative z-[1] h-[240px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.6)] md:h-[400px] lg:h-[460px]"
             />
-            <span aria-hidden className="absolute bottom-0 left-1/2 h-6 w-[60%] -translate-x-1/2 rounded-[50%] bg-black/60 blur-md" />
+            {/* Dark stone pedestal the bottles stand on */}
+            <span aria-hidden className="absolute bottom-[-14px] left-1/2 h-[46px] w-[78%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_50%_30%,#4a2a22_0%,#2a1410_55%,#120807_100%)] shadow-[0_18px_30px_rgba(0,0,0,0.6),inset_0_3px_6px_rgba(255,120,60,0.25)] md:h-[70px]" />
           </div>
         </div>
       </section>

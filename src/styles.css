@@ -1111,3 +1111,17 @@
 @media (min-width: 768px) {
   .ib-curve-in { --ib-curve: 64px; }
 }
+
+/* Final CTA, darker variant: near-black on the left, red light from the right, red border. */
+.ib-cta-card--dark {
+  background:
+    var(--ib-grain),
+    radial-gradient(ellipse 50% 85% at 82% 55%, rgba(235, 30, 20, 0.55), transparent 70%),
+    radial-gradient(ellipse 45% 60% at 70% 20%, rgba(160, 10, 8, 0.45), transparent 75%),
+    linear-gradient(100deg, #120607 0%, #1d0708 40%, #3a0807 75%, #5a0a08 100%);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 50px rgba(220, 25, 15, 0.3),
+    inset 0 0 0 1.5px rgba(235, 45, 30, 0.75);
+}
+.ib-cta-card--dark::before { display: none; }
