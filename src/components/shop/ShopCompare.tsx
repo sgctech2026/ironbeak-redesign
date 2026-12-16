@@ -1,8 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { PRODUKTO_IMAGES } from "@/components/home/ProductPicker";
 
 type Row = { slug: "gamefowl-drops" | "power-on" | "combo"; name: string; highlight?: boolean };
+
+/** Sunset photos made for this section only (square, ~60KB each). */
+const COMPARE_IMAGES: Record<Row["slug"], string> = {
+  "gamefowl-drops": "/images/compare/drops.webp",
+  "power-on": "/images/compare/power.webp",
+  combo: "/images/compare/combo.webp",
+};
 
 const ROWS: Row[] = [
   { slug: "gamefowl-drops", name: "Iron Beak Drops" },
@@ -26,35 +32,35 @@ export function ShopCompare() {
           </h2>
         </div>
 
-        <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 md:mt-10 md:gap-5 lg:gap-7">
+        <ul className="mx-auto mt-6 grid max-w-[1040px] grid-cols-1 gap-3 sm:grid-cols-3 md:mt-10 md:gap-5">
           {ROWS.map((r) => (
             <li
               key={r.slug}
-              className={`group flex items-center gap-4 overflow-hidden rounded-[22px] border-2 bg-[#0d0b0b] p-3 sm:flex-col sm:items-stretch sm:p-0 ${
+              className={`group flex items-center gap-4 overflow-hidden rounded-[18px] border-2 bg-[#0d0b0b] p-3 sm:flex-col sm:items-stretch sm:p-0 ${
                 r.highlight
                   ? "border-[color:var(--ib-gold)] shadow-[0_0_28px_rgba(255,193,7,0.35)]"
                   : "border-[rgba(220,30,25,0.6)] shadow-[0_0_24px_rgba(220,30,25,0.2)]"
               }`}
             >
-              <div className="size-20 shrink-0 overflow-hidden rounded-[14px] sm:aspect-[8/7] sm:size-auto sm:rounded-none">
+              <div className="size-20 shrink-0 overflow-hidden rounded-[14px] sm:aspect-square sm:size-auto sm:rounded-none">
                 <img
-                  src={PRODUKTO_IMAGES[r.slug]}
+                  src={COMPARE_IMAGES[r.slug]}
                   alt={r.name}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-3 sm:p-5 xl:flex-row xl:items-center xl:justify-between xl:gap-3 xl:px-9 xl:py-7">
-                <h3 className="text-[18px] font-black uppercase leading-[1.1] text-white md:text-[22px] xl:text-[30px]">{r.name}</h3>
+              <div className="flex min-w-0 flex-1 flex-col gap-3 sm:p-4 xl:flex-row xl:items-center xl:justify-between xl:gap-3 xl:px-5 xl:py-5">
+                <h3 className="text-[18px] font-black uppercase leading-[1.1] text-white md:text-[20px] lg:text-[22px]">{r.name}</h3>
                 <Link
                   to="/products"
                   search={{ product: r.slug }}
                   hash="buy-box"
                   preload="intent"
-                  className="inline-flex min-h-[42px] w-fit shrink-0 items-center gap-1.5 rounded-full bg-[linear-gradient(180deg,#e8211b_0%,#b50f0c_100%)] px-4 text-[13px] font-extrabold uppercase tracking-[0.04em] text-white shadow-[0_6px_18px_rgba(220,30,25,0.35)] transition-transform hover:-translate-y-px xl:min-h-[56px] xl:px-7 xl:text-[18px]"
+                  className="inline-flex min-h-[42px] w-fit shrink-0 items-center gap-1.5 rounded-full bg-[linear-gradient(180deg,#e8211b_0%,#b50f0c_100%)] px-4 text-[13px] font-extrabold uppercase tracking-[0.04em] text-white shadow-[0_6px_18px_rgba(220,30,25,0.35)] transition-transform hover:-translate-y-px lg:min-h-[46px] lg:px-5 lg:text-[14px]"
                 >
                   I-Order
-                  <ArrowRight size={16} strokeWidth={2.5} className="xl:size-5" aria-hidden />
+                  <ArrowRight size={16} strokeWidth={2.5} className="lg:size-[18px]" aria-hidden />
                 </Link>
               </div>
             </li>
