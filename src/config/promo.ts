@@ -13,8 +13,6 @@ export const FREE_GIFT = {
   /** Promo price, and the 1-bottle Drops price used to show what the pack is worth. */
   price: 999,
   unitPrice: 499,
-  /** Bundle value shown on the promo card ("₱1,399 Bundle", so "Save ₱400"), from the owner's promo design. */
-  bundleWorth: 1399,
   /** Seasonal look of the promo card on the Products page: "christmas", or null for the regular card. */
   theme: "christmas" as "christmas" | null,
   thumb: "/images/promo/advantage-thumb.webp?v=2",

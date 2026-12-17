@@ -275,7 +275,9 @@ export function ShopBuyBox() {
                 const bottle = BOTTLE_IMAGES[slugOf(v)];
                 const hot = v.is_highlight || !!gift;
                 if (gift && FREE_GIFT.theme === "christmas") {
-                  const save = FREE_GIFT.bundleWorth - (v.price ?? FREE_GIFT.price);
+                  // Real worth of the pack: 3 Drops at the 1-bottle price plus the free Advantage (₱1,497 + ₱599 = ₱2,096).
+                  const worth = cmp ?? FREE_GIFT.unitPrice * v.qty + FREE_GIFT.worth;
+                  const save = worth - (v.price ?? FREE_GIFT.price);
                   const priceBox = (
                     /* Candy-cane frame around the promo price; the green "Save" ribbon sits over the frame's bottom edge */
                     <span className="relative inline-block shrink-0 pb-[15px]">
@@ -297,7 +299,7 @@ export function ShopBuyBox() {
                   );
                   const bundlePill = (
                     <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#FFD54A]/80 bg-[linear-gradient(180deg,#34C759,#14832F)] px-3 py-1 text-[13px] font-black uppercase italic leading-none text-white shadow-[0_0_14px_rgba(52,199,89,0.45)] sm:text-[15px]">
-                      {peso(FREE_GIFT.bundleWorth)} Bundle
+                      {peso(worth)} Bundle
                     </span>
                   );
                   return (
@@ -338,7 +340,8 @@ export function ShopBuyBox() {
                           {Array.from({ length: Math.min(v.qty, 3) }).map((_, i) => (
                             <img key={i} src={bottle} alt="" className={`relative h-[88%] w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)] ${i > 0 ? "-ml-2.5" : ""}`} style={{ zIndex: 3 - i }} />
                           ))}
-                          <img src={gift.bottle} alt="" className="relative ml-1 h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />
+                          <span className="relative z-10 mx-0.5 self-center text-[20px] font-black leading-none text-[color:var(--ib-gold)] [text-shadow:0_2px_6px_rgba(0,0,0,0.8)] sm:text-[24px]">+</span>
+                          <img src={gift.bottle} alt="" className="relative h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col items-center text-center">
                           {/* "Christmas" ribbon with holly and a Santa hat */}
