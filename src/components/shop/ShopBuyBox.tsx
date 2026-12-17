@@ -341,7 +341,6 @@ export function ShopBuyBox() {
                           {tagline}
                         </span>
                       )}
-                      {v.qty === 1 && <span aria-hidden className="mt-1 block h-[3px] w-16 rounded-full bg-[linear-gradient(90deg,var(--ib-cta),transparent)]" />}
                       {perUnit != null && (
                         <span className={`mt-1.5 inline-block rounded-full border border-[#5BE36B]/70 bg-[linear-gradient(180deg,#2BB94A,#178A32)] px-2.5 py-0.5 font-extrabold text-white shadow-[0_0_10px_rgba(43,185,74,0.35)] ${hot ? "text-[12.5px]" : "text-[12px]"}`}>
                           {peso(perUnit)}/{unit}
