@@ -25,12 +25,12 @@ export function StorageWarnings() {
         <div className="mt-8 grid gap-4 md:mt-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2.1fr)] lg:gap-6">
           <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] border-2 border-[rgba(255,140,40,0.75)] bg-[#1a120d] shadow-[0_0_28px_rgba(255,110,30,0.35)] lg:aspect-auto lg:min-h-[100%]">
             <img
-              src="/images/howtouse/imbak-bote-estante.webp"
-              alt="Power On at Iron Beak Drops na nakatayo sa tuyong kahoy na estante"
+              src="/images/howtouse/imbak-tatlong-bote.webp"
+              alt="Power On, Iron Beak Drops at Advantage na nakatayo sa tuyong kahoy na estante"
               width={1200}
               height={900}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-[30%_40%] transition-transform duration-700 ease-out hover:scale-[1.03]"
+              className="absolute inset-0 h-full w-full object-cover object-[40%_60%] transition-transform duration-700 ease-out hover:scale-[1.03]"
             />
           </div>
 
