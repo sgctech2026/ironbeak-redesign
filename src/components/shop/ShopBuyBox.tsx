@@ -4,7 +4,7 @@ import { Skeleton, CatalogErrorCard } from "@/components/catalog/CatalogStates";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PRODUKTO_IMAGES } from "@/components/home/ProductPicker";
 import { SHOPEE_RATING } from "@/components/home/Community";
-import { PRODUCT_SOLO_IMAGES } from "@/config/product-images";
+import { PRODUCT_SOLO_IMAGES, PRODUCT_GALLERY_SWAPS } from "@/config/product-images";
 import { BENEFITS_BY_SLUG } from "@/config/draft-content";
 import { useOffer } from "@/context/OfferContext";
 import { useSearch } from "@tanstack/react-router";
@@ -126,7 +126,8 @@ export function ShopBuyBox() {
     const old = solo ? [solo, ...rest.slice(1)] : rest;
     // New sunset photo leads; the older shots stay as extra thumbnails.
     const lead = PRODUKTO_IMAGES[product.slug];
-    return lead ? [lead, ...old.slice(1)] : old;
+    const swaps = PRODUCT_GALLERY_SWAPS[product.slug] ?? {};
+    return (lead ? [lead, ...old.slice(1)] : old).map((u) => swaps[u] ?? u);
   })();
   const benefits = (isAdvantage ? ADVANTAGE_BENEFITS : (BENEFITS_BY_SLUG[slug] ?? [])).slice(0, 3);
 
