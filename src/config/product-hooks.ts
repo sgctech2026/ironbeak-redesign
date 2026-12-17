@@ -4,8 +4,8 @@
  */
 export const PRODUCT_HOOKS: Record<string, { question: string; answer: string }> = {
   "power-on": {
-    question: "Mahina kumain? Payat? Naglulugon?",
-    answer: "Gumamit ng Power On.",
+    question: "Naglulugon o mahina kumain?",
+    answer: "Araw-arawin ang Power On.",
   },
   "gamefowl-drops": {
     question: "Mabilis mapagod? Lutang sa laban?",
