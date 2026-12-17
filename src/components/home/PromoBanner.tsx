@@ -7,7 +7,7 @@ import { peso } from "@/lib/format";
 export function PromoBanner() {
   if (!FREE_GIFT.active) return null;
   return (
-    <div className="ib-bg-b w-full px-5 py-10 md:px-8 md:py-14">
+    <div className="w-full bg-[color:var(--ib-bg)] px-5 py-10 md:px-8 md:py-14">
       <section className="mx-auto grid max-w-[1440px] items-center gap-6 overflow-hidden rounded-[24px] border border-[rgba(255,59,48,0.45)] bg-[linear-gradient(135deg,rgba(70,12,10,0.8)_0%,rgba(18,8,8,0.92)_100%)] p-4 shadow-[0_0_40px_rgba(255,40,24,0.18)] md:grid-cols-2 md:gap-10 md:p-8">
         <img
           src={FREE_GIFT.banner}

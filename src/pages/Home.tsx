@@ -6,6 +6,7 @@ import { TrustStrip } from "@/components/home/TrustStrip";
 import { ProblemSolution } from "@/components/home/ProblemSolution";
 import { ProductPicker } from "@/components/home/ProductPicker";
 import { PromoBanner } from "@/components/home/PromoBanner";
+import { PromoPopup } from "@/components/home/PromoPopup";
 import { Benefits } from "@/components/home/Benefits";
 import { TribeInvite } from "@/components/home/TribeInvite";
 import { OutcomeBenefits } from "@/components/home/OutcomeBenefits";
@@ -23,11 +24,12 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 export function HomePage() {
   return (
     <>
+      <PromoPopup />
       <Hero />
       <TrustStrip />
       <ProblemSolution />
-      <YouTubeStory />
       <PromoBanner />
+      <YouTubeStory />
       <ProductPicker />
       <Benefits />
       {/* Phones skip this recap of the benefits to keep the page short */}
