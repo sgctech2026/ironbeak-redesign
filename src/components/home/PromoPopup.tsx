@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { ShoppingCart, X } from "lucide-react";
+import { ChevronRight, Gift, X } from "lucide-react";
+import { peso } from "@/lib/format";
 import { FREE_GIFT } from "@/config/promo";
 import { PromoMath } from "@/components/promo/PromoMath";
 
@@ -85,10 +86,24 @@ export function PromoPopup({ delayMs = 1200 }: { delayMs?: number }) {
             search={{ variant: "drops-3" }}
             data-autofocus
             onClick={close}
-            className="ib-shimmer mt-4 inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-colors hover:bg-[color:var(--ib-cta-hover)]"
+            className="ib-promo-cta mt-4 block w-full outline-none focus-visible:ring-4 focus-visible:ring-white/70"
           >
-            <ShoppingCart size={19} strokeWidth={2.5} aria-hidden />
-            Kunin ang promo
+            <span className="ib-promo-cta__inner flex min-h-[62px] items-center gap-2.5 py-2 pl-2 pr-3 min-[380px]:gap-3 min-[380px]:pr-4">
+              <span className="ib-promo-cta__gift flex size-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#ffe070,#f0a000)] text-[#7a0f08] shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
+                <Gift size={22} strokeWidth={2.5} aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1 text-left leading-tight">
+                <span className="block whitespace-nowrap text-[14px] font-black min-[380px]:text-[16px] uppercase tracking-[0.02em] text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.35)]">
+                  Kunin ang promo
+                </span>
+                <span className="mt-0.5 block whitespace-nowrap text-[11px] font-bold min-[380px]:text-[12px] text-white/90">
+                  {peso(FREE_GIFT.price)} · Libre ang Advantage
+                </span>
+              </span>
+              <span className="ib-promo-cta__arrow flex size-8 shrink-0 items-center justify-center rounded-full bg-white/20">
+                <ChevronRight size={20} strokeWidth={3} className="text-white" aria-hidden />
+              </span>
+            </span>
           </Link>
           <button
             type="button"
