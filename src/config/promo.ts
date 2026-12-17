@@ -10,7 +10,9 @@ export const FREE_GIFT = {
   name: "Advantage by Iron Beak",
   size: "50 mL",
   worth: 599,
-  thumb: "/images/promo/advantage-thumb.webp",
+  thumb: "/images/promo/advantage-thumb.webp?v=2",
+  /** Bottle alone on a transparent background. */
+  bottle: "/images/promo/advantage-bottle.webp",
   banner: "/images/promo/drops3-free-advantage.webp",
   /** Line added to the order note so the team packs the gift. */
   orderNote: "PROMO: + LIBRENG Advantage by Iron Beak 50 mL (P599)",
