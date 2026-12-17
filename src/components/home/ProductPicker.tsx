@@ -14,7 +14,7 @@ export const PRODUKTO_IMAGES: Record<string, string> = {
   "gamefowl-drops": "/images/compare/drops.webp",
   "power-on": "/images/compare/power.webp",
   combo: "/images/compare/combo.webp",
-  advantage: "/images/compare/advantage.webp",
+  advantage: "/images/compare/advantage.webp?v=2",
 };
 
 /** Short names for the tabs; the full name is shown in the panel. */
@@ -38,7 +38,7 @@ export const PICKER_IMAGES: Record<string, string> = {
   "gamefowl-drops": "/images/compare/drops-wide.webp",
   "power-on": "/images/compare/power-wide.webp",
   combo: "/images/compare/combo-wide.webp",
-  advantage: "/images/compare/advantage-wide.webp",
+  advantage: "/images/compare/advantage-wide.webp?v=2",
 };
 
 const imageOf = (p: Product) => PICKER_IMAGES[p.slug] || PRODUKTO_IMAGES[p.slug] || p.gallery?.[0] || null;
