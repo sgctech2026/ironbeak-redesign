@@ -67,7 +67,7 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
           <p className="mx-auto mt-5 max-w-[440px] text-[15px] leading-[1.55] text-white/90 md:text-[19px] xl:mx-0">
             Ito ang dahilan kung bakit binabalik-balikan ng mga sabungero.
           </p>
-          <div className="mt-8 flex justify-center xl:justify-start">
+          <div className="mt-8 hidden xl:flex xl:justify-start">
             <Link
               to="/products"
               className="ib-shimmer group inline-flex min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:text-[19px]"
@@ -84,7 +84,7 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
           <div className="relative flex justify-center xl:absolute xl:inset-0 xl:items-center">
             <span
               aria-hidden
-              className="absolute left-1/2 top-1/2 size-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,60,20,0.38)_0%,rgba(160,10,0,0.18)_45%,transparent_70%)] md:size-[400px]"
+              className="absolute left-1/2 top-1/2 size-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,60,20,0.38)_0%,rgba(160,10,0,0.18)_45%,transparent_70%)] md:size-[320px] xl:size-[400px]"
             />
             <span
               aria-hidden
@@ -95,14 +95,25 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
               alt="Iron Beak Drops at Power On"
               loading="lazy"
               decoding="async"
-              className="ib-float relative h-[240px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.65)] md:h-[330px] xl:h-[340px] 2xl:h-[380px]"
+              className="ib-float relative h-[170px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.65)] md:h-[260px] xl:h-[340px] 2xl:h-[380px]"
             />
           </div>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 xl:mt-0">
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:mt-0">
             {OUTCOMES.map((o) => (
               <OutcomeCard key={o.title} {...o} />
             ))}
           </ul>
+          {/* Phones and tablets: the order button comes after the four outcomes */}
+            <div className="mt-6 flex justify-center xl:hidden">
+              <Link
+                to="/products"
+                className="ib-shimmer group inline-flex min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:text-[19px]"
+              >
+                <ShoppingCart size={24} strokeWidth={2.5} aria-hidden />
+                I-Order Na (COD)
+                <ChevronRight size={22} strokeWidth={3} className="transition-transform group-hover:translate-x-1" aria-hidden />
+              </Link>
+            </div>
         </div>
       </section>
     </div>
