@@ -13,7 +13,7 @@ import { PRODUCT_HOOKS } from "@/config/product-hooks";
 import { useCatalog } from "@/hooks/useCatalog";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { Variant } from "@/types/catalog";
-import { freeGiftFor } from "@/config/promo";
+import { FREE_GIFT, freeGiftFor } from "@/config/promo";
 import { ContactTrigger } from "@/context/ContactContext";
 import { ADVANTAGE_BENEFITS, ADVANTAGE_ORDER_VIA_CONTACT, ADVANTAGE_PRODUCT, ADVANTAGE_VARIANTS } from "@/config/advantage";
 
@@ -66,25 +66,37 @@ export function ShopBuyBox() {
   const isAdvantage = slug === "advantage";
   // Advantage is not in the catalog database yet: it comes from config/advantage.ts.
   const product = isAdvantage ? ADVANTAGE_PRODUCT : (products.find((p) => p.slug === slug) ?? null);
-  const contactOnly = isAdvantage && ADVANTAGE_ORDER_VIA_CONTACT;
+  // On the Advantage tab, the 3 Drops + free Advantage promo is offered too (it checks out as normal COD).
+  const promoPack = useMemo(
+    () => (isAdvantage && FREE_GIFT.active ? (variantsFor(FREE_GIFT.productId).find((v) => v.qty === FREE_GIFT.qty) ?? null) : null),
+    [isAdvantage, variantsFor],
+  );
   const all = useMemo(() => {
     if (!product) return [];
-    const list = isAdvantage ? ADVANTAGE_VARIANTS : variantsFor(product.id);
+    const list = isAdvantage ? [...ADVANTAGE_VARIANTS, ...(promoPack ? [promoPack] : [])] : variantsFor(product.id);
     return slug === "combo" ? list.filter((v) => v.qty === 1) : list;
-  }, [product, variantsFor, slug, isAdvantage]);
+  }, [product, variantsFor, slug, isAdvantage, promoPack]);
   const main = all.filter((v) => v.qty <= 3);
   const extra = all.filter((v) => v.qty > 3);
   const shown = showAll ? all : main;
-  const single = all.find((v) => v.qty === 1)?.price ?? null;
+  const single = all.find((v) => v.qty === 1 && v.product_id === product?.id)?.price ?? null;
+  // Single-bottle price of whichever product a pack belongs to (the promo pack on Advantage is a Drops pack).
+  const singleOf = (v: { product_id: string }) =>
+    v.product_id === product?.id ? single : (variantsFor(v.product_id).find((x) => x.qty === 1)?.price ?? null);
+  const slugOf = (v: { id: string } | null) => (v && promoPack && v.id === promoPack.id ? "gamefowl-drops" : slug);
 
   // Default to the pack from the link (?variant=), else the highlighted pack, whenever the product changes.
   useEffect(() => {
     const fromLink = wantedVariant ? all.find((v) => v.id === wantedVariant) : undefined;
     setShowAll(!!fromLink && fromLink.qty > 3);
-    setVariantId((fromLink ?? all.find((v) => v.is_highlight) ?? all[0])?.id ?? null);
-  }, [all, wantedVariant]);
+    const own = all.filter((v) => v.product_id === product?.id);
+    setVariantId((fromLink ?? own.find((v) => v.is_highlight) ?? own[0] ?? all[0])?.id ?? null);
+  }, [all, wantedVariant, product?.id]);
 
   const selected = all.find((v) => v.id === variantId) ?? null;
+  const offerSlug = slugOf(selected);
+  // Advantage alone is ordered via Messenger; the Drops promo pack on that tab uses the normal checkout.
+  const contactOnly = isAdvantage && ADVANTAGE_ORDER_VIA_CONTACT && offerSlug === "advantage";
 
   // Meta Pixel ViewContent, once per product shown (moved here from the old product pages).
   const viewPrice = (all.find((v) => v.is_highlight) ?? all[0])?.price ?? null;
@@ -101,13 +113,13 @@ export function ShopBuyBox() {
   useEffect(() => {
     if (!product) return;
     setOffer({
-      label: selected ? `${selected.label} · ${TAB_NAME[slug]}` : TAB_NAME[slug],
+      label: selected ? `${selected.label} · ${TAB_NAME[offerSlug]}` : TAB_NAME[slug],
       price: selected?.price ?? null,
       variantId: selected?.id ?? null,
       draft: selected ? selected.is_draft : true,
       contactOnly,
     });
-  }, [selected, product, slug, setOffer, contactOnly]);
+  }, [selected, product, slug, offerSlug, setOffer, contactOnly]);
 
   useEffect(() => {
     const el = boxRef.current;
@@ -259,7 +271,8 @@ export function ShopBuyBox() {
                 const perUnit = v.price != null && v.qty > 1 ? v.price / v.qty : null;
                 const gift = freeGiftFor(v.product_id, v.qty);
                 // Promo pack is worth the bottles plus the free Advantage.
-                const cmp = gift ? (single ?? gift.unitPrice) * v.qty + gift.worth : compareFor(v, single);
+                const cmp = gift ? (singleOf(v) ?? gift.unitPrice) * v.qty + gift.worth : compareFor(v, single);
+                const bottle = BOTTLE_IMAGES[slugOf(v)];
                 const hot = v.is_highlight || !!gift;
                 return (
                   <button
@@ -297,7 +310,7 @@ export function ShopBuyBox() {
                       {on && <span className="size-3 rounded-full bg-[color:var(--ib-gold)]" />}
                     </span>
                     {/* One small bottle per unit, so "3 Bote" literally shows three */}
-                    {BOTTLE_IMAGES[slug] && (
+                    {bottle && (
                       <span
                         aria-hidden
                         className={`relative flex shrink-0 items-end ${hot ? (gift ? "h-[60px] min-[380px]:h-[70px] sm:h-[92px]" : "h-[70px] sm:h-[92px]") : "h-[54px]"} ${gift ? "w-[82px] min-[380px]:w-[96px] sm:w-[120px]" : hot ? "w-[64px] sm:w-[76px]" : v.qty > 1 ? "w-[46px]" : "w-[26px]"}`}
@@ -306,7 +319,7 @@ export function ShopBuyBox() {
                         {Array.from({ length: Math.min(v.qty, 3) }).map((_, i) => (
                           <img
                             key={i}
-                            src={BOTTLE_IMAGES[slug]}
+                            src={bottle}
                             alt=""
                             className={`relative ${gift ? "h-[90%] " + (i > 0 ? "-ml-2.5" : "") : "h-full " + (i > 0 ? (slug === "combo" ? "-ml-3" : "-ml-1.5") : "")} w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]`}
                             style={{ zIndex: 3 - i }}
@@ -431,7 +444,7 @@ export function ShopBuyBox() {
           <img src={PRODUKTO_IMAGES[slug]} alt="" className="size-11 rounded-[10px] object-cover" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-black uppercase text-white">
-              {TAB_NAME[slug]} {selected && <span className="text-white/60">· {selected.label}</span>}
+              {TAB_NAME[offerSlug]} {selected && <span className="text-white/60">· {selected.label}</span>}
             </p>
             <p className="text-[13px] text-white/60">COD · Bayad pagdating</p>
           </div>
