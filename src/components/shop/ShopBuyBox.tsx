@@ -512,13 +512,27 @@ export function ShopBuyBox() {
               <p className="mt-2 text-center text-[13px] text-white/65">Sa ngayon, sa Messenger muna ang order ng Advantage. COD pa rin, bayad pagdating.</p>
             </>
           ) : (
-          <a
-            href={href}
-            className="ib-cta-fx mt-4 inline-flex min-h-[60px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[linear-gradient(180deg,#FF4A3D,#D3140A)] px-4 text-[16px] font-black min-[380px]:px-5 min-[380px]:text-[18px] uppercase tracking-[0.02em] text-white shadow-[0_6px_20px_rgba(255,59,48,0.4)] transition-[filter] hover:brightness-110"
-          >
-            <ShoppingCart size={22} strokeWidth={2.5} aria-hidden />
-            <span className="italic">I-Order (COD){selected?.price != null ? ` • ${peso(selected.price)}` : ""}</span>
-            <ChevronRight size={22} strokeWidth={3} className="ib-cta-arrow" aria-hidden />
+          /* Same look as the home promo pop-up button: gold light round the edge, wiggling icon, left-aligned text, arrow in a circle */
+          <a href={href} className="ib-promo-cta ib-promo-cta--wide mt-4 block w-full outline-none focus-visible:ring-4 focus-visible:ring-white/70">
+            <span className="ib-promo-cta__inner flex min-h-[62px] items-center gap-2.5 py-2 pl-2 pr-3 min-[380px]:gap-3 min-[380px]:pr-4">
+              <span className="ib-promo-cta__gift flex size-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#ffe070,#f0a000)] text-[#7a0f08] shadow-[0_2px_8px_rgba(0,0,0,0.35)] sm:size-11">
+                <ShoppingCart size={21} strokeWidth={2.5} aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1 text-left leading-tight">
+                <span className="block whitespace-nowrap text-[16px] font-black italic uppercase tracking-[0.02em] text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] min-[380px]:text-[18px]">
+                  I-Order (COD)
+                </span>
+                {selected && (
+                  <span className="mt-0.5 block truncate text-[12px] font-bold text-white/90 min-[380px]:text-[13px]">
+                    {freeGiftFor(selected.product_id, selected.qty) ? `${selected.qty} + 1 Promo` : selected.label}
+                    {selected.price != null ? ` · ${peso(selected.price)}` : ""}
+                  </span>
+                )}
+              </span>
+              <span className="ib-promo-cta__arrow flex size-8 shrink-0 items-center justify-center rounded-full bg-white/20 sm:size-9">
+                <ChevronRight size={20} strokeWidth={3} className="text-white" aria-hidden />
+              </span>
+            </span>
           </a>
           )}
 
