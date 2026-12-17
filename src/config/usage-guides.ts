@@ -14,7 +14,7 @@ export type UsageStep = {
 };
 
 export type UsageGuide = {
-  slug: "power-on" | "gamefowl-drops" | "combo";
+  slug: "power-on" | "gamefowl-drops" | "combo" | "advantage";
   tab: string;
   name: string;
   /** How it is given, in a few words. */
@@ -47,7 +47,7 @@ export const USAGE_GUIDES: UsageGuide[] = [
       { title: "Ipatak", text: "Diretso sa bibig, araw-araw sa 7, 14 o 21 araw" },
       { title: "Pointing", text: "5 patak, 30 minuto bago lumaban" },
     ],
-    caution: "Huwag ihalo sa inuming tubig. Para sa malusog na manok lamang.",
+    caution: "Huwag ihalo sa inuming tubig. Para sa malusog na manok lamang. Normal kung dumilaw ang dumi dahil sa B-Complex.",
   },
   {
     slug: "combo",
@@ -60,6 +60,18 @@ export const USAGE_GUIDES: UsageGuide[] = [
       { title: "Pointing", text: "5 patak ng Drops, 30 minuto bago lumaban" },
     ],
     caution: "Magkaiba ang paraan: sa patuka ang Power On, sa bibig ang Drops.",
+  },
+  {
+    slug: "advantage",
+    tab: "Advantage",
+    name: "Advantage",
+    method: "Sa patuka",
+    steps: [
+      { title: "Sukatin", text: "1 kutsara bawat manok" },
+      { title: "Ihalo", text: "Sa patuka, isang beses araw-araw" },
+      { title: "Kailan", text: "Sa huling 7 araw lang ng conditioning" },
+    ],
+    caution: "Huwag sobrahan. Para sa malusog at naka-condition na manok lamang. Mas maganda kung kasabay ng Power On.",
   },
 ];
 

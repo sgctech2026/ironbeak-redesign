@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import type { Faq } from "@/types/catalog";
+import { PRODUCT_FAQS } from "@/config/product-faqs";
 
 export type FaqCategoryMap = {
   order: Faq[];
@@ -29,7 +30,7 @@ export function useFaqs() {
         setLoading(false);
         return;
       }
-      setFaqs((data ?? []) as Faq[]);
+      setFaqs([...((data ?? []) as Faq[]), ...PRODUCT_FAQS]);
       setLoading(false);
     })();
     return () => {

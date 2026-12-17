@@ -35,7 +35,7 @@ export function UsageGuide() {
     <div id="gabay" className="ib-sec ib-bg-a w-full scroll-mt-[90px]">
       <section className="mx-auto max-w-[1440px] px-5 py-10 md:px-8 md:pb-14 md:pt-8">
         {/* Product tabs: same as the home page picker */}
-        <div role="tablist" aria-label="Piliin ang produkto" className="mx-auto grid max-w-[760px] grid-cols-3 gap-2 md:gap-3">
+        <div role="tablist" aria-label="Piliin ang produkto" className="mx-auto grid max-w-[960px] grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3">
           {USAGE_GUIDES.map((g) => {
             const on = g.slug === guide.slug;
             const img = PRODUKTO_IMAGES[g.slug];
@@ -95,7 +95,7 @@ export function UsageGuide() {
               style={{ background: "linear-gradient(90deg, transparent 70%, rgba(16,15,15,0.85) 100%)" }}
             />
             <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[12px] font-extrabold uppercase tracking-[0.06em] text-white backdrop-blur-sm">
-              {guide.slug === "power-on" ? <Utensils size={13} aria-hidden /> : <Droplet size={13} aria-hidden />}
+              {guide.slug === "power-on" || guide.slug === "advantage" ? <Utensils size={13} aria-hidden /> : <Droplet size={13} aria-hidden />}
               {guide.method}
             </span>
           </div>
@@ -128,6 +128,7 @@ export function UsageGuide() {
               {guide.slug === "power-on" && <PowerOnHelper />}
               {guide.slug === "gamefowl-drops" && <DropsHelper />}
               {guide.slug === "combo" && <ComboHelper onOpen={select} />}
+              {guide.slug === "advantage" && <AdvantageHelper />}
             </div>
 
             <p className="mt-4 flex items-start gap-2 text-[13px] text-white/65 md:text-[14px]">
@@ -251,6 +252,27 @@ function PowerOnHelper() {
         <p className="mt-2 text-[14px] text-white/65">{feeds * 5} mL · 1 kutsarita sa bawat pakain</p>
       </div>
     </>
+  );
+}
+
+/** The 7-day Advantage window before the fight: one spoon in the feed each day. */
+function AdvantageHelper() {
+  return (
+    <div>
+      <HelperHead>Huling 7 araw bago ang laban</HelperHead>
+      <ol className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-8" aria-label="1 kutsara sa patuka bawat araw, 7 araw bago ang laban">
+        {Array.from({ length: 7 }).map((_, i) => (
+          <li key={i} className="flex flex-col items-center gap-1.5 rounded-[10px] border border-white/12 bg-white/[0.04] py-2">
+            <span className="ib-spoon" aria-hidden />
+            <span className="text-[11px] font-bold text-white/70">Araw {i + 1}</span>
+          </li>
+        ))}
+        <li className="flex flex-col items-center justify-center rounded-[10px] bg-[color:var(--ib-cta)] py-2 text-[11px] font-extrabold uppercase text-white">
+          Laban
+        </li>
+      </ol>
+      <p className="mt-2 text-[13px] text-white/70">1 kutsara sa patuka bawat araw, 7 araw bago ang laban. Huwag nang ituloy pagkatapos.</p>
+    </div>
   );
 }
 

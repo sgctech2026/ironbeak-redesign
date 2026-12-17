@@ -14,8 +14,9 @@ export const ADVANTAGE_PRODUCT: Product = {
   name: "Advantage by Iron Beak",
   subtitle: "Testosterone + Glucose Support",
   size: "50 mL",
-  origin: null,
-  description: "Advantage by Iron Beak: suporta sa lakas, enerhiya at sigla ng manok.",
+  origin: "Made in Thailand",
+  description:
+    "Ang Advantage by Iron Beak ay pang-finishing supplement para sa huling 7 araw ng conditioning. May Tongkat Ali, Shilajit, Glucose Monohydrate at Alpha GPC para suportahan ang lakas, enerhiya at sigla ng manok. Gawa sa Thailand.",
   specification: null,
   gallery: ["/images/compare/advantage.webp", "/images/promo/advantage-599.webp"],
   featured_videos: [],
@@ -37,4 +38,16 @@ export const ADVANTAGE_VARIANTS: Variant[] = [
   },
 ];
 
-export const ADVANTAGE_BENEFITS = ["Suporta sa lakas", "Suporta sa enerhiya", "Suporta sa sigla"];
+export const ADVANTAGE_BENEFITS = [
+  "Suporta sa lakas at tapang",
+  "Suporta sa enerhiya at stamina",
+  "Suporta sa reflexes at focus",
+];
+
+/** What is in the bottle, from the owner's product sheet (support wording only). */
+export const ADVANTAGE_INGREDIENTS = [
+  { name: "Tongkat Ali", text: "Suporta sa tapang at sa pagbuo ng laman" },
+  { name: "Shilajit (may Fulvic Acid)", text: "Suporta sa enerhiya at recovery" },
+  { name: "Glucose Monohydrate", text: "Mabilis na gasolina para sa muscles" },
+  { name: "Alpha GPC (Choline)", text: "Suporta sa reflexes at bilis ng reaksyon" },
+];

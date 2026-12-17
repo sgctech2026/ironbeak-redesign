@@ -39,6 +39,13 @@ export const HERO_SLIDES = [
     volume: "SET",
     slug: "combo",
   },
+  {
+    img: "/images/hero/advantage.webp",
+    headline: "ADVANTAGE — LAKAS SA HULING 7 ARAW",
+    description: "Testosterone + Glucose Support para sa lakas, enerhiya at sigla ng manok sa huling 7 araw ng conditioning.",
+    volume: "50 mL",
+    slug: "advantage",
+  },
 ];
 
 export const BRAND = {

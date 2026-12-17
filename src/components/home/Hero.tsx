@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ADVANTAGE_SLUG, ADVANTAGE_VARIANTS } from "@/config/advantage";
 import { ChevronRight, Package, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
 import { SHOPEE_RATING } from "@/components/home/Community";
 import { HERO_STATS, HERO_SLIDES } from "@/config/draft-content";
@@ -28,6 +29,7 @@ export function Hero() {
   // Lowest single-unit price of the product on the active slide.
   const { products, variants } = useCatalog();
   const slidePrice = (() => {
+    if (currentSlide.slug === ADVANTAGE_SLUG) return ADVANTAGE_VARIANTS[0]?.price ?? null;
     const product = products.find((p) => p.slug === currentSlide.slug);
     if (!product) return null;
     const prices = variants
