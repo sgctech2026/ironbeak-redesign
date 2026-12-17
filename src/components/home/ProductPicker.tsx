@@ -121,7 +121,7 @@ export function ProductPicker() {
             <div
               role="tablist"
               aria-label="Piliin ang produkto"
-              className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+              className="grid grid-cols-4 gap-1.5 sm:gap-2"
             >
               {products.map((p) => {
                 const on = p.id === active.id;
@@ -134,7 +134,7 @@ export function ProductPicker() {
                     aria-selected={on}
                     aria-controls="product-panel"
                     onClick={() => setSlug(p.slug)}
-                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border px-2 py-2 text-center transition-all duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] motion-reduce:transition-none md:justify-start md:px-2.5 md:text-left ${
+                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border px-1 py-1.5 text-center transition-all sm:rounded-[12px] sm:px-2 sm:py-2 duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] motion-reduce:transition-none md:justify-start md:px-2.5 md:text-left ${
                       on
                         ? "border-[color:var(--ib-cta)] bg-[rgba(255,59,48,0.12)] shadow-[0_0_24px_rgba(255,40,24,0.18)]"
                         : "border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.03)] [@media(hover:hover)]:hover:border-[rgba(255,59,48,0.5)]"
@@ -144,7 +144,7 @@ export function ProductPicker() {
                       {img && <img src={img} alt="" loading="lazy" className="h-full w-full object-cover" />}
                     </span>
                     <span
-                      className={`text-[11.5px] font-extrabold uppercase leading-[1.15] tracking-[0.02em] md:text-[12.5px] ${
+                      className={`text-[9.5px] font-extrabold uppercase leading-[1.15] tracking-[0.01em] min-[380px]:text-[10.5px] sm:text-[11.5px] sm:tracking-[0.02em] md:text-[12.5px] ${
                         on ? "text-[color:var(--ib-gold)]" : "text-[#E4E1DC]"
                       }`}
                     >
