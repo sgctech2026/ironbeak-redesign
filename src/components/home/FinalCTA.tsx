@@ -89,11 +89,11 @@ export function FinalCTA() {
             <div className="mx-auto mt-4 flex w-full max-w-[340px] flex-col gap-2.5 sm:max-w-none sm:flex-row md:mt-6 sm:justify-center md:justify-start">
               <Link
                 to="/products"
-                className="ib-cta-gold ib-shimmer inline-flex min-h-[52px] md:min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full px-9 text-[17px] font-black uppercase tracking-[0.04em] text-[#1a1000] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 md:text-[18px]"
+                className="ib-cta-fx ib-cta-fx--gold inline-flex min-h-[52px] md:min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full px-9 text-[17px] font-black uppercase tracking-[0.04em] text-[#1a1000] md:text-[18px]"
               >
                 <ShoppingCart size={22} strokeWidth={2.75} aria-hidden />
                 I-Order Na (COD)
-                <ChevronRight size={20} strokeWidth={3} aria-hidden />
+                <ChevronRight size={20} strokeWidth={3} className="ib-cta-arrow" aria-hidden />
               </Link>
               <Link
                 to="/how-to-use"
