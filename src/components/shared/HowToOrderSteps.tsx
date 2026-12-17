@@ -10,7 +10,7 @@ export const HOW_TO_ORDER_STEPS = [
 const STEPS = HOW_TO_ORDER_STEPS;
 const STEP_ICONS: LucideIcon[] = [ShoppingCart, FileText, PackageCheck];
 const CTA_PILL =
-  "ib-shimmer inline-flex min-h-[54px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:text-[16px]";
+  "ib-cta-fx inline-flex min-h-[54px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:text-[16px]";
 
 export function HowToOrderSteps() {
   const timelineRef = useRef<HTMLDivElement>(null);

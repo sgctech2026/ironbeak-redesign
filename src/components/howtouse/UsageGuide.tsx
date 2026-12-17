@@ -143,7 +143,7 @@ export function UsageGuide() {
                 search={{ product: guide.slug }}
                 hash="buy-box"
                 preload="intent"
-                className="ib-shimmer inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-5 text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:gap-3 md:px-8 md:text-[16px]"
+                className="ib-cta-fx inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-5 text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:gap-3 md:px-8 md:text-[16px]"
               >
                 <ShoppingCart size={21} strokeWidth={2.5} aria-hidden />
                 I-Order (COD)

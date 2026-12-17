@@ -198,7 +198,7 @@ export function Hero() {
                 to="/products"
                 search={{ product: currentSlide.slug }}
                 hash="buy-box"
-                className="ib-shimmer ib-pulse-glow inline-flex min-h-[58px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-8 text-[16px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 lg:px-10 lg:text-[17px]"
+                className="ib-cta-fx inline-flex min-h-[58px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-8 text-[16px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 lg:px-10 lg:text-[17px]"
               >
                 <ShoppingCart size={22} strokeWidth={2.5} aria-hidden />
                 I-Order (COD)

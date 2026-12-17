@@ -61,10 +61,10 @@ export function ShopCompare() {
                   search={{ product: r.slug }}
                   hash="buy-box"
                   preload="intent"
-                  className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1.5 sm:w-fit sm:justify-start rounded-full bg-[linear-gradient(180deg,#e8211b_0%,#b50f0c_100%)] px-3.5 text-[12px] sm:min-h-[42px] sm:px-4 sm:text-[13px] font-extrabold uppercase tracking-[0.04em] text-white shadow-[0_6px_18px_rgba(220,30,25,0.35)] transition-transform hover:-translate-y-px lg:min-h-[46px] lg:px-5 lg:text-[14px]"
+                  className="ib-cta-fx ib-cta-fx--lite inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1.5 sm:w-fit sm:justify-start rounded-full bg-[linear-gradient(180deg,#e8211b_0%,#b50f0c_100%)] px-3.5 text-[12px] sm:min-h-[42px] sm:px-4 sm:text-[13px] font-extrabold uppercase tracking-[0.04em] text-white shadow-[0_6px_18px_rgba(220,30,25,0.35)] transition-transform hover:-translate-y-px lg:min-h-[46px] lg:px-5 lg:text-[14px]"
                 >
                   I-Order
-                  <ArrowRight size={16} strokeWidth={2.5} className="lg:size-[18px]" aria-hidden />
+                  <ArrowRight size={16} strokeWidth={2.5} className="ib-cta-arrow lg:size-[18px]" aria-hidden />
                 </Link>
               </div>
             </li>

@@ -12,7 +12,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const VARIANT: Record<Variant, string> = {
   primary:
-    "bg-[color:var(--ib-cta)] text-white hover:bg-[color:var(--ib-cta-hover)] hover:-translate-y-px active:translate-y-0 ib-shimmer ib-pulse-glow",
+    "bg-[color:var(--ib-cta)] text-white hover:bg-[color:var(--ib-cta-hover)] hover:-translate-y-px active:translate-y-0 ib-cta-fx",
   secondary: "bg-transparent border-2 border-[color:var(--ib-gold)] text-[color:var(--ib-gold)] hover:bg-[color:var(--ib-gold)] hover:text-black",
   ghost: "bg-transparent text-[color:var(--ib-text)] hover:text-[color:var(--ib-gold)]",
 };

@@ -130,7 +130,7 @@ export function ContactModal({ onClose }: { onClose: () => void }) {
             <Link
               to="/products"
               onClick={onClose}
-              className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[color:var(--ib-cta)] px-6 text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[color:var(--ib-cta-hover)]"
+              className="ib-cta-fx mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[color:var(--ib-cta)] px-6 text-[15px] font-extrabold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[color:var(--ib-cta-hover)]"
             >
               I-Order Na (COD)
             </Link>

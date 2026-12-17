@@ -70,11 +70,11 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
           <div className="mt-8 hidden xl:flex xl:justify-start">
             <Link
               to="/products"
-              className="ib-shimmer group inline-flex min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:text-[19px]"
+              className="ib-cta-fx group inline-flex min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:text-[19px]"
             >
               <ShoppingCart size={24} strokeWidth={2.5} aria-hidden />
               I-Order Na (COD)
-              <ChevronRight size={22} strokeWidth={3} className="transition-transform group-hover:translate-x-1" aria-hidden />
+              <ChevronRight size={22} strokeWidth={3} className="ib-cta-arrow transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           </div>
         </div>
@@ -107,11 +107,11 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
             <div className="mt-6 flex justify-center xl:hidden">
               <Link
                 to="/products"
-                className="ib-shimmer group inline-flex min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:text-[19px]"
+                className="ib-cta-fx group inline-flex min-h-[60px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:text-[19px]"
               >
                 <ShoppingCart size={24} strokeWidth={2.5} aria-hidden />
                 I-Order Na (COD)
-                <ChevronRight size={22} strokeWidth={3} className="transition-transform group-hover:translate-x-1" aria-hidden />
+                <ChevronRight size={22} strokeWidth={3} className="ib-cta-arrow transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
             </div>
         </div>

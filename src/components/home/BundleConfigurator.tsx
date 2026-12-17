@@ -210,7 +210,7 @@ export function BundleConfigurator({ bundle, product, variants = [], image: imag
               to="/products"
               search={{ product: targetSlug, ...(variantId ? { variant: variantId } : {}) }}
               hash="buy-box"
-              className="ib-shimmer inline-flex min-h-[56px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:w-auto"
+              className="ib-cta-fx inline-flex min-h-[56px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-9 text-[16px] font-extrabold uppercase tracking-[0.04em] text-white transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--ib-cta-hover)] active:translate-y-0 md:w-auto"
             >
               <ShoppingCart size={21} strokeWidth={2.5} aria-hidden />
               I-Order ang {tier.label}

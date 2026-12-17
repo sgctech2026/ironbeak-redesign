@@ -380,7 +380,7 @@ export function ShopBuyBox() {
 
           {contactOnly ? (
             <>
-              <ContactTrigger className="ib-shimmer mt-4 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[16px] font-black uppercase tracking-[0.04em] text-white transition-colors hover:bg-[color:var(--ib-cta-hover)]">
+              <ContactTrigger className="ib-cta-fx mt-4 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[16px] font-black uppercase tracking-[0.04em] text-white transition-colors hover:bg-[color:var(--ib-cta-hover)]">
                 <ShoppingCart size={19} strokeWidth={2.5} aria-hidden />
                 I-Message para Umorder
               </ContactTrigger>
@@ -389,11 +389,11 @@ export function ShopBuyBox() {
           ) : (
           <a
             href={href}
-            className="ib-shimmer mt-4 inline-flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(180deg,#FF4A3D,#D3140A)] px-5 text-[18px] font-black uppercase tracking-[0.02em] text-white shadow-[0_6px_20px_rgba(255,59,48,0.4)] transition-[filter] hover:brightness-110"
+            className="ib-cta-fx mt-4 inline-flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(180deg,#FF4A3D,#D3140A)] px-5 text-[18px] font-black uppercase tracking-[0.02em] text-white shadow-[0_6px_20px_rgba(255,59,48,0.4)] transition-[filter] hover:brightness-110"
           >
             <ShoppingCart size={22} strokeWidth={2.5} aria-hidden />
             <span className="italic">I-Order (COD){selected?.price != null ? ` • ${peso(selected.price)}` : ""}</span>
-            <ChevronRight size={22} strokeWidth={3} aria-hidden />
+            <ChevronRight size={22} strokeWidth={3} className="ib-cta-arrow" aria-hidden />
           </a>
           )}
 
@@ -428,7 +428,7 @@ export function ShopBuyBox() {
           </div>
           <span className="text-[22px] font-black text-[color:var(--ib-gold)]">{selected?.price != null ? peso(selected.price) : ""}</span>
           {contactOnly ? (
-            <ContactTrigger className="ib-shimmer inline-flex min-h-[48px] items-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-6 text-[14px] font-black uppercase text-white hover:bg-[color:var(--ib-cta-hover)]">
+            <ContactTrigger className="ib-cta-fx inline-flex min-h-[48px] items-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-6 text-[14px] font-black uppercase text-white hover:bg-[color:var(--ib-cta-hover)]">
               <ShoppingCart size={17} strokeWidth={2.5} aria-hidden />
               I-Message para Umorder
             </ContactTrigger>
@@ -436,7 +436,7 @@ export function ShopBuyBox() {
           <a
               href={href}
               tabIndex={boxVisible ? -1 : 0}
-              className="ib-shimmer inline-flex min-h-[48px] items-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-6 text-[14px] font-black uppercase text-white hover:bg-[color:var(--ib-cta-hover)]"
+              className="ib-cta-fx inline-flex min-h-[48px] items-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-6 text-[14px] font-black uppercase text-white hover:bg-[color:var(--ib-cta-hover)]"
             >
               <ShoppingCart size={17} strokeWidth={2.5} aria-hidden />
               I-Order (COD)

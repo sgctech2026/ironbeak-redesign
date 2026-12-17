@@ -34,7 +34,7 @@ export function PromoBanner() {
             <Link
               to="/checkout"
               search={{ variant: "drops-3" }}
-              className="ib-shimmer inline-flex min-h-[54px] w-full max-w-[340px] items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-6 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-colors hover:bg-[color:var(--ib-cta-hover)] sm:w-auto"
+              className="ib-cta-fx inline-flex min-h-[54px] w-full max-w-[340px] items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-6 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-colors hover:bg-[color:var(--ib-cta-hover)] sm:w-auto"
             >
               <ShoppingCart size={19} strokeWidth={2.5} aria-hidden />
               Kunin ang promo

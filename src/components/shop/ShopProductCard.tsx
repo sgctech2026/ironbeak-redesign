@@ -146,12 +146,12 @@ export function ShopProductCard({
           <p className="text-[14px] text-[color:var(--ib-muted)]">Presyo: Malapit nang ilabas</p>
         )}
 
-        <span className="ib-shimmer mt-3.5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[15px] font-extrabold uppercase tracking-[0.06em] text-white transition-colors group-hover:bg-[color:var(--ib-cta-hover)]">
+        <span className="ib-cta-fx mt-3.5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[15px] font-extrabold uppercase tracking-[0.06em] text-white transition-colors group-hover:bg-[color:var(--ib-cta-hover)]">
           I-Order (COD)
           <ArrowRight
             size={18}
             strokeWidth={3}
-            className="transition-transform duration-200 motion-reduce:transition-none group-hover:translate-x-1"
+            className="ib-cta-arrow transition-transform duration-200 motion-reduce:transition-none group-hover:translate-x-1"
             aria-hidden
           />
         </span>

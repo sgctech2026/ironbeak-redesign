@@ -140,10 +140,10 @@ export function HowItWorks() {
       to="/products"
       hash="buy-box"
       data-arrived={arrived}
-      className="ib-ord-cta ib-shimmer group inline-flex min-h-[58px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-8 text-[16px] font-extrabold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:bg-[color:var(--ib-cta-hover)] sm:w-auto md:text-[17px]"
+      className="ib-ord-cta ib-cta-fx group inline-flex min-h-[58px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-8 text-[16px] font-extrabold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:bg-[color:var(--ib-cta-hover)] sm:w-auto md:text-[17px]"
     >
       Simulan ang Order
-      <ChevronRight size={20} strokeWidth={3} className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
+      <ChevronRight size={20} strokeWidth={3} className="ib-cta-arrow transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
     </Link>
   );
 

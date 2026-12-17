@@ -39,12 +39,12 @@ export function StickyOrderBar() {
           </span>
         </div>
         {offer?.contactOnly ? (
-          <ContactTrigger className="ib-shimmer ib-pulse-glow inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[15px] font-black uppercase text-white">
+          <ContactTrigger className="ib-cta-fx ib-cta-fx--lite inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[15px] font-black uppercase text-white">
             <ShoppingCart size={18} strokeWidth={2.5} className="mr-2" aria-hidden />
             Mag-message
           </ContactTrigger>
         ) : (
-          <a href={href} className="ib-shimmer ib-pulse-glow inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[15px] font-black uppercase text-white">
+          <a href={href} className="ib-cta-fx ib-cta-fx--lite inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[15px] font-black uppercase text-white">
             <ShoppingCart size={18} strokeWidth={2.5} className="mr-2" aria-hidden />
             I-Order (COD)
           </a>
