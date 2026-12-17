@@ -9,6 +9,7 @@ import { BENEFITS_BY_SLUG } from "@/config/draft-content";
 import { useOffer } from "@/context/OfferContext";
 import { useSearch } from "@tanstack/react-router";
 import { trackPixel } from "@/lib/meta-pixel";
+import { PRODUCT_HOOKS } from "@/config/product-hooks";
 import { useCatalog } from "@/hooks/useCatalog";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { Variant } from "@/types/catalog";
@@ -181,11 +182,23 @@ export function ShopBuyBox() {
           <p className="mt-3 text-[12px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">
             {product?.subtitle || "Tapang na hindi bumibitaw"}
           </p>
-          <h1 className="mt-1 text-[28px] font-black uppercase leading-[1.05] tracking-tight text-white md:text-[36px]">
-            {slug === "combo" ? "Combo Set: Drops + Power On" : (product?.name ?? TAB_NAME[slug])}
-            {product?.size && /\d/.test(product.size) && (
-              <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-white/10 px-3 py-1 align-middle text-[12px] font-bold tracking-normal text-white/70 md:text-[13px]">
-                {product.size}
+          {/* Heading = a problem question that hooks the buyer, then the product as the answer */}
+          <h1 className="mt-1 font-black uppercase tracking-tight text-white">
+            {PRODUCT_HOOKS[slug] ? (
+              <>
+                <span className="block text-[26px] leading-[1.05] md:text-[36px]">{PRODUCT_HOOKS[slug].question}</span>
+                <span className="mt-1.5 block text-[17px] leading-[1.15] text-white/85 md:text-[22px]">
+                  {PRODUCT_HOOKS[slug].answer}
+                  {product?.size && /\d/.test(product.size) && (
+                    <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-white/10 px-3 py-1 align-middle text-[12px] font-bold tracking-normal text-white/70 md:text-[13px]">
+                      {product.size}
+                    </span>
+                  )}
+                </span>
+              </>
+            ) : (
+              <span className="block text-[28px] leading-[1.05] md:text-[36px]">
+                {slug === "combo" ? "Combo Set: Drops + Power On" : (product?.name ?? TAB_NAME[slug])}
               </span>
             )}
           </h1>
