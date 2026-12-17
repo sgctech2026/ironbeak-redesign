@@ -35,7 +35,7 @@ export function UsageGuide() {
     <div id="gabay" className="ib-sec ib-bg-a w-full scroll-mt-[90px]">
       <section className="mx-auto max-w-[1440px] px-5 py-10 md:px-8 md:pb-14 md:pt-8">
         {/* Product tabs: same as the home page picker */}
-        <div role="tablist" aria-label="Piliin ang produkto" className="mx-auto grid max-w-[960px] grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3">
+        <div role="tablist" aria-label="Piliin ang produkto" className="mx-auto grid max-w-[960px] grid-cols-4 gap-1.5 sm:gap-2 md:gap-3">
           {USAGE_GUIDES.map((g) => {
             const on = g.slug === guide.slug;
             const img = PRODUKTO_IMAGES[g.slug];
@@ -47,7 +47,7 @@ export function UsageGuide() {
                 aria-selected={on}
                 aria-controls="usage-panel"
                 onClick={() => select(g.slug)}
-                className={`group relative flex h-[112px] items-end justify-center overflow-hidden rounded-[14px] border-2 bg-black px-2 pb-2.5 text-center transition-all duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] motion-reduce:transition-none md:h-[150px] md:pb-3.5 ${
+                className={`group relative flex h-[100px] items-end justify-center overflow-hidden rounded-[12px] border-2 bg-black px-1 pb-1.5 sm:h-[112px] sm:rounded-[14px] sm:px-2 sm:pb-2.5 text-center transition-all duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--ib-gold)] motion-reduce:transition-none md:h-[150px] md:pb-3.5 ${
                   on
                     ? "border-[color:var(--ib-cta)] shadow-[0_0_24px_rgba(255,40,24,0.3)]"
                     : "border-[rgba(255,255,255,0.14)] [@media(hover:hover)]:hover:border-[rgba(255,59,48,0.5)]"
@@ -65,7 +65,7 @@ export function UsageGuide() {
                 )}
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(to_top,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.6)_45%,transparent_100%)]" />
                 <span
-                  className={`relative text-[12px] font-extrabold uppercase leading-[1.15] tracking-[0.02em] [text-shadow:0_1px_6px_rgba(0,0,0,0.8)] md:text-[15px] ${
+                  className={`relative text-[9.5px] font-extrabold uppercase leading-[1.15] tracking-[0.01em] min-[380px]:text-[10.5px] sm:text-[12px] sm:tracking-[0.02em] [text-shadow:0_1px_6px_rgba(0,0,0,0.8)] md:text-[15px] ${
                     on ? "text-[color:var(--ib-gold)]" : "text-[#E4E1DC]"
                   }`}
                 >
