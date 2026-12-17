@@ -280,13 +280,13 @@ export function ShopBuyBox() {
                             key={i}
                             src={BOTTLE_IMAGES[slug]}
                             alt=""
-                            className={`h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)] ${i > 0 ? (slug === "combo" ? "-ml-3" : "-ml-1.5") : ""}`}
+                            className={`${gift ? "h-[88%]" : "h-full"} w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)] ${i > 0 ? (slug === "combo" ? "-ml-3" : "-ml-1.5") : ""}`}
                             style={{ zIndex: 3 - i }}
                           />
                         ))}
                         {v.qty > 3 && <span className="ml-1 text-[12px] font-black text-white/70">+{v.qty - 3}</span>}
-                        {/* Promo: the free Advantage stands next to the three bottles (3 + 1) */}
-                        {gift && <img src={gift.bottle} alt="" className="-ml-1 h-[92%] w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />}
+                        {/* Promo: the free Advantage stands next to the three bottles (3 + 1), a little taller (3.5 in vs Drops) */}
+                        {gift && <img src={gift.bottle} alt="" className="-ml-1 h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />}
                       </span>
                     )}
                     <span className="min-w-0 flex-1">
