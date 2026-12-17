@@ -209,7 +209,7 @@ export function ShopBuyBox() {
 
           {/* Product */}
           <p className="mt-5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[color:var(--ib-gold)]">1. Alin ang kailangan ng manok mo?</p>
-          <div role="radiogroup" aria-label="Produkto" className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div role="radiogroup" aria-label="Produkto" className="mt-2 grid grid-cols-4 gap-1.5 sm:gap-2">
             {SLUGS.map((s) => {
               const on = s === slug;
               return (
@@ -219,7 +219,7 @@ export function ShopBuyBox() {
                   role="radio"
                   aria-checked={on}
                   onClick={() => setSlug(s)}
-                  className={`group relative flex h-[104px] items-end justify-center overflow-hidden rounded-[14px] border-2 bg-black px-2 pb-2 text-center transition-colors sm:h-[120px] sm:pb-2.5 ${
+                  className={`group relative flex h-[96px] items-end justify-center overflow-hidden rounded-[12px] border-2 bg-black px-1 pb-1.5 text-center sm:rounded-[14px] sm:px-2 transition-colors sm:h-[120px] sm:pb-2.5 ${
                     on
                       ? "border-[color:var(--ib-cta)] shadow-[0_0_20px_rgba(229,57,53,0.35)]"
                       : "border-white/12 hover:border-white/30"
@@ -235,7 +235,7 @@ export function ShopBuyBox() {
                     }`}
                   />
                   <span aria-hidden className="absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(to_top,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.6)_45%,transparent_100%)]" />
-                  <span className={`relative text-[12px] font-extrabold uppercase leading-[1.15] [text-shadow:0_1px_6px_rgba(0,0,0,0.8)] sm:text-[13px] ${on ? "text-[color:var(--ib-gold)]" : "text-white"}`}>
+                  <span className={`relative text-[10.5px] font-extrabold uppercase leading-[1.15] [text-shadow:0_1px_6px_rgba(0,0,0,0.8)] sm:text-[13px] ${on ? "text-[color:var(--ib-gold)]" : "text-white"}`}>
                     {TAB_NAME[s]}
                   </span>
                 </button>
