@@ -280,11 +280,11 @@ export function ShopBuyBox() {
                     /* Candy-cane frame around the promo price; the green "Save" ribbon sits over the frame's bottom edge */
                     <span className="relative inline-block shrink-0 pb-[15px]">
                       <span className="block rounded-[18px] bg-[repeating-linear-gradient(135deg,#ffffff_0_5px,#E3241B_5px_10px)] p-[5px] shadow-[0_0_14px_rgba(255,60,30,0.75),0_0_30px_rgba(255,60,30,0.35)]">
-                        <span className="block rounded-[13px] bg-[radial-gradient(120%_120%_at_50%_15%,#D8241A_0%,#9A0E07_60%,#6E0904_100%)] px-3.5 pb-[18px] pt-1.5 shadow-[inset_0_0_10px_rgba(0,0,0,0.45)] sm:px-4 sm:pb-[20px]">
-                          <span className="ib-text-gold block whitespace-nowrap text-[32px] font-black italic leading-none drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] sm:text-[42px]">{v.price != null ? peso(v.price) : "₱—"}</span>
+                        <span className="flex justify-center rounded-[13px] bg-[radial-gradient(120%_120%_at_50%_15%,#D8241A_0%,#9A0E07_60%,#6E0904_100%)] px-3.5 pb-[17px] pt-[9px] shadow-[inset_0_0_10px_rgba(0,0,0,0.45)] sm:px-4 sm:pb-[19px] sm:pt-[11px]">
+                          <span className="ib-text-gold block whitespace-nowrap text-center text-[32px] font-black italic leading-none drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] sm:text-[42px]">{v.price != null ? peso(v.price) : "₱—"}</span>
                         </span>
                       </span>
-                      <span className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2 -rotate-[4deg]">
+                      <span className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2">
                         {/* Folded ribbon tails */}
                         <span aria-hidden className="absolute -left-[9px] top-[5px] -z-10 h-full w-[16px] bg-[#0B5A1E] [clip-path:polygon(0_0,100%_0,100%_100%,0_100%,45%_50%)]" />
                         <span aria-hidden className="absolute -right-[9px] top-[5px] -z-10 h-full w-[16px] bg-[#0B5A1E] [clip-path:polygon(0_0,100%_0,55%_50%,100%_100%,0_100%)]" />
