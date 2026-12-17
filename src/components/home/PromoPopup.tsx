@@ -59,7 +59,7 @@ export function PromoPopup({ delayMs = 1200 }: { delayMs?: number }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="promo-title"
-        className="ib-modal-panel relative max-h-[calc(100dvh-32px)] w-full max-w-[420px] overflow-y-auto rounded-[22px] border border-[rgba(255,59,48,0.5)] bg-[#120a0a] shadow-[0_0_60px_rgba(255,40,24,0.35),0_30px_80px_rgba(0,0,0,0.7)]"
+        className="ib-modal-panel relative max-h-[calc(100dvh-32px)] w-full max-w-[420px] overflow-y-auto rounded-[22px] md:grid md:max-w-[880px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:overflow-hidden border border-[rgba(255,59,48,0.5)] bg-[#120a0a] shadow-[0_0_60px_rgba(255,40,24,0.35),0_30px_80px_rgba(0,0,0,0.7)]"
       >
         <button
           type="button"
@@ -74,10 +74,10 @@ export function PromoPopup({ delayMs = 1200 }: { delayMs?: number }) {
           alt="3 bote ng Iron Beak Drops sa ₱999 na may libreng Advantage by Iron Beak"
           width={1080}
           height={1080}
-          className="mx-auto block aspect-square max-h-[38vh] w-full object-contain"
+          className="mx-auto block aspect-square max-h-[38vh] w-full object-contain md:h-full md:max-h-[min(440px,calc(100dvh-32px))] md:object-cover"
         />
-        <div className="px-5 pb-4 pt-3 text-center">
-          <h2 id="promo-title" className="text-[22px] font-black uppercase leading-[1.1] text-white">
+        <div className="px-5 pb-4 pt-3 text-center md:px-8 md:py-8 md:text-left">
+          <h2 id="promo-title" className="text-[22px] font-black uppercase leading-[1.1] text-white md:pr-8 md:text-[28px]">
             3 Iron Beak Drops + Libreng Advantage
           </h2>
           <PromoMath compact className="mt-3" />
