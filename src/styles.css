@@ -1258,15 +1258,23 @@
   animation: ib-angle-spin 3.5s linear infinite;
   pointer-events: none;
 }
+/* Shine: a narrow, fixed-width slanted band, so it stays a crisp glint on wide buttons instead of a pale smear */
 .ib-cta-fx::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: -90px;
+  width: 56px;
   z-index: 1;
-  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
-  transform: translateX(-120%);
-  animation: ib-promo-sweep 2.8s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-20deg);
+  animation: ib-cta-shine 3s ease-in-out infinite;
   pointer-events: none;
+}
+@keyframes ib-cta-shine {
+  0%, 45% { left: -90px; }
+  85%, 100% { left: calc(100% + 40px); }
 }
 .ib-cta-fx--lite::before { display: none; }
 .ib-cta-fx .ib-cta-arrow { animation: ib-promo-nudge 1.3s ease-in-out infinite; }
@@ -1306,7 +1314,7 @@
   );
 }
 .ib-cta-fx--gold::after {
-  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.65) 50%, transparent 65%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
 }
 @keyframes ib-cta-fx-glow-gold {
   0%, 100% { box-shadow: 0 8px 22px rgba(255, 170, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 0 rgba(150, 80, 0, 0.3); }
