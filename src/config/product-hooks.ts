@@ -12,11 +12,11 @@ export const PRODUCT_HOOKS: Record<string, { question: string; answer: string }>
     answer: "Ipatak ang Iron Beak Drops.",
   },
   combo: {
-    question: "Gusto mo ng kumpletong programa?",
-    answer: "Power On + Iron Beak Drops.",
+    question: "Kulang ang tibay pagdating ng laban?",
+    answer: "Kumpletuhin sa Combo.",
   },
   advantage: {
-    question: "Huling 7 araw na bago ang laban?",
-    answer: "Ihanda gamit ang Advantage.",
+    question: "Matamlay pa rin bago ang laban?",
+    answer: "Suportahan ng Advantage.",
   },
 };
