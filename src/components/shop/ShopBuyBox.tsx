@@ -184,7 +184,7 @@ export function ShopBuyBox() {
             {PRODUCT_HOOKS[slug] ? (
               <>
                 {/* Question and answer run on as one heading; the answer is in brand gold-orange */}
-                <span className="block text-[24px] leading-[1.08] md:text-[34px]">
+                <span className="block text-[28px] leading-[1.05] md:text-[40px] xl:text-[44px]">
                   {PRODUCT_HOOKS[slug].question}{" "}
                   <span className="ib-text-gold">{PRODUCT_HOOKS[slug].answer}</span>
                 </span>
