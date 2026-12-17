@@ -271,7 +271,7 @@ export function ShopBuyBox() {
                     onClick={() => setVariantId(v.id)}
                     className={`relative flex w-full flex-wrap items-center gap-x-2 gap-y-2.5 text-left transition-[border-color,box-shadow] sm:gap-x-3 ${
                       hot
-                        ? `mt-5 rounded-[20px] border-2 bg-[radial-gradient(120%_140%_at_20%_30%,rgba(190,25,15,0.55)_0%,rgba(90,10,6,0.55)_45%,rgba(20,8,6,0.9)_100%)] px-3 pb-3 pt-5 sm:px-4 ${
+                        ? `mt-5 rounded-[20px] border-2 bg-[radial-gradient(120%_140%_at_20%_30%,rgba(190,25,15,0.55)_0%,rgba(90,10,6,0.55)_45%,rgba(20,8,6,0.9)_100%)] px-3 pb-3 pt-8 sm:px-4 ${
                             on
                               ? "border-[color:var(--ib-gold)] shadow-[0_0_0_1px_rgba(255,193,7,0.35),0_0_28px_rgba(255,150,0,0.45)]"
                               : "border-[rgba(255,193,7,0.45)] hover:border-[color:var(--ib-gold)]"
@@ -301,7 +301,7 @@ export function ShopBuyBox() {
                     {BOTTLE_IMAGES[slug] && (
                       <span
                         aria-hidden
-                        className={`relative flex shrink-0 items-end ${hot ? "h-[70px] sm:h-[92px]" : "h-[54px]"} ${gift ? "w-[74px] sm:w-[104px]" : hot ? "w-[64px] sm:w-[76px]" : v.qty > 1 ? "w-[46px]" : "w-[26px]"}`}
+                        className={`relative flex shrink-0 items-end ${hot ? "h-[70px] sm:h-[92px]" : "h-[54px]"} ${gift ? "w-[96px] sm:w-[120px]" : hot ? "w-[64px] sm:w-[76px]" : v.qty > 1 ? "w-[46px]" : "w-[26px]"}`}
                       >
                         {hot && <span className="absolute inset-0 -z-0 rounded-full bg-[radial-gradient(circle,rgba(255,170,40,0.55)_0%,transparent_65%)] blur-[2px]" />}
                         {Array.from({ length: Math.min(v.qty, 3) }).map((_, i) => (
@@ -309,13 +309,18 @@ export function ShopBuyBox() {
                             key={i}
                             src={BOTTLE_IMAGES[slug]}
                             alt=""
-                            className={`relative h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)] ${i > 0 ? (slug === "combo" ? "-ml-3" : "-ml-1.5") : ""}`}
+                            className={`relative ${gift ? "h-[90%] " + (i > 0 ? "-ml-2.5" : "") : "h-full " + (i > 0 ? (slug === "combo" ? "-ml-3" : "-ml-1.5") : "")} w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]`}
                             style={{ zIndex: 3 - i }}
                           />
                         ))}
                         {v.qty > 3 && <span className="relative ml-1 text-[12px] font-black text-white/70">+{v.qty - 3}</span>}
-                        {/* Promo: the free Advantage stands next to the three bottles (3 + 1), kept a little smaller than the Drops bottles */}
-                        {gift && <img src={gift.bottle} alt="" className="relative -ml-1 h-[80%] w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />}
+                        {/* Promo: the free Advantage stands next to the three bottles (3 + 1): a "+" between, and Advantage a little taller (3.5 in) than the Drops bottles */}
+                        {gift && (
+                          <>
+                            <span className="relative z-10 mx-0.5 self-center text-[20px] font-black leading-none text-[color:var(--ib-gold)] [text-shadow:0_2px_6px_rgba(0,0,0,0.8)]">+</span>
+                            <img src={gift.bottle} alt="" className="relative h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />
+                          </>
+                        )}
                       </span>
                     )}
                     <span className="min-w-0 flex-1">
