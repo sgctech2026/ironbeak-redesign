@@ -35,14 +35,14 @@ function OutcomeCard({ icon: Icon, title, sub, pos }: Outcome) {
   return (
     <li className={`relative flex items-center xl:absolute xl:z-10 xl:w-[258px] 2xl:w-[310px] ${pos}`}>
       {/* Gold icon ring, half over the card's left edge */}
-      <span className="relative z-10 flex size-[72px] shrink-0 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] bg-[radial-gradient(circle_at_35%_30%,#2c1d0c_0%,#0f0b08_75%)] text-[color:var(--ib-gold)] shadow-[0_0_26px_rgba(255,170,0,0.35),inset_0_0_14px_rgba(255,170,0,0.18)] md:size-[84px] xl:size-[76px]">
-        <Icon size={36} strokeWidth={2} aria-hidden />
+      <span className="relative z-10 flex size-[50px] shrink-0 items-center justify-center rounded-full border-2 border-[color:var(--ib-gold)] bg-[radial-gradient(circle_at_35%_30%,#2c1d0c_0%,#0f0b08_75%)] text-[color:var(--ib-gold)] shadow-[0_0_18px_rgba(255,170,0,0.3),inset_0_0_10px_rgba(255,170,0,0.16)] md:size-[64px] xl:size-[60px]">
+        <Icon strokeWidth={2} className="size-[24px] md:size-[30px] xl:size-[28px]" aria-hidden />
       </span>
-      <span className="-ml-8 flex min-h-[112px] flex-1 xl:min-h-[150px] 2xl:min-h-[158px] flex-col justify-center rounded-[22px] border border-[color:var(--ib-gold)]/35 bg-[linear-gradient(135deg,rgba(40,24,14,0.78)_0%,rgba(12,9,8,0.82)_100%)] py-4 pl-12 pr-5 backdrop-blur-[2px] md:pl-14 xl:pl-12">
-        <span className="block text-[17px] font-black uppercase leading-[1.1] tracking-[0.01em] text-white md:text-[22px] xl:text-[19px] 2xl:text-[22px]">
+      <span className="-ml-6 flex min-h-[76px] flex-1 flex-col justify-center rounded-[18px] border border-[color:var(--ib-gold)]/35 bg-[linear-gradient(135deg,rgba(40,24,14,0.78)_0%,rgba(12,9,8,0.82)_100%)] py-3 pl-9 pr-4 backdrop-blur-[2px] md:min-h-[96px] md:pl-12 xl:min-h-[120px] xl:pl-10 2xl:min-h-[130px]">
+        <span className="block text-[15px] font-black uppercase leading-[1.1] tracking-[0.01em] text-white md:text-[19px] xl:text-[17px] 2xl:text-[19px]">
           {title}
         </span>
-        <span className="mt-1.5 block text-[14px] leading-[1.45] text-white/85 md:text-[16px] xl:text-[14px] 2xl:text-[16px]">{sub}</span>
+        <span className="mt-1 block text-[13px] leading-[1.4] text-white/85 md:text-[15px] xl:text-[13.5px] 2xl:text-[15px]">{sub}</span>
       </span>
     </li>
   );
@@ -98,7 +98,7 @@ export function OutcomeBenefits({ className = "ib-bg-a" }: { className?: string 
               className="ib-float relative h-[240px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.65)] md:h-[330px] xl:h-[340px] 2xl:h-[380px]"
             />
           </div>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:mt-0">
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 xl:mt-0">
             {OUTCOMES.map((o) => (
               <OutcomeCard key={o.title} {...o} />
             ))}
