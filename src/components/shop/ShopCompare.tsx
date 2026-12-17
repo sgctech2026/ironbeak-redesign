@@ -1,19 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-type Row = { slug: "gamefowl-drops" | "power-on" | "combo"; name: string; highlight?: boolean };
+type Row = { slug: "gamefowl-drops" | "power-on" | "combo" | "advantage"; name: string; highlight?: boolean };
 
 /** Sunset photos made for this section only (square, ~60KB each). */
 const COMPARE_IMAGES: Record<Row["slug"], string> = {
   "gamefowl-drops": "/images/compare/drops.webp",
   "power-on": "/images/compare/power.webp",
   combo: "/images/compare/combo.webp",
+  advantage: "/images/compare/advantage.webp?v=2",
 };
 
 const ROWS: Row[] = [
   { slug: "gamefowl-drops", name: "Iron Beak Drops" },
   { slug: "power-on", name: "Power On" },
   { slug: "combo", name: "Combo", highlight: true },
+  { slug: "advantage", name: "Advantage" },
 ];
 
 /** "Which one is for me?": just the product photo, its name and an order button. */
@@ -32,7 +34,7 @@ export function ShopCompare() {
           </h2>
         </div>
 
-        <ul className="mx-auto mt-6 grid max-w-[1040px] grid-cols-1 gap-3 sm:grid-cols-3 md:mt-10 md:gap-5">
+        <ul className="mx-auto mt-6 grid max-w-[1360px] grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 md:gap-5 lg:grid-cols-4">
           {ROWS.map((r) => (
             <li
               key={r.slug}
