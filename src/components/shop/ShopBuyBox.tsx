@@ -249,9 +249,10 @@ export function ShopBuyBox() {
             <div role="radiogroup" aria-label="Dami" className="mt-2 space-y-2">
               {shown.map((v) => {
                 const on = v.id === variantId;
-                const cmp = compareFor(v, single);
                 const perUnit = v.price != null && v.qty > 1 ? v.price / v.qty : null;
                 const gift = freeGiftFor(v.product_id, v.qty);
+                // Promo pack is worth the bottles plus the free Advantage.
+                const cmp = gift ? (single ?? gift.unitPrice) * v.qty + gift.worth : compareFor(v, single);
                 return (
                   <button
                     key={v.id}

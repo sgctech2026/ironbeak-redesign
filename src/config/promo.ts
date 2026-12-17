@@ -10,6 +10,9 @@ export const FREE_GIFT = {
   name: "Advantage by Iron Beak",
   size: "50 mL",
   worth: 599,
+  /** Promo price, and the 1-bottle Drops price used to show what the pack is worth. */
+  price: 999,
+  unitPrice: 499,
   thumb: "/images/promo/advantage-thumb.webp?v=2",
   /** Bottle alone on a transparent background. */
   bottle: "/images/promo/advantage-bottle.webp",

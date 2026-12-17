@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { ShoppingCart, X } from "lucide-react";
 import { FREE_GIFT } from "@/config/promo";
-import { peso } from "@/lib/format";
+import { PromoMath } from "@/components/promo/PromoMath";
 
 /** Promo pop-up shown each time the home page loads (after a short pause). Off when the promo is off. */
 export function PromoPopup({ delayMs = 1200 }: { delayMs?: number }) {
@@ -58,7 +58,7 @@ export function PromoPopup({ delayMs = 1200 }: { delayMs?: number }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="promo-title"
-        className="ib-modal-panel relative w-full max-w-[420px] overflow-hidden rounded-[22px] border border-[rgba(255,59,48,0.5)] bg-[#120a0a] shadow-[0_0_60px_rgba(255,40,24,0.35),0_30px_80px_rgba(0,0,0,0.7)]"
+        className="ib-modal-panel relative max-h-[calc(100dvh-32px)] w-full max-w-[420px] overflow-y-auto rounded-[22px] border border-[rgba(255,59,48,0.5)] bg-[#120a0a] shadow-[0_0_60px_rgba(255,40,24,0.35),0_30px_80px_rgba(0,0,0,0.7)]"
       >
         <button
           type="button"
@@ -73,15 +73,13 @@ export function PromoPopup({ delayMs = 1200 }: { delayMs?: number }) {
           alt="3 bote ng Iron Beak Drops sa ₱999 na may libreng Advantage by Iron Beak"
           width={1080}
           height={1080}
-          className="mx-auto block aspect-square max-h-[52vh] w-full object-contain"
+          className="mx-auto block aspect-square max-h-[38vh] w-full object-contain"
         />
-        <div className="px-5 pb-5 pt-4 text-center">
+        <div className="px-5 pb-4 pt-3 text-center">
           <h2 id="promo-title" className="text-[22px] font-black uppercase leading-[1.1] text-white">
             3 Iron Beak Drops + Libreng Advantage
           </h2>
-          <p className="mt-1.5 text-[14px] text-white/75">
-            {peso(999)} lang, may kasamang {FREE_GIFT.name} ({peso(FREE_GIFT.worth)} ang halaga).
-          </p>
+          <PromoMath compact className="mt-3" />
           <Link
             to="/checkout"
             search={{ variant: "drops-3" }}
@@ -90,7 +88,7 @@ export function PromoPopup({ delayMs = 1200 }: { delayMs?: number }) {
             className="ib-shimmer mt-4 inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[16px] font-black uppercase tracking-[0.04em] text-white shadow-[0_10px_30px_rgba(255,59,48,0.45)] transition-colors hover:bg-[color:var(--ib-cta-hover)]"
           >
             <ShoppingCart size={19} strokeWidth={2.5} aria-hidden />
-            Kunin ang promo · {peso(999)}
+            Kunin ang promo
           </Link>
           <button
             type="button"

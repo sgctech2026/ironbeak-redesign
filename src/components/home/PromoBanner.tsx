@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Gift, ShoppingCart } from "lucide-react";
 import { FREE_GIFT } from "@/config/promo";
 import { peso } from "@/lib/format";
+import { PromoMath } from "@/components/promo/PromoMath";
 
 /** Home promo: 3 bottles of Iron Beak Drops for ₱999 with a free Advantage. Hidden when the promo is off. */
 export function PromoBanner() {
@@ -28,12 +29,7 @@ export function PromoBanner() {
             Kunin ang 3 bote ng Iron Beak Drops sa {peso(999)} at may kasamang libreng {FREE_GIFT.name} ({FREE_GIFT.size},{" "}
             {peso(FREE_GIFT.worth)} ang halaga).
           </p>
-          <p className="mt-4 flex items-baseline justify-center gap-3 md:justify-start">
-            <span className="ib-text-gold text-[40px] font-black leading-none md:text-[48px]">{peso(999)}</span>
-            <span className="text-[14px] font-bold text-white/70">
-              + <s>{peso(FREE_GIFT.worth)}</s> <span className="text-[color:var(--ib-success)]">LIBRE</span>
-            </span>
-          </p>
+          <PromoMath className="mx-auto mt-5 max-w-[420px] md:mx-0" />
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
             <Link
               to="/checkout"
