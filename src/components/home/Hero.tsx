@@ -144,7 +144,8 @@ export function Hero() {
                     {slide.headline.split(" — ").map((part, i, arr) => (
                       <span key={i} className={i === 1 ? "ib-text-gold" : "ib-text-steel"}>
                         {part}
-                        {i < arr.length - 1 ? " — " : ""}
+                        {/* non-breaking space keeps the dash with the last word, so it never sits alone on a line */}
+                        {i < arr.length - 1 ? "\u00a0—" : ""}
                         {i < arr.length - 1 && <br />}
                       </span>
                     ))}
