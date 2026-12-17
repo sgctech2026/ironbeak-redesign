@@ -277,15 +277,21 @@ export function ShopBuyBox() {
                 if (gift && FREE_GIFT.theme === "christmas") {
                   const save = FREE_GIFT.bundleWorth - (v.price ?? FREE_GIFT.price);
                   const priceBox = (
-                    /* Candy-cane frame around the promo price, with a green "Save" ribbon */
-                    <span className="relative shrink-0 pb-3">
-                      <span className="block rounded-[16px] bg-[repeating-linear-gradient(135deg,#fff_0_7px,#E3241B_7px_14px)] p-[3px] shadow-[0_0_18px_rgba(255,80,40,0.55)]">
-                        <span className="block rounded-[13px] bg-[radial-gradient(120%_120%_at_50%_20%,#E5281C,#8E0B05)] px-3 pb-3 pt-1 sm:px-4">
-                          <span className="ib-text-gold block text-[30px] font-black italic leading-none sm:text-[40px]">{v.price != null ? peso(v.price) : "₱—"}</span>
+                    /* Candy-cane frame around the promo price; the green "Save" ribbon sits over the frame's bottom edge */
+                    <span className="relative inline-block shrink-0 pb-[15px]">
+                      <span className="block rounded-[18px] bg-[repeating-linear-gradient(135deg,#ffffff_0_5px,#E3241B_5px_10px)] p-[5px] shadow-[0_0_14px_rgba(255,60,30,0.75),0_0_30px_rgba(255,60,30,0.35)]">
+                        <span className="block rounded-[13px] bg-[radial-gradient(120%_120%_at_50%_15%,#D8241A_0%,#9A0E07_60%,#6E0904_100%)] px-3.5 pb-[18px] pt-1.5 shadow-[inset_0_0_10px_rgba(0,0,0,0.45)] sm:px-4 sm:pb-[20px]">
+                          <span className="ib-text-gold block whitespace-nowrap text-[32px] font-black italic leading-none drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] sm:text-[42px]">{v.price != null ? peso(v.price) : "₱—"}</span>
                         </span>
                       </span>
-                      <span className="absolute inset-x-[-6px] bottom-0 rotate-[-4deg] rounded-[6px] border border-[#7CF08A]/70 bg-[linear-gradient(180deg,#2BB94A,#127A2A)] px-2 py-0.5 text-center text-[11px] font-black italic uppercase text-white shadow-[0_3px_8px_rgba(0,0,0,0.5)] sm:text-[12.5px]">
-                        Save {peso(save)}!
+                      <span className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2 -rotate-[4deg]">
+                        {/* Folded ribbon tails */}
+                        <span aria-hidden className="absolute -left-[9px] top-[5px] -z-10 h-full w-[16px] bg-[#0B5A1E] [clip-path:polygon(0_0,100%_0,100%_100%,0_100%,45%_50%)]" />
+                        <span aria-hidden className="absolute -right-[9px] top-[5px] -z-10 h-full w-[16px] bg-[#0B5A1E] [clip-path:polygon(0_0,100%_0,55%_50%,100%_100%,0_100%)]" />
+                        <span className="flex items-center gap-1 whitespace-nowrap rounded-[3px] border-y border-[#8BF59A]/60 bg-[linear-gradient(180deg,#36C552,#138A2E)] px-2.5 py-[3px] text-[11.5px] font-black italic uppercase leading-none text-white shadow-[0_3px_8px_rgba(0,0,0,0.5)] sm:text-[13px]">
+                          Save {peso(save)}!
+                          <Snowflake size={10} className="text-white/80" aria-hidden />
+                        </span>
                       </span>
                     </span>
                   );
