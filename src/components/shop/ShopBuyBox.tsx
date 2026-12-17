@@ -293,7 +293,7 @@ export function ShopBuyBox() {
                     {BOTTLE_IMAGES[slug] && (
                       <span
                         aria-hidden
-                        className={`relative flex shrink-0 items-end ${hot ? "h-[70px] sm:h-[92px]" : "h-[54px]"} ${gift ? "w-[96px] sm:w-[120px]" : hot ? "w-[64px] sm:w-[76px]" : v.qty > 1 ? "w-[46px]" : "w-[26px]"}`}
+                        className={`relative flex shrink-0 items-end ${hot ? (gift ? "h-[60px] min-[380px]:h-[70px] sm:h-[92px]" : "h-[70px] sm:h-[92px]") : "h-[54px]"} ${gift ? "w-[82px] min-[380px]:w-[96px] sm:w-[120px]" : hot ? "w-[64px] sm:w-[76px]" : v.qty > 1 ? "w-[46px]" : "w-[26px]"}`}
                       >
                         {hot && <span className="absolute inset-0 -z-0 rounded-full bg-[radial-gradient(circle,rgba(255,170,40,0.55)_0%,transparent_65%)] blur-[2px]" />}
                         {Array.from({ length: Math.min(v.qty, 3) }).map((_, i) => (
@@ -316,20 +316,22 @@ export function ShopBuyBox() {
                       </span>
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className={`flex items-center gap-1 font-black italic uppercase leading-none text-white ${hot ? "text-[19px] sm:text-[26px]" : "text-[18px] sm:text-[22px]"}`}>
+                      <span className={`flex items-center gap-1 font-black italic uppercase leading-none text-white ${gift ? "text-[16px] min-[380px]:text-[19px] sm:text-[26px]" : hot ? "text-[19px] sm:text-[26px]" : "text-[18px] sm:text-[22px]"}`}>
                         {gift ? (
                           <>
-                            <span className="whitespace-nowrap">
-                              {v.qty} + 1 <span className="ib-text-gold">Promo</span>
+                            {/* "3 + 1" and "Promo" may sit on two lines on narrow phones so the price box never covers them */}
+                            <span className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                              <span className="whitespace-nowrap">{v.qty} + 1</span>
+                              <span className="ib-text-gold">Promo</span>
                             </span>
-                            <Crown size={16} className="shrink-0 -translate-y-1 rotate-12 fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" aria-hidden />
+                            <Crown size={16} className="hidden shrink-0 -translate-y-1 min-[380px]:block rotate-12 fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" aria-hidden />
                           </>
                         ) : (
                           v.label
                         )}
                       </span>
                       {perUnit != null && (
-                        <span className={`mt-1.5 inline-block rounded-full border border-[#5BE36B]/70 bg-[linear-gradient(180deg,#2BB94A,#178A32)] px-2.5 py-0.5 font-extrabold text-white shadow-[0_0_10px_rgba(43,185,74,0.35)] ${hot ? "text-[12.5px]" : "text-[12px]"}`}>
+                        <span className={`mt-1.5 inline-block rounded-full border border-[#5BE36B]/70 bg-[linear-gradient(180deg,#2BB94A,#178A32)] whitespace-nowrap px-2 py-0.5 font-extrabold text-white shadow-[0_0_10px_rgba(43,185,74,0.35)] min-[380px]:px-2.5 ${hot ? "text-[11px] min-[380px]:text-[12.5px]" : "text-[11px] min-[380px]:text-[12px]"}`}>
                           {peso(perUnit)}/{unit}
                         </span>
                       )}
@@ -389,7 +391,7 @@ export function ShopBuyBox() {
           ) : (
           <a
             href={href}
-            className="ib-cta-fx mt-4 inline-flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(180deg,#FF4A3D,#D3140A)] px-5 text-[18px] font-black uppercase tracking-[0.02em] text-white shadow-[0_6px_20px_rgba(255,59,48,0.4)] transition-[filter] hover:brightness-110"
+            className="ib-cta-fx mt-4 inline-flex min-h-[60px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[linear-gradient(180deg,#FF4A3D,#D3140A)] px-4 text-[16px] font-black min-[380px]:px-5 min-[380px]:text-[18px] uppercase tracking-[0.02em] text-white shadow-[0_6px_20px_rgba(255,59,48,0.4)] transition-[filter] hover:brightness-110"
           >
             <ShoppingCart size={22} strokeWidth={2.5} aria-hidden />
             <span className="italic">I-Order (COD){selected?.price != null ? ` • ${peso(selected.price)}` : ""}</span>
