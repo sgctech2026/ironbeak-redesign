@@ -344,7 +344,7 @@ export function ShopBuyBox() {
                             <img src="/images/xmas/hat.webp" alt="" aria-hidden className="absolute -right-4 -top-3 w-[26px] [mask-image:radial-gradient(circle,#000_50%,transparent_72%)] sm:-right-5 sm:w-[34px]" />
                           </span>
                           <span className="whitespace-nowrap font-black italic uppercase leading-none text-white text-[22px] min-[380px]:text-[25px] sm:text-[34px]">
-                            {v.qty} + 1 <span className="ib-text-gold">Promo*</span>
+                            {v.qty} + 1 <span className="ib-text-gold">Promo</span>
                           </span>
                           <span className="mt-2 hidden sm:inline-flex">{bundlePill}</span>
                         </span>
