@@ -265,7 +265,7 @@ export function ShopBuyBox() {
                     </span>
                     {/* One small bottle per unit, so "3 Bote" literally shows three */}
                     {BOTTLE_IMAGES[slug] && (
-                      <span aria-hidden className="flex h-11 w-12 shrink-0 items-end">
+                      <span aria-hidden className={`flex h-11 shrink-0 items-end ${gift ? "w-[60px]" : "w-12"}`}>
                         {Array.from({ length: Math.min(v.qty, 3) }).map((_, i) => (
                           <img
                             key={i}
@@ -276,10 +276,20 @@ export function ShopBuyBox() {
                           />
                         ))}
                         {v.qty > 3 && <span className="ml-1 text-[12px] font-black text-white/70">+{v.qty - 3}</span>}
+                        {/* Promo: the free Advantage stands next to the three bottles (3 + 1) */}
+                        {gift && <img src={gift.bottle} alt="" className="-ml-1 h-[92%] w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />}
                       </span>
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[16px] font-black uppercase text-white">{v.label}</span>
+                      <span className="block text-[16px] font-black uppercase text-white">
+                        {gift ? (
+                          <>
+                            <span className="whitespace-nowrap">{v.qty} + 1 <span className="text-[color:var(--ib-cta)]">Promo</span></span>
+                          </>
+                        ) : (
+                          v.label
+                        )}
+                      </span>
                       {perUnit != null && (
                         <span className="block text-[13px] font-semibold text-[color:var(--ib-success)]">
                           {peso(perUnit)}/{unit}
