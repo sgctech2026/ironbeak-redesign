@@ -179,22 +179,14 @@ export function ShopBuyBox() {
               </>
             )}
           </p>
-          <p className="mt-3 text-[12px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--ib-gold)] md:text-[13px]">
-            {product?.subtitle || "Tapang na hindi bumibitaw"}
-          </p>
           {/* Heading = a problem question that hooks the buyer, then the product as the answer */}
-          <h1 className="mt-1 font-black uppercase tracking-tight text-white">
+          <h1 className="mt-3 font-black uppercase tracking-tight text-white">
             {PRODUCT_HOOKS[slug] ? (
               <>
                 {/* Question and answer run on as one heading; the answer is in brand gold-orange */}
                 <span className="block text-[24px] leading-[1.08] md:text-[34px]">
                   {PRODUCT_HOOKS[slug].question}{" "}
                   <span className="ib-text-gold">{PRODUCT_HOOKS[slug].answer}</span>
-                  {product?.size && /\d/.test(product.size) && (
-                    <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-white/10 px-3 py-1 align-middle text-[12px] font-bold tracking-normal text-white/70 md:text-[13px]">
-                      {product.size}
-                    </span>
-                  )}
                 </span>
               </>
             ) : (
