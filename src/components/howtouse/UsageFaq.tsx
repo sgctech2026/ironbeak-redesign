@@ -16,7 +16,7 @@ export function UsageFaq() {
         </p>
         <h2 className="mt-3 text-center text-[28px] font-black uppercase leading-[1.1] text-white md:text-[42px]">Mga Tanong sa Paggamit</h2>
         <div className="mt-8">
-          <Accordion items={items} tone="onDark" defaultOpenIndex={null} />
+          <Accordion items={items} tone="onDark" defaultOpenIndex={null} initialCount={7} />
         </div>
       </section>
     </div>

@@ -11,6 +11,8 @@ type Props = {
   defaultOpenIndex?: number | null;
   tone?: "onDark" | "onSurface";
   className?: string;
+  /** Show only this many at first, with a "Tingnan pa" button for the rest. */
+  initialCount?: number;
 };
 
 export function Accordion({
@@ -19,7 +21,11 @@ export function Accordion({
   defaultOpenIndex = 0,
   tone = "onSurface",
   className = "",
+  initialCount,
 }: Props) {
+  const [showAll, setShowAll] = useState(false);
+  const limited = initialCount != null && items.length > initialCount;
+  const shown = limited && !showAll ? items.slice(0, initialCount) : items;
   const [open, setOpen] = useState<Set<number>>(() => {
     const s = new Set<number>();
     if (defaultOpenIndex != null && defaultOpenIndex >= 0) s.add(defaultOpenIndex);
@@ -43,7 +49,7 @@ export function Accordion({
 
   return (
     <div className={className}>
-      {items.map((item, i) => {
+      {shown.map((item, i) => {
         const isOpen = open.has(i);
         const btnId = `acc-${uid}-btn-${i}`;
         const panelId = `acc-${uid}-panel-${i}`;
@@ -59,6 +65,19 @@ export function Accordion({
           />
         );
       })}
+      {limited && (
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            aria-expanded={showAll}
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full border-2 border-[color:var(--ib-gold)] px-6 text-[14px] font-extrabold uppercase tracking-[0.04em] text-[color:var(--ib-gold)] transition-colors hover:bg-[color:var(--ib-gold)] hover:text-black md:text-[15px]"
+          >
+            {showAll ? "Itago" : `Tingnan pa (${items.length - (initialCount ?? 0)})`}
+            <ChevronDown size={18} aria-hidden className={`transition-transform duration-200 ${showAll ? "rotate-180" : ""}`} />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

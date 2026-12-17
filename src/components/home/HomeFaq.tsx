@@ -27,7 +27,7 @@ export function HomeFaq() {
           ) : error ? (
             <FaqErrorCard onRetry={refetch} />
           ) : (
-            <Accordion items={items} tone="onDark" defaultOpenIndex={0} className="ib-faq" />
+            <Accordion items={items} tone="onDark" defaultOpenIndex={0} className="ib-faq" initialCount={7} />
           )}
         </div>
 
