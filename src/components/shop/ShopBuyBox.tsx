@@ -32,13 +32,6 @@ const ORDER_STEPS = [
   { icon: Wallet, label: "Bayad pagdating" },
 ];
 
-/** Short line under each pack, from the owner's bundle design. */
-const PACK_TAGLINES: Record<number, string> = {
-  1: "Subukan ang bisa!",
-  2: "Mas Sulit at Mas Matagal ang Suporta!",
-  3: "Kumpletong Suporta at Pinakamalaking Tipid!",
-};
-
 function compareFor(v: Variant, single: number | null) {
   if (v.price == null) return null;
   const ref = v.compare_at ?? (v.qty > 1 && single != null ? single * v.qty : null);
@@ -261,7 +254,6 @@ export function ShopBuyBox() {
                 // Promo pack is worth the bottles plus the free Advantage.
                 const cmp = gift ? (single ?? gift.unitPrice) * v.qty + gift.worth : compareFor(v, single);
                 const hot = v.is_highlight || !!gift;
-                const tagline = PACK_TAGLINES[v.qty];
                 return (
                   <button
                     key={v.id}
@@ -336,11 +328,6 @@ export function ShopBuyBox() {
                           v.label
                         )}
                       </span>
-                      {tagline && (
-                        <span className={`mt-1 block italic leading-snug text-white/90 ${hot ? "text-[11.5px] font-bold sm:text-[14px]" : "text-[11.5px] sm:text-[13px]"}`}>
-                          {tagline}
-                        </span>
-                      )}
                       {perUnit != null && (
                         <span className={`mt-1.5 inline-block rounded-full border border-[#5BE36B]/70 bg-[linear-gradient(180deg,#2BB94A,#178A32)] px-2.5 py-0.5 font-extrabold text-white shadow-[0_0_10px_rgba(43,185,74,0.35)] ${hot ? "text-[12.5px]" : "text-[12px]"}`}>
                           {peso(perUnit)}/{unit}
