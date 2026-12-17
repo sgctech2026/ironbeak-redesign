@@ -45,7 +45,11 @@ export function useCatalog() {
             : [],
         })),
       );
-      setVariants((v.data ?? []) as Variant[]);
+      // "Pinakasulit" is the 3-bottle pack of each product (lowest price per bottle among the
+      // main packs). The DB flag is used only for a product that has no 3-bottle pack.
+      const rows = (v.data ?? []) as Variant[];
+      const hasThree = new Set(rows.filter((r) => r.qty === 3).map((r) => r.product_id));
+      setVariants(rows.map((r) => (hasThree.has(r.product_id) ? { ...r, is_highlight: r.qty === 3 } : r)));
       setLoading(false);
     })();
     return () => {
