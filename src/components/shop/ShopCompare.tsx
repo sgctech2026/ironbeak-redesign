@@ -34,17 +34,17 @@ export function ShopCompare() {
           </h2>
         </div>
 
-        <ul className="mx-auto mt-6 grid max-w-[1360px] grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 md:gap-5 lg:grid-cols-4">
+        <ul className="mx-auto mt-6 grid max-w-[1360px] grid-cols-2 gap-3 md:mt-10 md:gap-5 lg:grid-cols-4">
           {ROWS.map((r) => (
             <li
               key={r.slug}
-              className={`group flex items-center gap-4 overflow-hidden rounded-[18px] border-2 bg-[#0d0b0b] p-3 sm:flex-col sm:items-stretch sm:p-0 ${
+              className={`group relative flex flex-col overflow-hidden rounded-[18px] border-2 bg-[#0d0b0b] ${
                 r.highlight
                   ? "border-[color:var(--ib-gold)] shadow-[0_0_28px_rgba(255,193,7,0.35)]"
                   : "border-[rgba(220,30,25,0.6)] shadow-[0_0_24px_rgba(220,30,25,0.2)]"
               }`}
             >
-              <div className="size-20 shrink-0 overflow-hidden rounded-[14px] sm:aspect-square sm:size-auto sm:rounded-none">
+              <div className="aspect-[4/5] w-full overflow-hidden sm:aspect-square">
                 <img
                   src={COMPARE_IMAGES[r.slug]}
                   alt={r.name}
@@ -52,14 +52,16 @@ export function ShopCompare() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-3 sm:p-4 xl:flex-row xl:items-center xl:justify-between xl:gap-3 xl:px-5 xl:py-5">
-                <h3 className="text-[18px] font-black uppercase leading-[1.1] text-white md:text-[20px] lg:text-[22px]">{r.name}</h3>
+              {/* Phones: name and button sit on the photo; larger screens: a bar under it */}
+              <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-[linear-gradient(to_top,rgba(0,0,0,0.95)_0%,rgba(0,0,0,0.65)_45%,transparent_100%)] sm:hidden" />
+              <div className="absolute inset-x-0 bottom-0 flex min-w-0 flex-col items-start gap-2 p-3 sm:static sm:flex-1 sm:gap-3 sm:p-4 xl:flex-row xl:items-center xl:justify-between xl:gap-3 xl:px-5 xl:py-5">
+                <h3 className="text-[15px] font-black uppercase leading-[1.1] text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.8)] sm:text-[18px] md:text-[20px] lg:text-[22px]">{r.name}</h3>
                 <Link
                   to="/products"
                   search={{ product: r.slug }}
                   hash="buy-box"
                   preload="intent"
-                  className="inline-flex min-h-[42px] w-fit shrink-0 items-center gap-1.5 rounded-full bg-[linear-gradient(180deg,#e8211b_0%,#b50f0c_100%)] px-4 text-[13px] font-extrabold uppercase tracking-[0.04em] text-white shadow-[0_6px_18px_rgba(220,30,25,0.35)] transition-transform hover:-translate-y-px lg:min-h-[46px] lg:px-5 lg:text-[14px]"
+                  className="inline-flex min-h-[38px] w-fit shrink-0 items-center gap-1.5 rounded-full bg-[linear-gradient(180deg,#e8211b_0%,#b50f0c_100%)] px-3.5 text-[12px] sm:min-h-[42px] sm:px-4 sm:text-[13px] font-extrabold uppercase tracking-[0.04em] text-white shadow-[0_6px_18px_rgba(220,30,25,0.35)] transition-transform hover:-translate-y-px lg:min-h-[46px] lg:px-5 lg:text-[14px]"
                 >
                   I-Order
                   <ArrowRight size={16} strokeWidth={2.5} className="lg:size-[18px]" aria-hidden />
