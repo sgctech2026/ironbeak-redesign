@@ -299,7 +299,8 @@ export function ShopBuyBox() {
                   );
                   const bundlePill = (
                     <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#FFD54A]/80 bg-[linear-gradient(180deg,#34C759,#14832F)] px-3 py-1 text-[13px] font-black uppercase italic leading-none text-white shadow-[0_0_14px_rgba(52,199,89,0.45)] sm:text-[15px]">
-                      {peso(worth)} Bundle
+                      {/* The struck-through worth reads as the old value, so nobody takes it for the price */}
+                      Halaga: <s className="decoration-2">{peso(worth)}</s>
                     </span>
                   );
                   return (
