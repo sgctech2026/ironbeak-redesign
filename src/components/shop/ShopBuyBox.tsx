@@ -282,7 +282,7 @@ export function ShopBuyBox() {
                     }`}
                   >
                     {hot && (
-                      <span className="absolute -top-3.5 left-3 flex -rotate-3 items-center gap-1.5 rounded-full border-2 border-[color:var(--ib-gold)] bg-[linear-gradient(180deg,#FF3B30,#C41208)] py-1 pl-1 pr-3 text-[12px] font-black italic uppercase tracking-[0.02em] text-white shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+                      <span className="absolute -top-3.5 right-3 flex items-center gap-1.5 rounded-full border-2 border-[color:var(--ib-gold)] bg-[linear-gradient(180deg,#FF3B30,#C41208)] py-1 pl-1 pr-3 text-[12px] font-black uppercase tracking-[0.02em] text-white shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
                         <span className="flex size-6 items-center justify-center rounded-full bg-white text-[color:var(--ib-cta)]">
                           <ThumbsUp size={13} strokeWidth={3} aria-hidden />
                         </span>
