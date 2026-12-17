@@ -12,6 +12,7 @@ import {
 import { useSettings } from "@/hooks/useSettings";
 import { peso } from "@/lib/format";
 import type { Selection } from "@/lib/selection";
+import { freeGiftFor } from "@/config/promo";
 import { submitPancakeOrder } from "@/lib/pancake-order";
 import { sendCapiEvent } from "@/lib/meta-capi";
 import { newEventId, trackPixel } from "@/lib/meta-pixel";
@@ -198,7 +199,10 @@ export function CheckoutForm({ selection }: Props) {
         commune_id: form.communeId,
         street: form.street.trim(),
         landmark: form.landmark.trim(),
-        customer_note: form.notes.trim(),
+        // Promo gift has no Pancake item yet: put it first in the note so the team packs it.
+        customer_note: [freeGiftFor(selection.productId, selection.qty)?.orderNote, form.notes.trim()]
+          .filter(Boolean)
+          .join(" | "),
         attribution:
           (typeof window !== "undefined" &&
             (window as unknown as { __SGC_ATTRIBUTION__?: unknown }).__SGC_ATTRIBUTION__) ||

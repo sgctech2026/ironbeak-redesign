@@ -12,6 +12,7 @@ import { trackPixel } from "@/lib/meta-pixel";
 import { useCatalog } from "@/hooks/useCatalog";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { Variant } from "@/types/catalog";
+import { freeGiftFor } from "@/config/promo";
 
 const SLUGS = ["gamefowl-drops", "power-on", "combo"] as const;
 type Slug = (typeof SLUGS)[number];
@@ -242,6 +243,7 @@ export function ShopBuyBox() {
                 const on = v.id === variantId;
                 const cmp = compareFor(v, single);
                 const perUnit = v.price != null && v.qty > 1 ? v.price / v.qty : null;
+                const gift = freeGiftFor(v.product_id, v.qty);
                 return (
                   <button
                     key={v.id}
@@ -249,7 +251,7 @@ export function ShopBuyBox() {
                     role="radio"
                     aria-checked={on}
                     onClick={() => setVariantId(v.id)}
-                    className={`relative flex min-h-[68px] w-full items-center gap-3 rounded-[16px] border px-4 py-2.5 text-left transition-colors ${
+                    className={`relative flex min-h-[68px] w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-[16px] border px-4 py-2.5 text-left transition-colors ${
                       on ? "border-[color:var(--ib-gold)] bg-[rgba(255,193,7,0.07)]" : "border-white/12 bg-white/[0.03] hover:border-white/30"
                     }`}
                   >
@@ -293,6 +295,15 @@ export function ShopBuyBox() {
                         </span>
                       )}
                     </span>
+                    {gift && (
+                      <span className="flex basis-full items-center gap-2.5 rounded-[12px] border border-[rgba(255,59,48,0.5)] bg-[rgba(255,59,48,0.1)] py-1.5 pl-1.5 pr-3">
+                        <img src={gift.thumb} alt="" className="size-9 shrink-0 rounded-[8px] object-cover" />
+                        <span className="min-w-0 flex-1 text-[13px] font-extrabold leading-tight text-white">
+                          <span className="text-[color:var(--ib-cta)]">+ LIBRE:</span> {gift.name} {gift.size}
+                        </span>
+                        <s className="shrink-0 text-[12px] text-white/45">{peso(gift.worth)}</s>
+                      </span>
+                    )}
                   </button>
                 );
               })}

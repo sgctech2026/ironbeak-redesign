@@ -7,6 +7,8 @@ import { SHIPPING } from "@/config/draft-content";
 import { useSettings } from "@/hooks/useSettings";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { Selection } from "@/lib/selection";
+import { freeGiftFor } from "@/config/promo";
+import { FreeGiftLine } from "@/components/promo/FreeGiftLine";
 
 type Props = {
   selection: Selection;
@@ -126,6 +128,8 @@ export function OrderSummary({ selection, imageUrl, productName, showFallbackNot
             <DraftBadge />
           </div>
         </div>
+
+        {freeGiftFor(selection.productId, selection.qty) && <FreeGiftLine className="mt-3" />}
 
         {!hasPrice && (
           <p className="mt-2 flex items-center gap-1.5 text-[13px] text-[color:var(--ib-cta)]">

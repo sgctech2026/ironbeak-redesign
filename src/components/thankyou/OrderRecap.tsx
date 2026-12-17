@@ -6,6 +6,8 @@ import { useCatalog } from "@/hooks/useCatalog";
 import { useSettings } from "@/hooks/useSettings";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { OrderPayload } from "@/lib/order";
+import { freeGiftFor } from "@/config/promo";
+import { FreeGiftLine } from "@/components/promo/FreeGiftLine";
 
 export function OrderRecap({ payload }: { payload: OrderPayload }) {
   const { settings } = useSettings();
@@ -67,6 +69,8 @@ export function OrderRecap({ payload }: { payload: OrderPayload }) {
           )}
         </div>
       </div>
+
+      {freeGiftFor(productId, order.qty) && <FreeGiftLine className="mt-3" />}
 
       <hr className="my-4 border-t border-[color:var(--ib-border)]" />
 
