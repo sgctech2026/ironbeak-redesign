@@ -7,12 +7,14 @@ import { useCatalog } from "@/hooks/useCatalog";
 import { PRODUCT_BENEFITS, PRODUCT_BLURBS } from "@/config/draft-content";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { Product, Variant } from "@/types/catalog";
+import { ADVANTAGE_BENEFITS, ADVANTAGE_PRODUCT, ADVANTAGE_VARIANTS } from "@/config/advantage";
 
 /** Square sunset product photos (thumbnails, buy box, cards). */
 export const PRODUKTO_IMAGES: Record<string, string> = {
   "gamefowl-drops": "/images/compare/drops.webp",
   "power-on": "/images/compare/power.webp",
   combo: "/images/compare/combo.webp",
+  advantage: "/images/compare/advantage.webp",
 };
 
 /** Short names for the tabs; the full name is shown in the panel. */
@@ -20,6 +22,7 @@ const TAB_LABEL: Record<string, string> = {
   "gamefowl-drops": "Iron Beak Drops",
   "power-on": "Power On",
   combo: "Combo",
+  advantage: "Advantage",
 };
 
 /** Plain-Tagalog line shown above the product name (the database subtitle is English). */
@@ -27,6 +30,7 @@ const USE_LINE: Record<string, string> = {
   "gamefowl-drops": "Ipatak bago ang laban",
   "power-on": "Halo sa patuka araw-araw",
   combo: "Pang-araw-araw + pang-laban",
+  advantage: "Lakas, enerhiya at sigla",
 };
 
 /** Sunset photos for this picker (same shoot as the Shop compare cards). */
@@ -34,6 +38,7 @@ export const PICKER_IMAGES: Record<string, string> = {
   "gamefowl-drops": "/images/compare/drops-wide.webp",
   "power-on": "/images/compare/power-wide.webp",
   combo: "/images/compare/combo-wide.webp",
+  advantage: "/images/compare/advantage-wide.webp",
 };
 
 const imageOf = (p: Product) => PICKER_IMAGES[p.slug] || PRODUKTO_IMAGES[p.slug] || p.gallery?.[0] || null;
@@ -54,7 +59,16 @@ function pricing(variants: Variant[]) {
 }
 
 export function ProductPicker() {
-  const { products, loading, error, refetch, variantsFor } = useCatalog();
+  const { products: dbProducts, loading, error, refetch, variantsFor: dbVariantsFor } = useCatalog();
+  // Advantage is not in the catalog database yet (config/advantage.ts).
+  const products = useMemo(
+    () => (dbProducts.length > 0 && !dbProducts.some((p) => p.slug === ADVANTAGE_PRODUCT.slug) ? [...dbProducts, ADVANTAGE_PRODUCT] : dbProducts),
+    [dbProducts],
+  );
+  const variantsFor = useCallback(
+    (id: string) => (id === ADVANTAGE_PRODUCT.id ? ADVANTAGE_VARIANTS : dbVariantsFor(id)),
+    [dbVariantsFor],
+  );
   const [slug, setSlug] = useState<string | null>(null);
 
   useEffect(() => {
@@ -107,7 +121,7 @@ export function ProductPicker() {
             <div
               role="tablist"
               aria-label="Piliin ang produkto"
-              className="grid grid-cols-3 gap-2"
+              className="grid grid-cols-2 gap-2 sm:grid-cols-4"
             >
               {products.map((p) => {
                 const on = p.id === active.id;
@@ -159,7 +173,7 @@ function ProductPanel({
   tabs: React.ReactNode;
 }) {
   const img = imageOf(p);
-  const benefits = PRODUCT_BENEFITS[p.slug] ?? [];
+  const benefits = PRODUCT_BENEFITS[p.slug] ?? (p.slug === ADVANTAGE_PRODUCT.slug ? ADVANTAGE_BENEFITS : []);
   const blurb = PRODUCT_BLURBS[p.slug];
   const unit = unitOfLabel(info.best?.label);
 

@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ShoppingCart } from "lucide-react";
 import { DraftBadge } from "@/components/DraftBadge";
 import { useOffer } from "@/context/OfferContext";
+import { ContactTrigger } from "@/context/ContactContext";
 import { peso } from "@/lib/format";
 
 /** Order bar pinned to the bottom of the screen on phones only. */
@@ -37,10 +38,17 @@ export function StickyOrderBar() {
             {showDraft && <DraftBadge />}
           </span>
         </div>
-        <a href={href} className="ib-shimmer ib-pulse-glow inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[15px] font-black uppercase text-white">
-          <ShoppingCart size={18} strokeWidth={2.5} className="mr-2" aria-hidden />
-          I-Order (COD)
-        </a>
+        {offer?.contactOnly ? (
+          <ContactTrigger className="ib-shimmer ib-pulse-glow inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[15px] font-black uppercase text-white">
+            <ShoppingCart size={18} strokeWidth={2.5} className="mr-2" aria-hidden />
+            Mag-message
+          </ContactTrigger>
+        ) : (
+          <a href={href} className="ib-shimmer ib-pulse-glow inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[15px] font-black uppercase text-white">
+            <ShoppingCart size={18} strokeWidth={2.5} className="mr-2" aria-hidden />
+            I-Order (COD)
+          </a>
+        )}
       </div>
 
     </>

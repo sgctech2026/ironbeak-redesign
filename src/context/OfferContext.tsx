@@ -5,6 +5,8 @@ export type Offer = {
   price: number | null;
   variantId: string | null;
   draft: boolean;
+  /** Order goes through the contact/Messenger dialog instead of checkout (product not in the order system yet). */
+  contactOnly?: boolean;
 };
 
 type Ctx = { offer: Offer | null; setOffer: (o: Offer | null) => void };

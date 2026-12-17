@@ -13,13 +13,16 @@ import { useCatalog } from "@/hooks/useCatalog";
 import { peso, unitOfLabel } from "@/lib/format";
 import type { Variant } from "@/types/catalog";
 import { freeGiftFor } from "@/config/promo";
+import { ContactTrigger } from "@/context/ContactContext";
+import { ADVANTAGE_BENEFITS, ADVANTAGE_ORDER_VIA_CONTACT, ADVANTAGE_PRODUCT, ADVANTAGE_VARIANTS } from "@/config/advantage";
 
-const SLUGS = ["gamefowl-drops", "power-on", "combo"] as const;
+const SLUGS = ["gamefowl-drops", "power-on", "combo", "advantage"] as const;
 type Slug = (typeof SLUGS)[number];
 const TAB_NAME: Record<Slug, string> = {
   "gamefowl-drops": "Iron Beak Drops",
   "power-on": "Power On",
   combo: "Combo",
+  advantage: "Advantage",
 };
 
 const ORDER_STEPS = [
@@ -41,6 +44,7 @@ const BOTTLE_IMAGES: Record<string, string> = {
   "gamefowl-drops": "/images/bottles/drops.webp",
   "power-on": "/images/bottles/power.webp",
   combo: "/images/bottles/bundle.webp",
+  advantage: "/images/promo/advantage-bottle.webp",
 };
 
 export function ShopBuyBox() {
@@ -58,12 +62,15 @@ export function ShopBuyBox() {
     if (wanted && (SLUGS as readonly string[]).includes(wanted)) setSlug(wanted as Slug);
   }, [wanted]);
 
-  const product = products.find((p) => p.slug === slug) ?? null;
+  const isAdvantage = slug === "advantage";
+  // Advantage is not in the catalog database yet: it comes from config/advantage.ts.
+  const product = isAdvantage ? ADVANTAGE_PRODUCT : (products.find((p) => p.slug === slug) ?? null);
+  const contactOnly = isAdvantage && ADVANTAGE_ORDER_VIA_CONTACT;
   const all = useMemo(() => {
     if (!product) return [];
-    const list = variantsFor(product.id);
+    const list = isAdvantage ? ADVANTAGE_VARIANTS : variantsFor(product.id);
     return slug === "combo" ? list.filter((v) => v.qty === 1) : list;
-  }, [product, variantsFor, slug]);
+  }, [product, variantsFor, slug, isAdvantage]);
   const main = all.filter((v) => v.qty <= 3);
   const extra = all.filter((v) => v.qty > 3);
   const shown = showAll ? all : main;
@@ -97,8 +104,9 @@ export function ShopBuyBox() {
       price: selected?.price ?? null,
       variantId: selected?.id ?? null,
       draft: selected ? selected.is_draft : true,
+      contactOnly,
     });
-  }, [selected, product, slug, setOffer]);
+  }, [selected, product, slug, setOffer, contactOnly]);
 
   useEffect(() => {
     const el = boxRef.current;
@@ -119,7 +127,7 @@ export function ShopBuyBox() {
     const lead = PRODUKTO_IMAGES[product.slug];
     return lead ? [lead, ...old.slice(1)] : old;
   })();
-  const benefits = (BENEFITS_BY_SLUG[slug] ?? []).slice(0, 3);
+  const benefits = (isAdvantage ? ADVANTAGE_BENEFITS : (BENEFITS_BY_SLUG[slug] ?? [])).slice(0, 3);
 
   return (
     <div
@@ -194,7 +202,7 @@ export function ShopBuyBox() {
 
           {/* Product */}
           <p className="mt-5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[color:var(--ib-gold)]">1. Alin ang kailangan ng manok mo?</p>
-          <div role="radiogroup" aria-label="Produkto" className="mt-2 grid grid-cols-3 gap-2">
+          <div role="radiogroup" aria-label="Produkto" className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {SLUGS.map((s) => {
               const on = s === slug;
               return (
@@ -330,6 +338,15 @@ export function ShopBuyBox() {
             </div>
           )}
 
+          {contactOnly ? (
+            <>
+              <ContactTrigger className="ib-shimmer mt-4 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[16px] font-black uppercase tracking-[0.04em] text-white transition-colors hover:bg-[color:var(--ib-cta-hover)]">
+                <ShoppingCart size={19} strokeWidth={2.5} aria-hidden />
+                I-Message para Umorder
+              </ContactTrigger>
+              <p className="mt-2 text-center text-[13px] text-white/65">Sa ngayon, sa Messenger muna ang order ng Advantage. COD pa rin, bayad pagdating.</p>
+            </>
+          ) : (
           <a
             href={href}
             className="ib-shimmer mt-4 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[16px] font-black uppercase tracking-[0.04em] text-white transition-colors hover:bg-[color:var(--ib-cta-hover)]"
@@ -337,6 +354,7 @@ export function ShopBuyBox() {
             <ShoppingCart size={19} strokeWidth={2.5} aria-hidden />
             I-Order (COD){selected?.price != null ? ` · ${peso(selected.price)}` : ""}
           </a>
+          )}
 
           <ol className="mt-4 grid grid-cols-4 rounded-[16px] border border-white/10 bg-black/25 px-2 py-3">
             {ORDER_STEPS.map(({ icon: Icon, label }, i) => (
@@ -368,14 +386,21 @@ export function ShopBuyBox() {
             <p className="text-[13px] text-white/60">COD · Bayad pagdating</p>
           </div>
           <span className="text-[22px] font-black text-[color:var(--ib-gold)]">{selected?.price != null ? peso(selected.price) : ""}</span>
+          {contactOnly ? (
+            <ContactTrigger className="ib-shimmer inline-flex min-h-[48px] items-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-6 text-[14px] font-black uppercase text-white hover:bg-[color:var(--ib-cta-hover)]">
+              <ShoppingCart size={17} strokeWidth={2.5} aria-hidden />
+              I-Message para Umorder
+            </ContactTrigger>
+          ) : (
           <a
-            href={href}
-            tabIndex={boxVisible ? -1 : 0}
-            className="ib-shimmer inline-flex min-h-[48px] items-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-6 text-[14px] font-black uppercase text-white hover:bg-[color:var(--ib-cta-hover)]"
-          >
-            <ShoppingCart size={17} strokeWidth={2.5} aria-hidden />
-            I-Order (COD)
-          </a>
+              href={href}
+              tabIndex={boxVisible ? -1 : 0}
+              className="ib-shimmer inline-flex min-h-[48px] items-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-6 text-[14px] font-black uppercase text-white hover:bg-[color:var(--ib-cta-hover)]"
+            >
+              <ShoppingCart size={17} strokeWidth={2.5} aria-hidden />
+              I-Order (COD)
+            </a>
+          )}
         </div>
       </div>
     </div>
