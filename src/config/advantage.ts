@@ -18,7 +18,7 @@ export const ADVANTAGE_PRODUCT: Product = {
   description:
     "Ang Advantage by Iron Beak ay pang-finishing supplement para sa huling 7 araw ng conditioning. May Tongkat Ali, Shilajit, Glucose Monohydrate at Alpha GPC para suportahan ang lakas, enerhiya at sigla ng manok. Gawa sa Thailand.",
   specification: null,
-  gallery: ["/images/compare/advantage-sunset.webp", "/images/promo/advantage-599.webp"],
+  gallery: ["/images/compare/advantage-sunset.webp", "/images/promo/advantage-599-red.webp"],
   featured_videos: [],
   is_active: true,
   sort_order: 4,
