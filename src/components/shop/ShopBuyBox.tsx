@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronRight, Crown, Gift, Package, PhoneCall, ShoppingCart, Star, ThumbsUp, Truck, Wallet } from "lucide-react";
+import { Check, ChevronRight, Crown, Gift, Package, PhoneCall, ShoppingCart, Snowflake, Star, ThumbsUp, Truck, Wallet } from "lucide-react";
 import { Skeleton, CatalogErrorCard } from "@/components/catalog/CatalogStates";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PRODUKTO_IMAGES } from "@/components/home/ProductPicker";
@@ -274,6 +274,100 @@ export function ShopBuyBox() {
                 const cmp = gift ? (singleOf(v) ?? gift.unitPrice) * v.qty + gift.worth : compareFor(v, single);
                 const bottle = BOTTLE_IMAGES[slugOf(v)];
                 const hot = v.is_highlight || !!gift;
+                if (gift && FREE_GIFT.theme === "christmas") {
+                  const save = FREE_GIFT.bundleWorth - (v.price ?? FREE_GIFT.price);
+                  const priceBox = (
+                    /* Candy-cane frame around the promo price, with a green "Save" ribbon */
+                    <span className="relative shrink-0 pb-3">
+                      <span className="block rounded-[16px] bg-[repeating-linear-gradient(135deg,#fff_0_7px,#E3241B_7px_14px)] p-[3px] shadow-[0_0_18px_rgba(255,80,40,0.55)]">
+                        <span className="block rounded-[13px] bg-[radial-gradient(120%_120%_at_50%_20%,#E5281C,#8E0B05)] px-3 pb-3 pt-1 sm:px-4">
+                          <span className="ib-text-gold block text-[30px] font-black italic leading-none sm:text-[40px]">{v.price != null ? peso(v.price) : "₱—"}</span>
+                        </span>
+                      </span>
+                      <span className="absolute inset-x-[-6px] bottom-0 rotate-[-4deg] rounded-[6px] border border-[#7CF08A]/70 bg-[linear-gradient(180deg,#2BB94A,#127A2A)] px-2 py-0.5 text-center text-[11px] font-black italic uppercase text-white shadow-[0_3px_8px_rgba(0,0,0,0.5)] sm:text-[12.5px]">
+                        Save {peso(save)}!
+                      </span>
+                    </span>
+                  );
+                  const bundlePill = (
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#FFD54A]/80 bg-[linear-gradient(180deg,#34C759,#14832F)] px-3 py-1 text-[13px] font-black uppercase italic leading-none text-white shadow-[0_0_14px_rgba(52,199,89,0.45)] sm:text-[15px]">
+                      {peso(FREE_GIFT.bundleWorth)} Bundle
+                    </span>
+                  );
+                  return (
+                    <button
+                      key={v.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => setVariantId(v.id)}
+                      className={`relative mt-5 block w-full rounded-[20px] border-2 bg-[radial-gradient(120%_140%_at_30%_20%,#9E1810_0%,#5E0B06_50%,#2A0603_100%)] px-3 pb-6 pt-7 text-left transition-[border-color,box-shadow] sm:px-4 ${
+                        on
+                          ? "border-[color:var(--ib-gold)] shadow-[0_0_0_1px_rgba(255,193,7,0.35),0_0_28px_rgba(255,150,0,0.45)]"
+                          : "border-[rgba(255,193,7,0.45)] hover:border-[color:var(--ib-gold)]"
+                      }`}
+                    >
+                      {/* Christmas decorations, clipped to the card */}
+                      <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[18px]">
+                        <img src="/images/xmas/garland.webp" alt="" className="absolute -left-1 -top-1 w-[74px] opacity-95 [mask-image:radial-gradient(circle_at_0_0,#000_45%,transparent_72%)] sm:w-[104px]" />
+                        <img src="/images/xmas/gift.webp" alt="" className="absolute -bottom-1 -right-1 w-[104px] [mask-image:radial-gradient(circle_at_100%_100%,#000_48%,transparent_74%)] sm:w-[150px]" />
+                        <Snowflake size={14} className="absolute left-[46%] top-[14px] text-white/35" />
+                        <Snowflake size={12} className="absolute right-[34%] top-[46%] text-white/30" />
+                        <span className="absolute inset-x-0 bottom-0 h-[8px] bg-[radial-gradient(ellipse_at_50%_100%,#fff_0%,#eee_50%,transparent_72%)] opacity-80 [background-size:28px_14px] [background-repeat:repeat-x]" />
+                      </span>
+                      <span className="absolute -top-3.5 right-3 z-20 flex items-center gap-1.5 rounded-full border-2 border-[color:var(--ib-gold)] bg-[linear-gradient(180deg,#FF3B30,#C41208)] py-1 pl-1 pr-3 text-[12px] font-black uppercase tracking-[0.02em] text-white shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+                        <span className="flex size-6 items-center justify-center rounded-full bg-white text-[color:var(--ib-cta)]">
+                          <ThumbsUp size={13} strokeWidth={3} aria-hidden />
+                        </span>
+                        Pinakasulit!
+                      </span>
+
+                      <span className="relative z-10 flex items-center gap-2 sm:gap-3">
+                        <span aria-hidden className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-[color:var(--ib-gold)] shadow-[0_0_10px_rgba(255,193,7,0.6)]" : "border-white/40"}`}>
+                          {on && <span className="size-3 rounded-full bg-[color:var(--ib-gold)]" />}
+                        </span>
+                        {/* Three Drops bottles and the free Advantage */}
+                        <span aria-hidden className="relative flex h-[66px] shrink-0 items-end sm:h-[96px]">
+                          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(255,170,40,0.5)_0%,transparent_65%)] blur-[2px]" />
+                          {Array.from({ length: Math.min(v.qty, 3) }).map((_, i) => (
+                            <img key={i} src={bottle} alt="" className={`relative h-[88%] w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)] ${i > 0 ? "-ml-2.5" : ""}`} style={{ zIndex: 3 - i }} />
+                          ))}
+                          <img src={gift.bottle} alt="" className="relative ml-1 h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col items-center text-center">
+                          {/* "Christmas" ribbon with holly and a Santa hat */}
+                          <span className="relative mb-1 inline-block">
+                            <img src="/images/xmas/holly.webp" alt="" aria-hidden className="absolute -left-4 -top-1.5 z-10 w-[26px] [mask-image:radial-gradient(circle,#000_50%,transparent_72%)] sm:-left-5 sm:w-[34px]" />
+                            <span className="block -skew-x-6 rounded-[6px] border border-[#FFD54A]/50 bg-[linear-gradient(180deg,#E8291D,#A10F07)] px-3.5 py-0.5 text-[13px] font-black uppercase tracking-[0.04em] text-white shadow-[0_3px_8px_rgba(0,0,0,0.45)] sm:px-5 sm:text-[17px]">
+                              Christmas
+                            </span>
+                            <img src="/images/xmas/hat.webp" alt="" aria-hidden className="absolute -right-4 -top-3 w-[26px] [mask-image:radial-gradient(circle,#000_50%,transparent_72%)] sm:-right-5 sm:w-[34px]" />
+                          </span>
+                          <span className="whitespace-nowrap font-black italic uppercase leading-none text-white text-[22px] min-[380px]:text-[25px] sm:text-[34px]">
+                            {v.qty} + 1 <span className="ib-text-gold">Promo*</span>
+                          </span>
+                          <span className="mt-2 hidden sm:inline-flex">{bundlePill}</span>
+                        </span>
+                        <span className="hidden sm:block">{priceBox}</span>
+                      </span>
+                      {/* Phones: the bundle pill and the price share a second row */}
+                      <span className="relative z-10 mt-2 flex items-center justify-between gap-2 pl-8 sm:hidden">
+                        {bundlePill}
+                        {priceBox}
+                      </span>
+
+                      <span className="relative z-10 mt-3 flex items-center gap-2.5 rounded-[14px] border-2 border-[rgba(255,193,7,0.7)] bg-black/30 py-1.5 pl-1.5 pr-[52px] sm:pr-[110px]">
+                        <span className="flex shrink-0 items-center gap-1 rounded-full bg-[linear-gradient(180deg,#FF3B30,#C41208)] py-1 pl-1.5 pr-2.5 text-[13px] font-black italic uppercase text-[color:var(--ib-gold)] shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+                          <Gift size={16} className="text-[color:var(--ib-gold)]" aria-hidden />+ Freebie
+                        </span>
+                        <img src={gift.bottle} alt="" className="h-9 w-auto shrink-0 object-contain" />
+                        <span className="min-w-0 flex-1 text-[13px] font-extrabold leading-tight text-white sm:text-[15px]">
+                          {gift.name} {gift.size}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                }
                 return (
                   <button
                     key={v.id}
