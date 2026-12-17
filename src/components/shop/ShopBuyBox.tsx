@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, PhoneCall, ShoppingCart, Star, Truck, Wallet } from "lucide-react";
+import { Check, ChevronRight, Crown, Gift, Package, PhoneCall, ShoppingCart, Star, ThumbsUp, Truck, Wallet } from "lucide-react";
 import { Skeleton, CatalogErrorCard } from "@/components/catalog/CatalogStates";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PRODUKTO_IMAGES } from "@/components/home/ProductPicker";
@@ -31,6 +31,13 @@ const ORDER_STEPS = [
   { icon: Truck, label: "Ipapadala" },
   { icon: Wallet, label: "Bayad pagdating" },
 ];
+
+/** Short line under each pack, from the owner's bundle design. */
+const PACK_TAGLINES: Record<number, string> = {
+  1: "Subukan ang bisa!",
+  2: "Mas Sulit at Mas Matagal ang Suporta!",
+  3: "Kumpletong Suporta at Pinakamalaking Tipid!",
+};
 
 function compareFor(v: Variant, single: number | null) {
   if (v.price == null) return null;
@@ -246,13 +253,15 @@ export function ShopBuyBox() {
               ))}
             </div>
           ) : (
-            <div role="radiogroup" aria-label="Dami" className="mt-2 space-y-2">
+            <div role="radiogroup" aria-label="Dami" className="mt-3 space-y-3">
               {shown.map((v) => {
                 const on = v.id === variantId;
                 const perUnit = v.price != null && v.qty > 1 ? v.price / v.qty : null;
                 const gift = freeGiftFor(v.product_id, v.qty);
                 // Promo pack is worth the bottles plus the free Advantage.
                 const cmp = gift ? (single ?? gift.unitPrice) * v.qty + gift.worth : compareFor(v, single);
+                const hot = v.is_highlight || !!gift;
+                const tagline = PACK_TAGLINES[v.qty];
                 return (
                   <button
                     key={v.id}
@@ -260,67 +269,105 @@ export function ShopBuyBox() {
                     role="radio"
                     aria-checked={on}
                     onClick={() => setVariantId(v.id)}
-                    className={`relative flex min-h-[68px] w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-[16px] border px-4 py-2.5 text-left transition-colors ${
-                      on ? "border-[color:var(--ib-gold)] bg-[rgba(255,193,7,0.07)]" : "border-white/12 bg-white/[0.03] hover:border-white/30"
+                    className={`relative flex w-full flex-wrap items-center gap-x-2 gap-y-2.5 text-left transition-[border-color,box-shadow] sm:gap-x-3 ${
+                      hot
+                        ? `mt-5 rounded-[20px] border-2 bg-[radial-gradient(120%_140%_at_20%_30%,rgba(190,25,15,0.55)_0%,rgba(90,10,6,0.55)_45%,rgba(20,8,6,0.9)_100%)] px-3 pb-3 pt-5 sm:px-4 ${
+                            on
+                              ? "border-[color:var(--ib-gold)] shadow-[0_0_0_1px_rgba(255,193,7,0.35),0_0_28px_rgba(255,150,0,0.45)]"
+                              : "border-[rgba(255,193,7,0.45)] hover:border-[color:var(--ib-gold)]"
+                          }`
+                        : `min-h-[84px] rounded-[18px] border-2 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))] px-3 py-3 sm:px-4 ${
+                            on ? "border-[color:var(--ib-gold)]" : "border-white/14 hover:border-white/30"
+                          }`
                     }`}
                   >
-                    {v.is_highlight && (
-                      <span className="absolute -top-2.5 right-4 rounded-full bg-[color:var(--ib-gold)] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.08em] text-black">
-                        Pinakasulit
+                    {hot && (
+                      <span className="absolute -top-3.5 left-3 flex -rotate-3 items-center gap-1.5 rounded-full border-2 border-[color:var(--ib-gold)] bg-[linear-gradient(180deg,#FF3B30,#C41208)] py-1 pl-1 pr-3 text-[12px] font-black italic uppercase tracking-[0.02em] text-white shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+                        <span className="flex size-6 items-center justify-center rounded-full bg-white text-[color:var(--ib-cta)]">
+                          <ThumbsUp size={13} strokeWidth={3} aria-hidden />
+                        </span>
+                        Pinakasulit!
                       </span>
                     )}
-                    <span aria-hidden className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-[color:var(--ib-gold)]" : "border-white/35"}`}>
-                      {on && <span className="size-2.5 rounded-full bg-[color:var(--ib-gold)]" />}
+                    <span
+                      aria-hidden
+                      className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${
+                        on ? "border-[color:var(--ib-gold)] shadow-[0_0_10px_rgba(255,193,7,0.6)]" : "border-white/40"
+                      }`}
+                    >
+                      {on && <span className="size-3 rounded-full bg-[color:var(--ib-gold)]" />}
                     </span>
                     {/* One small bottle per unit, so "3 Bote" literally shows three */}
                     {BOTTLE_IMAGES[slug] && (
-                      <span aria-hidden className={`flex h-11 shrink-0 items-end ${gift ? "w-[60px]" : "w-12"}`}>
+                      <span
+                        aria-hidden
+                        className={`relative flex shrink-0 items-end ${hot ? "h-[70px] sm:h-[92px]" : "h-[54px]"} ${gift ? "w-[74px] sm:w-[104px]" : hot ? "w-[64px] sm:w-[76px]" : v.qty > 1 ? "w-[46px]" : "w-[26px]"}`}
+                      >
+                        {hot && <span className="absolute inset-0 -z-0 rounded-full bg-[radial-gradient(circle,rgba(255,170,40,0.55)_0%,transparent_65%)] blur-[2px]" />}
                         {Array.from({ length: Math.min(v.qty, 3) }).map((_, i) => (
                           <img
                             key={i}
                             src={BOTTLE_IMAGES[slug]}
                             alt=""
-                            className={`${gift ? "h-[88%]" : "h-full"} w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)] ${i > 0 ? (slug === "combo" ? "-ml-3" : "-ml-1.5") : ""}`}
+                            className={`relative ${gift ? "h-[88%]" : "h-full"} w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)] ${i > 0 ? (slug === "combo" ? "-ml-3" : "-ml-1.5") : ""}`}
                             style={{ zIndex: 3 - i }}
                           />
                         ))}
-                        {v.qty > 3 && <span className="ml-1 text-[12px] font-black text-white/70">+{v.qty - 3}</span>}
+                        {v.qty > 3 && <span className="relative ml-1 text-[12px] font-black text-white/70">+{v.qty - 3}</span>}
                         {/* Promo: the free Advantage stands next to the three bottles (3 + 1), a little taller (3.5 in vs Drops) */}
-                        {gift && <img src={gift.bottle} alt="" className="-ml-1 h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />}
+                        {gift && <img src={gift.bottle} alt="" className="relative -ml-1 h-full w-auto object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)]" />}
                       </span>
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[16px] font-black uppercase text-white">
+                      <span className={`flex items-center gap-1 font-black italic uppercase leading-none text-white ${hot ? "text-[19px] sm:text-[26px]" : "text-[18px] sm:text-[22px]"}`}>
                         {gift ? (
                           <>
-                            <span className="whitespace-nowrap">{v.qty} + 1 <span className="text-[color:var(--ib-cta)]">Promo</span></span>
+                            <span className="whitespace-nowrap">
+                              {v.qty} + 1 <span className="ib-text-gold">Promo</span>
+                            </span>
+                            <Crown size={16} className="shrink-0 -translate-y-1 rotate-12 fill-[color:var(--ib-gold)] text-[color:var(--ib-gold)]" aria-hidden />
                           </>
                         ) : (
                           v.label
                         )}
                       </span>
+                      {tagline && (
+                        <span className={`mt-1 block italic leading-snug text-white/90 ${hot ? "text-[11.5px] font-bold sm:text-[14px]" : "text-[11.5px] sm:text-[13px]"}`}>
+                          {tagline}
+                        </span>
+                      )}
+                      {v.qty === 1 && <span aria-hidden className="mt-1 block h-[3px] w-16 rounded-full bg-[linear-gradient(90deg,var(--ib-cta),transparent)]" />}
                       {perUnit != null && (
-                        <span className="block text-[13px] font-semibold text-[color:var(--ib-success)]">
+                        <span className={`mt-1.5 inline-block rounded-full border border-[#5BE36B]/70 bg-[linear-gradient(180deg,#2BB94A,#178A32)] px-2.5 py-0.5 font-extrabold text-white shadow-[0_0_10px_rgba(43,185,74,0.35)] ${hot ? "text-[12.5px]" : "text-[12px]"}`}>
                           {peso(perUnit)}/{unit}
                         </span>
                       )}
                     </span>
-                    <span className="text-right leading-tight">
-                      <span className="block text-[20px] font-black text-[color:var(--ib-gold)]">{v.price != null ? peso(v.price) : "₱—"}</span>
+                    <span className="flex shrink-0 flex-col items-end gap-1 text-right leading-none">
+                      {hot ? (
+                        <span className="rounded-[14px] border-2 border-[color:var(--ib-gold)] bg-[linear-gradient(180deg,#E0281C,#9E0D06)] px-2 py-1.5 shadow-[0_0_16px_rgba(255,120,0,0.45)] sm:px-3">
+                          <span className="ib-text-gold block text-[23px] font-black italic sm:text-[32px]">{v.price != null ? peso(v.price) : "₱—"}</span>
+                        </span>
+                      ) : (
+                        <span className="ib-text-gold block text-[22px] font-black italic sm:text-[28px]">{v.price != null ? peso(v.price) : "₱—"}</span>
+                      )}
                       {cmp != null && (
-                        <span className="block text-[12px]">
-                          <s className="text-white/45">{peso(cmp)}</s>{" "}
-                          <span className="font-bold text-[color:var(--ib-cta)]">Tipid {peso(cmp - (v.price as number))}</span>
+                        <span className="flex flex-col items-end gap-1 text-[11px] sm:flex-row sm:items-center sm:gap-1.5 sm:text-[12px]">
+                          <s className="text-white/50">{peso(cmp)}</s>
+                          <span className="whitespace-nowrap rounded-full bg-[color:var(--ib-cta)] px-2 py-0.5 font-extrabold text-white">Tipid {peso(cmp - (v.price as number))}</span>
                         </span>
                       )}
                     </span>
                     {gift && (
-                      <span className="flex basis-full items-center gap-2.5 rounded-[12px] border border-[rgba(255,59,48,0.5)] bg-[rgba(255,59,48,0.1)] py-1.5 pl-1.5 pr-3">
-                        <img src={gift.thumb} alt="" className="size-9 shrink-0 rounded-[8px] object-cover" />
-                        <span className="min-w-0 flex-1 text-[13px] font-extrabold leading-tight text-white">
-                          <span className="text-[color:var(--ib-cta)]">+ LIBRE:</span> {gift.name} {gift.size}
+                      <span className="flex basis-full items-center gap-2.5 rounded-[14px] border-2 border-[rgba(255,193,7,0.7)] bg-black/30 py-1.5 pl-1.5 pr-3">
+                        <span className="flex shrink-0 items-center gap-1 rounded-r-full rounded-l-[10px] bg-[linear-gradient(180deg,#FF3B30,#C41208)] py-1 pl-1.5 pr-2.5 text-[13px] font-black italic uppercase text-[color:var(--ib-gold)]">
+                          <Gift size={16} className="text-[color:var(--ib-gold)]" aria-hidden />+ Libre:
                         </span>
-                        <s className="shrink-0 text-[12px] text-white/45">{peso(gift.worth)}</s>
+                        <img src={gift.bottle} alt="" className="h-9 w-auto shrink-0 object-contain" />
+                        <span className="min-w-0 flex-1 text-[13px] font-extrabold leading-tight text-white">
+                          {gift.name} {gift.size}
+                        </span>
+                        <s className="shrink-0 text-[12px] text-white/55">{peso(gift.worth)}</s>
                       </span>
                     )}
                   </button>
@@ -330,10 +377,11 @@ export function ShopBuyBox() {
                 <button
                   type="button"
                   onClick={() => setShowAll(true)}
-                  className="flex w-full items-center justify-between rounded-[14px] border border-dashed border-[rgba(255,193,7,0.4)] bg-[rgba(255,193,7,0.04)] px-4 py-2.5 text-[14px] font-bold text-white"
+                  className="flex w-full items-center gap-3 rounded-[16px] border-2 border-dashed border-[rgba(255,193,7,0.45)] bg-[rgba(255,193,7,0.04)] px-4 py-3 text-left text-[14px] font-bold text-white hover:border-[color:var(--ib-gold)]"
                 >
-                  Marami kang manok? Tingnan ang {extra.map((v) => v.label).join(" at ")}
-                  <ArrowRight size={16} aria-hidden />
+                  <Package size={20} className="shrink-0 text-[color:var(--ib-gold)]" aria-hidden />
+                  <span className="min-w-0 flex-1">Marami kang Manok? Tingnan ang {extra.map((v) => v.label).join(" at ")}</span>
+                  <ChevronRight size={20} className="shrink-0" aria-hidden />
                 </button>
               )}
             </div>
@@ -350,10 +398,11 @@ export function ShopBuyBox() {
           ) : (
           <a
             href={href}
-            className="ib-shimmer mt-4 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[var(--ib-radius)] bg-[color:var(--ib-cta)] px-5 text-[16px] font-black uppercase tracking-[0.04em] text-white transition-colors hover:bg-[color:var(--ib-cta-hover)]"
+            className="ib-shimmer mt-4 inline-flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(180deg,#FF4A3D,#D3140A)] px-5 text-[18px] font-black uppercase tracking-[0.02em] text-white shadow-[0_6px_20px_rgba(255,59,48,0.4)] transition-[filter] hover:brightness-110"
           >
-            <ShoppingCart size={19} strokeWidth={2.5} aria-hidden />
-            I-Order (COD){selected?.price != null ? ` · ${peso(selected.price)}` : ""}
+            <ShoppingCart size={22} strokeWidth={2.5} aria-hidden />
+            <span className="italic">I-Order (COD){selected?.price != null ? ` • ${peso(selected.price)}` : ""}</span>
+            <ChevronRight size={22} strokeWidth={3} aria-hidden />
           </a>
           )}
 
